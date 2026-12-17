@@ -1,0 +1,1003 @@
+{
+  "as_of": "2026-12-17",
+  "criteria": {
+    "min_draft_year": 2022,
+    "max_career_nhl_gp_entering_season": 84
+  },
+  "excluded_draftees": [
+    { "name": "Macklin Celebrini", "reason": "Graduated (>84 NHL GP entering 2026-27)" },
+    { "name": "Will Smith", "reason": "Graduated (>84 NHL GP entering 2026-27)" },
+    { "name": "Sam Dickinson", "reason": "Graduated (>84 NHL GP entering 2026-27)" },
+    { "name": "Kasper Halttunen", "reason": "Traded to OTT (Jun 2026)" },
+    { "name": "Brandon Svoboda", "reason": "Traded to OTT (Jun 2026)" },
+    { "name": "Zack Sharp", "reason": "Traded to EDM (Jul 2026)" },
+    { "name": "Jake Furlong", "reason": "Traded to CHI (Jan 2026)" },
+    { "name": "Mason Beaupit", "reason": "Draft rights released" }
+  ],
+  "prospects": [
+    {
+      "id": "ivar-stenberg",
+      "name": "Ivar Stenberg",
+      "position": "LW/RW",
+      "is_goalie": false,
+      "age": 19,
+      "draft": { "year": 2026, "round": 1, "overall": 2 },
+      "status": "Active",
+      "team": "San Jose Sharks",
+      "league": "NHL",
+      "feeds": [
+        { "provider": "nhl", "league": "NHL", "player_id": 8486103 }
+      ],
+      "baseline_2024_25": [
+        { "league": "J20 Nationell", "team": "Frölunda HC J20", "gp": 27, "g": 26, "a": 27, "pts": 53, "p_gp": 1.96, "plus_minus": 27, "pim": 36 },
+        { "league": "SHL", "team": "Frölunda HC", "gp": 25, "g": 1, "a": 2, "pts": 3, "p_gp": 0.12, "plus_minus": -14, "pim": 4 },
+        { "league": "J18 Region", "team": "Frölunda HC J18", "gp": 3, "g": 1, "a": 7, "pts": 8, "p_gp": 2.67, "pim": 2 },
+        { "league": "J18 Nationell", "team": "Frölunda HC J18", "gp": 1, "g": 1, "a": 5, "pts": 6, "p_gp": 6.00, "plus_minus": 3, "pim": 0 }
+      ],
+      "baseline_2025_26": { "league": "SHL", "team": "Frölunda", "gp": 43, "g": 11, "a": 22, "pts": 33, "p_gp": 0.77 },
+      "fallback_2026_27": [
+        { "league": "NHL", "team": "San Jose Sharks", "gp": 38, "g": 14, "a": 17, "pts": 31, "plus_minus": -11, "pim": 12 }
+      ],
+      "comparable": "Lucas Raymond",
+      "expectation_status": "Far Exceeding",
+      "notes": "11-game point streak (2A at VEG Dec 16); 67-pt pace and leads NHL rookies in PPG (6) and PP points (14)."
+    },
+    {
+      "id": "keaton-verhoeff",
+      "name": "Keaton Verhoeff",
+      "position": "RHD",
+      "is_goalie": false,
+      "age": 18,
+      "draft": { "year": 2026, "round": 1, "overall": 9 },
+      "status": "Active",
+      "team": "North Dakota",
+      "league": "NCAA",
+      "feeds": [
+        { "provider": "ncaa", "league": "NCAA", "team_slug": "north-dakota", "player_id": null }
+      ],
+      "baseline_2024_25": { "league": "WHL", "team": "Victoria Royals", "gp": 63, "g": 21, "a": 24, "pts": 45, "p_gp": 0.71, "plus_minus": 23, "pim": 14 },
+      "baseline_2025_26": { "league": "NCAA", "team": "North Dakota", "gp": 36, "g": 6, "a": 14, "pts": 20, "p_gp": 0.56 },
+      "fallback_2026_27": [
+        { "league": "NCAA", "team": "North Dakota", "gp": 19, "g": 2, "a": 8, "pts": 10, "plus_minus": 1, "pim": 4 }
+      ],
+      "comparable": "Jake Sanderson / Moritz Seider",
+      "expectation_status": "Meeting / Recognized",
+      "notes": "0.53 P/GP (+1) at North Dakota; named to Team Canada 2027 WJC roster Dec 7."
+    },
+    {
+      "id": "ryan-lin",
+      "name": "Ryan Lin",
+      "position": "RHD",
+      "is_goalie": false,
+      "age": 18,
+      "draft": { "year": 2026, "round": 1, "overall": 21 },
+      "status": "Active",
+      "team": "Univ. of Denver",
+      "league": "NCAA",
+      "feeds": [
+        { "provider": "ncaa", "league": "NCAA", "team_slug": "denver", "player_id": null }
+      ],
+      "baseline_2024_25": { "league": "WHL", "team": "Vancouver Giants", "gp": 60, "g": 5, "a": 48, "pts": 53, "p_gp": 0.88, "plus_minus": 11, "pim": 14 },
+      "baseline_2025_26": { "league": "WHL", "team": "Vancouver", "gp": 53, "g": 14, "a": 43, "pts": 57, "p_gp": 1.08 },
+      "fallback_2026_27": [
+        { "league": "NCAA", "team": "Univ. of Denver", "gp": 20, "g": 2, "a": 9, "pts": 11, "plus_minus": 1, "pim": 2 }
+      ],
+      "comparable": "Jared Spurgeon / Lane Hutson",
+      "expectation_status": "Exceeding",
+      "notes": "Smooth WHL-to-NCAA transition (0.55 P/GP, +1); named to Team Canada 2027 WJC roster Dec 7."
+    },
+    {
+      "id": "jake-gustafson",
+      "name": "Jake Gustafson",
+      "position": "C/F",
+      "is_goalie": false,
+      "age": 18,
+      "draft": { "year": 2026, "round": 6, "overall": 174 },
+      "status": "Active",
+      "team": "Portland Winterhawks",
+      "league": "WHL",
+      "feeds": [
+        { "provider": "hockeytech", "league": "WHL", "player_id": null }
+      ],
+      "baseline_2024_25": { "league": "16U AAA", "team": "Shattuck St. Mary's 16U AAA", "gp": 54, "g": 17, "a": 19, "pts": 36, "p_gp": 0.67, "pim": 52 },
+      "baseline_2025_26": { "league": "WHL", "team": "Portland Winterhawks", "gp": 68, "g": 13, "a": 12, "pts": 25, "p_gp": 0.37, "plus_minus": -11, "pim": 68 },
+      "fallback_2026_27": [
+        { "league": "WHL", "team": "Portland Winterhawks", "gp": 29, "g": 7, "a": 6, "pts": 13, "plus_minus": -9, "pim": 14 }
+      ],
+      "comparable": null,
+      "expectation_status": "On Track",
+      "notes": "Steady 0.45 P/GP development (+0.08 YoY) as a 6'4\" San Jose native in the WHL."
+    },
+    {
+      "id": "alexander-karmanov",
+      "name": "Alexander Karmanov",
+      "position": "LHD",
+      "is_goalie": false,
+      "age": 18,
+      "draft": { "year": 2026, "round": 7, "overall": 201 },
+      "status": "Active",
+      "team": "Windsor Spitfires",
+      "league": "OHL",
+      "feeds": [
+        { "provider": "hockeytech", "league": "OHL", "player_id": null }
+      ],
+      "baseline_2024_25": [
+        { "league": "AYHL 16U", "team": "WB/Scranton Knights 16U AAA", "gp": 20, "g": 11, "a": 12, "pts": 23, "p_gp": 1.15, "pim": 60 },
+        { "league": "16U AAA", "team": "WB/Scranton Knights 16U AAA", "gp": 15, "g": 4, "a": 6, "pts": 10, "p_gp": 0.67 }
+      ],
+      "baseline_2025_26": [
+        { "league": "OHL", "team": "North Bay Battalion", "gp": 20, "g": 0, "a": 2, "pts": 2, "p_gp": 0.10, "plus_minus": 6, "pim": 29 },
+        { "league": "GOJHL", "team": "Brantford Titans", "gp": 15, "g": 3, "a": 4, "pts": 7, "p_gp": 0.47, "pim": 68 }
+      ],
+      "fallback_2026_27": [
+        { "league": "OHL", "team": "North Bay Battalion", "gp": 11, "g": 0, "a": 3, "pts": 3, "plus_minus": -1, "pim": 8 },
+        { "league": "OHL", "team": "Windsor Spitfires", "gp": 12, "g": 1, "a": 0, "pts": 1, "plus_minus": -2, "pim": 6 }
+      ],
+      "comparable": "Matt Rempe (size benchmark)",
+      "expectation_status": "On Track",
+      "notes": "7'1\" developmental project; 12 GP with Windsor since Nov 13 trade from North Bay."
+    },
+    {
+      "id": "michael-misa",
+      "name": "Michael Misa",
+      "position": "C/LW",
+      "is_goalie": false,
+      "age": 19,
+      "draft": { "year": 2025, "round": 1, "overall": 2 },
+      "status": "Active",
+      "team": "San Jose Sharks",
+      "league": "NHL",
+      "feeds": [
+        { "provider": "nhl", "league": "NHL", "player_id": 8485402 }
+      ],
+      "baseline_2023_24": { "league": "OHL", "team": "Saginaw Spirit", "gp": 67, "g": 29, "a": 46, "pts": 75, "p_gp": 1.12, "plus_minus": 3, "pim": 26 },
+      "baseline_2024_25": { "league": "OHL", "team": "Saginaw Spirit", "gp": 65, "g": 62, "a": 72, "pts": 134, "p_gp": 2.06, "plus_minus": 45, "pim": 45 },
+      "baseline_2025_26": { "league": "NHL", "team": "San Jose Sharks", "gp": 45, "g": 9, "a": 12, "pts": 21, "p_gp": 0.47 },
+      "fallback_2026_27": [
+        { "league": "NHL", "team": "San Jose Sharks", "gp": 38, "g": 7, "a": 11, "pts": 18, "plus_minus": -9, "pim": 10 }
+      ],
+      "comparable": "Leo Carlsson / Quinton Byfield",
+      "expectation_status": "Meeting / Trending Up",
+      "notes": "Reached 83 career NHL GP Dec 16 (tracked through end of 2026-27); matching 0.47 P/GP pace in 15:14 ATOI."
+    },
+    {
+      "id": "haoxi-wang",
+      "name": "Haoxi (Simon) Wang",
+      "position": "LHD",
+      "is_goalie": false,
+      "age": 19,
+      "draft": { "year": 2025, "round": 2, "overall": 33 },
+      "status": "Active",
+      "team": "Boston Univ.",
+      "league": "NCAA",
+      "feeds": [
+        { "provider": "ncaa", "league": "NCAA", "team_slug": "boston-university", "player_id": null }
+      ],
+      "baseline_2023_24": { "league": "OJHL", "team": "Brantford 99ers", "gp": 28, "g": 0, "a": 7, "pts": 7, "p_gp": 0.25, "pim": 22 },
+      "baseline_2024_25": [
+        { "league": "OJHL", "team": "King Rebellion", "gp": 38, "g": 4, "a": 18, "pts": 22, "p_gp": 0.58, "pim": 73 },
+        { "league": "OHL", "team": "Oshawa Generals", "gp": 32, "g": 0, "a": 2, "pts": 2, "p_gp": 0.06, "plus_minus": 3, "pim": 19 }
+      ],
+      "baseline_2025_26": [
+        { "league": "OHL", "team": "Oshawa Generals", "gp": 28, "g": 2, "a": 11, "pts": 13, "p_gp": 0.46, "plus_minus": -25, "pim": 22 },
+        { "league": "OHL", "team": "Niagara IceDogs", "gp": 29, "g": 4, "a": 9, "pts": 13, "p_gp": 0.45, "plus_minus": -14, "pim": 34 }
+      ],
+      "fallback_2026_27": [
+        { "league": "NCAA", "team": "Boston Univ.", "gp": 20, "g": 3, "a": 7, "pts": 10, "plus_minus": 0, "pim": 12 }
+      ],
+      "comparable": "Alex Vlasic / K'Andre Miller",
+      "expectation_status": "Exceeding",
+      "notes": "Up +0.04 P/GP (0.50 P/GP, even) despite stepping up from OHL to Hockey East."
+    },
+    {
+      "id": "cole-mckinney",
+      "name": "Cole McKinney",
+      "position": "C",
+      "is_goalie": false,
+      "age": 19,
+      "draft": { "year": 2025, "round": 2, "overall": 53 },
+      "status": "Active",
+      "team": "Univ. of Michigan",
+      "league": "NCAA",
+      "feeds": [
+        { "provider": "ncaa", "league": "NCAA", "team_slug": "michigan", "player_id": null }
+      ],
+      "baseline_2023_24": [
+        { "league": "NTDP", "team": "U.S. National U17 Team", "gp": 44, "g": 12, "a": 19, "pts": 31, "p_gp": 0.70, "pim": 24 },
+        { "league": "USHL", "team": "USNTDP Juniors", "gp": 34, "g": 6, "a": 5, "pts": 11, "p_gp": 0.32, "pim": 16 }
+      ],
+      "baseline_2024_25": [
+        { "league": "NTDP", "team": "U.S. National U18 Team", "gp": 60, "g": 27, "a": 34, "pts": 61, "p_gp": 1.02, "plus_minus": 18, "pim": 61 },
+        { "league": "USHL", "team": "USNTDP Juniors", "gp": 23, "g": 15, "a": 11, "pts": 26, "p_gp": 1.13, "plus_minus": 8, "pim": 18 }
+      ],
+      "baseline_2025_26": { "league": "NCAA", "team": "Univ. of Michigan", "gp": 40, "g": 8, "a": 12, "pts": 20, "p_gp": 0.50, "plus_minus": 2, "pim": 28 },
+      "fallback_2026_27": [
+        { "league": "NCAA", "team": "Univ. of Michigan", "gp": 17, "g": 7, "a": 8, "pts": 15, "plus_minus": 8, "pim": 20 }
+      ],
+      "comparable": "Shane Pinto / Josh Norris",
+      "expectation_status": "Far Exceeding",
+      "notes": "Already at 75% of last year's point total; at Team USA 2027 WJC camp (Dec 15–17) as returning forward."
+    },
+    {
+      "id": "teddy-mutryn",
+      "name": "Teddy Mutryn",
+      "position": "C",
+      "is_goalie": false,
+      "age": 19,
+      "draft": { "year": 2025, "round": 3, "overall": 95 },
+      "status": "Active",
+      "team": "Boston College",
+      "league": "NCAA",
+      "feeds": [
+        { "provider": "ncaa", "league": "NCAA", "team_slug": "boston-college", "player_id": null }
+      ],
+      "baseline_2023_24": [
+        { "league": "USHS-Prep", "team": "St. Sebastian's School", "gp": 16, "g": 8, "a": 10, "pts": 18, "p_gp": 1.13 },
+        { "league": "NTDP", "team": "U.S. National U17 Team", "gp": 5, "g": 1, "a": 0, "pts": 1, "p_gp": 0.20, "pim": 0 },
+        { "league": "USHL", "team": "Chicago Steel", "gp": 2, "g": 1, "a": 0, "pts": 1, "p_gp": 0.50, "plus_minus": -2, "pim": 0 },
+        { "league": "USHL", "team": "USNTDP Juniors", "gp": 1, "g": 0, "a": 0, "pts": 0, "p_gp": 0.00, "plus_minus": 0, "pim": 0 }
+      ],
+      "baseline_2024_25": [
+        { "league": "USHL", "team": "Chicago Steel", "gp": 47, "g": 17, "a": 13, "pts": 30, "p_gp": 0.64, "plus_minus": -7, "pim": 71 },
+        { "league": "USHL", "team": "USNTDP Juniors", "gp": 4, "g": 1, "a": 1, "pts": 2, "p_gp": 0.5, "plus_minus": 1, "pim": 4 },
+        { "league": "NTDP", "team": "U.S. National U18 Team", "gp": 13, "g": 1, "a": 1, "pts": 2, "p_gp": 0.15, "plus_minus": 4, "pim": 4 }
+      ],
+      "baseline_2025_26": { "league": "QMJHL", "team": "Moncton Wildcats", "gp": 54, "g": 31, "a": 37, "pts": 68, "p_gp": 1.26, "plus_minus": 25, "pim": 62 },
+      "fallback_2026_27": [
+        { "league": "NCAA", "team": "Boston College", "gp": 17, "g": 2, "a": 3, "pts": 5, "plus_minus": -3, "pim": 8 }
+      ],
+      "comparable": null,
+      "expectation_status": "Adjusting / Recognized",
+      "notes": "Modest freshman offense; competing for final roster spot at Team USA 2027 WJC camp (Dec 15–17)."
+    },
+    {
+      "id": "ilyas-magomedsultanov",
+      "name": "Ilyas Magomedsultanov",
+      "position": "LHD",
+      "is_goalie": false,
+      "age": 20,
+      "draft": { "year": 2025, "round": 4, "overall": 115 },
+      "status": "Active",
+      "team": "Loko / Lokomotiv Yaroslavl",
+      "league": "MHL/KHL",
+      "feeds": [
+        { "provider": "khl", "league": "KHL", "player_id": null },
+        { "provider": "manual", "league": "MHL", "player_id": null }
+      ],
+      "baseline_2023_24": [
+        { "league": "MHL", "team": "Loko Yaroslavl", "gp": 49, "g": 2, "a": 2, "pts": 4, "p_gp": 0.08, "plus_minus": 17, "pim": 16 },
+        { "league": "MHL", "team": "Loko-76 Yaroslavl", "gp": 6, "g": 0, "a": 1, "pts": 1, "p_gp": 0.17, "plus_minus": 1, "pim": 0 }
+      ],
+      "baseline_2024_25": [
+        { "league": "MHL", "team": "Loko Yaroslavl", "gp": 40, "g": 1, "a": 6, "pts": 7, "p_gp": 0.18, "plus_minus": 14, "pim": 37 },
+        { "league": "MHL", "team": "Loko-76 Yaroslavl", "gp": 3, "g": 0, "a": 2, "pts": 2, "p_gp": 0.67, "plus_minus": 2, "pim": 6 }
+      ],
+      "baseline_2025_26": [
+        { "league": "MHL", "team": "Loko Yaroslavl", "gp": 27, "g": 1, "a": 10, "pts": 11, "p_gp": 0.41, "plus_minus": 22, "pim": 14 },
+        { "league": "KHL", "team": "Lokomotiv Yaroslavl", "gp": 5, "g": 0, "a": 0, "pts": 0, "p_gp": 0.00, "plus_minus": 2, "pim": 2 }
+      ],
+      "fallback_2026_27": [
+        { "league": "MHL", "team": "Loko Yaroslavl", "gp": 22, "g": 2, "a": 9, "pts": 11, "plus_minus": 10, "pim": 12 },
+        { "league": "KHL", "team": "Lokomotiv Yaroslavl", "gp": 9, "g": 0, "a": 2, "pts": 2, "plus_minus": 3, "pim": 4 }
+      ],
+      "comparable": null,
+      "expectation_status": "Exceeding",
+      "notes": "9 KHL games (2A, +3) plus 11 pts (+10) across 22 MHL outings (31 total GP, 13 PTS, +13)."
+    },
+    {
+      "id": "max-heise",
+      "name": "Max Heise",
+      "position": "C/W",
+      "is_goalie": false,
+      "age": 20,
+      "draft": { "year": 2025, "round": 5, "overall": 150 },
+      "status": "Active",
+      "team": "Univ. of Denver",
+      "league": "NCAA",
+      "feeds": [
+        { "provider": "ncaa", "league": "NCAA", "team_slug": "denver", "player_id": null }
+      ],
+      "baseline_2023_24": { "league": "BCHL", "team": "Penticton Vees", "gp": 49, "g": 6, "a": 13, "pts": 19, "p_gp": 0.39, "pim": 18 },
+      "baseline_2024_25": { "league": "BCHL", "team": "Penticton Vees", "gp": 50, "g": 27, "a": 13, "pts": 40, "p_gp": 0.8, "pim": 25 },
+      "baseline_2025_26": { "league": "WHL", "team": "Prince Albert Raiders", "gp": 63, "g": 29, "a": 34, "pts": 63, "p_gp": 1.00, "plus_minus": 28, "pim": 31 },
+      "fallback_2026_27": [
+        { "league": "NCAA", "team": "Univ. of Denver", "gp": 12, "g": 1, "a": 1, "pts": 2, "plus_minus": 2, "pim": 6 }
+      ],
+      "comparable": null,
+      "expectation_status": "Below / Slow Start",
+      "notes": "Depth NCAA role at Denver."
+    },
+    {
+      "id": "richard-gallant",
+      "name": "Richard Gallant",
+      "position": "LW",
+      "is_goalie": false,
+      "age": 19,
+      "draft": { "year": 2025, "round": 7, "overall": 210 },
+      "status": "Active",
+      "team": "Harvard Univ.",
+      "league": "NCAA",
+      "feeds": [
+        { "provider": "ncaa", "league": "NCAA", "team_slug": "harvard", "player_id": null }
+      ],
+      "baseline_2023_24": [
+        { "league": "NTDP", "team": "U.S. National U17 Team", "gp": 40, "g": 3, "a": 12, "pts": 15, "p_gp": 0.38, "pim": 49 },
+        { "league": "USHL", "team": "USNTDP Juniors", "gp": 25, "g": 0, "a": 5, "pts": 5, "p_gp": 0.20, "pim": 27 }
+      ],
+      "baseline_2024_25": [
+        { "league": "NTDP", "team": "U.S. National U18 Team", "gp": 66, "g": 29, "a": 24, "pts": 53, "p_gp": 0.8, "plus_minus": 21, "pim": 32 },
+        { "league": "USHL", "team": "USNTDP Juniors", "gp": 27, "g": 11, "a": 11, "pts": 22, "p_gp": 0.81, "plus_minus": 15, "pim": 18 }
+      ],
+      "baseline_2025_26": { "league": "NCAA", "team": "Harvard Univ.", "gp": 34, "g": 8, "a": 10, "pts": 18, "p_gp": 0.53, "plus_minus": -9, "pim": 21 },
+      "fallback_2026_27": [
+        { "league": "NCAA", "team": "Harvard Univ.", "gp": 12, "g": 1, "a": 2, "pts": 3, "plus_minus": -3, "pim": 6 }
+      ],
+      "comparable": null,
+      "expectation_status": "Below",
+      "notes": "Quiet sophomore scoring clip at Harvard."
+    },
+    {
+      "id": "igor-chernyshov",
+      "name": "Igor Chernyshov",
+      "position": "LW",
+      "is_goalie": false,
+      "age": 21,
+      "draft": { "year": 2024, "round": 2, "overall": 33 },
+      "status": "IR",
+      "team": "San Jose Sharks",
+      "league": "NHL",
+      "feeds": [
+        { "provider": "nhl", "league": "NHL", "player_id": 8484994 }
+      ],
+      "baseline_2022_23": [
+        { "league": "MHL", "team": "MHK Dynamo Moskva", "gp": 38, "g": 18, "a": 20, "pts": 38, "p_gp": 1.00, "plus_minus": 17, "pim": 20 },
+        { "league": "KHL", "team": "Dynamo Moskva", "gp": 5, "g": 1, "a": 0, "pts": 1, "p_gp": 0.20, "plus_minus": 1, "pim": 0 }
+      ],
+      "baseline_2023_24": [
+        { "league": "KHL", "team": "Dynamo Moskva", "gp": 34, "g": 3, "a": 1, "pts": 4, "p_gp": 0.12, "plus_minus": -3, "pim": 2 },
+        { "league": "MHL", "team": "MHK Dynamo Moskva", "gp": 22, "g": 13, "a": 15, "pts": 28, "p_gp": 1.27, "plus_minus": 15, "pim": 18 }
+      ],
+      "baseline_2024_25": [
+        { "league": "OHL", "team": "Saginaw Spirit", "gp": 23, "g": 19, "a": 36, "pts": 55, "p_gp": 2.39, "plus_minus": 10, "pim": 6 },
+        { "league": "AHL", "team": "San Jose Barracuda", "gp": 2, "g": 0, "a": 1, "pts": 1, "p_gp": 0.5, "plus_minus": 2, "pim": 0 }
+      ],
+      "baseline_2025_26": { "league": "NHL", "team": "San Jose Sharks", "gp": 28, "g": 9, "a": 10, "pts": 19, "p_gp": 0.68 },
+      "fallback_2026_27": [
+        { "league": "NHL", "team": "San Jose Sharks", "gp": 11, "g": 2, "a": 2, "pts": 4, "plus_minus": 1, "pim": 2 }
+      ],
+      "comparable": "Kirill Marchenko / Valeri Nichushkin",
+      "expectation_status": "Stalled by Injury (Progressing)",
+      "notes": "On IR since Oct 22 (left arm); traveling with Sharks on 3-game road trip (Dec 16–22), close to full team practice."
+    },
+    {
+      "id": "leo-sahlin-wallenius",
+      "name": "Leo Sahlin Wallenius",
+      "position": "LHD",
+      "is_goalie": false,
+      "age": 20,
+      "draft": { "year": 2024, "round": 2, "overall": 53 },
+      "status": "Active",
+      "team": "San Jose Barracuda",
+      "league": "AHL",
+      "feeds": [
+        { "provider": "hockeytech", "league": "AHL", "player_id": null }
+      ],
+      "baseline_2022_23": { "league": "J18 Region", "team": "Växjö Lakers HC J18", "gp": 16, "g": 7, "a": 8, "pts": 15, "p_gp": 0.94, "plus_minus": 16, "pim": 10 },
+      "baseline_2023_24": [
+        { "league": "J20 Nationell", "team": "Växjö Lakers HC J20", "gp": 43, "g": 11, "a": 31, "pts": 42, "p_gp": 0.98, "plus_minus": 20, "pim": 38 },
+        { "league": "J18 Region", "team": "Växjö Lakers HC J18", "gp": 3, "g": 0, "a": 1, "pts": 1, "p_gp": 0.33, "plus_minus": 1, "pim": 4 }
+      ],
+      "baseline_2024_25": [
+        { "league": "SHL", "team": "Växjö Lakers HC", "gp": 16, "g": 1, "a": 4, "pts": 5, "p_gp": 0.31, "plus_minus": 0, "pim": 0 },
+        { "league": "HockeyAllsvenskan", "team": "Nybro Vikings IF", "gp": 14, "g": 1, "a": 5, "pts": 6, "p_gp": 0.43, "plus_minus": -4, "pim": 12 },
+        { "league": "J20 Nationell", "team": "Växjö Lakers HC J20", "gp": 8, "g": 3, "a": 11, "pts": 14, "p_gp": 1.75, "plus_minus": 4, "pim": 2 },
+        { "league": "Liiga", "team": "TPS", "gp": 7, "g": 1, "a": 2, "pts": 3, "p_gp": 0.43, "plus_minus": 0, "pim": 2 }
+      ],
+      "baseline_2025_26": { "league": "SHL", "team": "Växjö Lakers HC", "gp": 32, "g": 3, "a": 10, "pts": 13, "p_gp": 0.41, "plus_minus": 3, "pim": 14 },
+      "fallback_2026_27": [
+        { "league": "AHL", "team": "San Jose Barracuda", "gp": 23, "g": 2, "a": 9, "pts": 11, "plus_minus": -15, "pim": 14 }
+      ],
+      "comparable": null,
+      "expectation_status": "Trending Up",
+      "notes": "4-point breakout (1G, 3A) Dec 1 vs Bakersfield; climbing AHL scoring pace."
+    },
+    {
+      "id": "carson-wetsch",
+      "name": "Carson Wetsch",
+      "position": "RW",
+      "is_goalie": false,
+      "age": 20,
+      "draft": { "year": 2024, "round": 3, "overall": 82 },
+      "status": "Active",
+      "team": "San Jose Barracuda",
+      "league": "AHL",
+      "feeds": [
+        { "provider": "hockeytech", "league": "AHL", "player_id": null }
+      ],
+      "baseline_2022_23": { "league": "WHL", "team": "Calgary Hitmen", "gp": 45, "g": 10, "a": 11, "pts": 21, "p_gp": 0.47, "plus_minus": -11, "pim": 22 },
+      "baseline_2023_24": { "league": "WHL", "team": "Calgary Hitmen", "gp": 67, "g": 25, "a": 25, "pts": 50, "p_gp": 0.75, "plus_minus": -4, "pim": 89 },
+      "baseline_2024_25": { "league": "WHL", "team": "Calgary Hitmen", "gp": 68, "g": 33, "a": 20, "pts": 53, "p_gp": 0.78, "plus_minus": 6, "pim": 68 },
+      "baseline_2025_26": { "league": "WHL", "team": "Kelowna Rockets", "gp": 65, "g": 22, "a": 50, "pts": 72, "p_gp": 1.11, "plus_minus": 14, "pim": 80 },
+      "fallback_2026_27": [
+        { "league": "AHL", "team": "San Jose Barracuda", "gp": 29, "g": 1, "a": 8, "pts": 9, "plus_minus": -2, "pim": 24 }
+      ],
+      "comparable": null,
+      "expectation_status": "Adjusting",
+      "notes": "Added 2 assists over last 2 AHL games (0.31 P/GP); settling into physical rookie pro role."
+    },
+    {
+      "id": "colton-roberts",
+      "name": "Colton Roberts",
+      "position": "D",
+      "is_goalie": false,
+      "age": 20,
+      "draft": { "year": 2024, "round": 5, "overall": 131 },
+      "status": "Active",
+      "team": "Colorado College",
+      "league": "NCAA",
+      "feeds": [
+        { "provider": "ncaa", "league": "NCAA", "team_slug": "colorado-college", "player_id": null }
+      ],
+      "baseline_2022_23": { "league": "WHL", "team": "Vancouver Giants", "gp": 62, "g": 3, "a": 8, "pts": 11, "p_gp": 0.18, "plus_minus": -20, "pim": 19 },
+      "baseline_2023_24": { "league": "WHL", "team": "Vancouver Giants", "gp": 62, "g": 7, "a": 20, "pts": 27, "p_gp": 0.44, "plus_minus": -30, "pim": 49 },
+      "baseline_2024_25": { "league": "WHL", "team": "Vancouver Giants", "gp": 66, "g": 6, "a": 30, "pts": 36, "p_gp": 0.55, "plus_minus": -3, "pim": 84 },
+      "baseline_2025_26": [
+        { "league": "NCAA", "team": "Colorado College", "gp": 29, "g": 3, "a": 8, "pts": 11, "p_gp": 0.38, "plus_minus": -2, "pim": 16 }
+      ],
+      "fallback_2026_27": [
+        { "league": "NCAA", "team": "Colorado College", "gp": 20, "g": 5, "a": 5, "pts": 10, "plus_minus": 10, "pim": 12 }
+      ],
+      "comparable": null,
+      "expectation_status": "Exceeding",
+      "notes": "Strong 0.50 P/GP, 5 goals, and +10 rating as a 6'4\" college blueliner."
+    },
+    {
+      "id": "nate-misskey",
+      "name": "Nate Misskey",
+      "position": "D",
+      "is_goalie": false,
+      "age": 21,
+      "draft": { "year": 2024, "round": 5, "overall": 143 },
+      "status": "Active",
+      "team": "UMass-Lowell",
+      "league": "NCAA",
+      "feeds": [
+        { "provider": "ncaa", "league": "NCAA", "team_slug": "umass-lowell", "player_id": null }
+      ],
+      "baseline_2022_23": { "league": "WHL", "team": "Victoria Royals", "gp": 65, "g": 5, "a": 9, "pts": 14, "p_gp": 0.22, "plus_minus": -19, "pim": 66 },
+      "baseline_2023_24": { "league": "WHL", "team": "Victoria Royals", "gp": 44, "g": 7, "a": 27, "pts": 34, "p_gp": 0.77, "plus_minus": 11, "pim": 54 },
+      "baseline_2024_25": { "league": "WHL", "team": "Victoria Royals", "gp": 63, "g": 10, "a": 37, "pts": 47, "p_gp": 0.75, "plus_minus": 24, "pim": 32 },
+      "baseline_2025_26": [
+        { "league": "NCAA", "team": "UMass-Lowell", "gp": 35, "g": 4, "a": 6, "pts": 10, "p_gp": 0.29, "plus_minus": -6, "pim": 14 }
+      ],
+      "fallback_2026_27": [
+        { "league": "NCAA", "team": "UMass-Lowell", "gp": 17, "g": 1, "a": 6, "pts": 7, "plus_minus": -3, "pim": 12 }
+      ],
+      "comparable": null,
+      "expectation_status": "Exceeding",
+      "notes": "Solid 0.41 P/GP impact as a 6'4\" college defenseman."
+    },
+    {
+      "id": "quentin-musty",
+      "name": "Quentin Musty",
+      "position": "LW",
+      "is_goalie": false,
+      "age": 21,
+      "draft": { "year": 2023, "round": 1, "overall": 26 },
+      "status": "IR",
+      "team": "San Jose Barracuda",
+      "league": "AHL",
+      "feeds": [
+        { "provider": "hockeytech", "league": "AHL", "player_id": null }
+      ],
+      "baseline_2021_22": { "league": "OHL", "team": "Sudbury Wolves", "gp": 50, "g": 12, "a": 19, "pts": 31, "p_gp": 0.62, "plus_minus": -21, "pim": 70 },
+      "baseline_2022_23": { "league": "OHL", "team": "Sudbury Wolves", "gp": 53, "g": 26, "a": 52, "pts": 78, "p_gp": 1.47, "plus_minus": 16, "pim": 71 },
+      "baseline_2023_24": { "league": "OHL", "team": "Sudbury Wolves", "gp": 53, "g": 43, "a": 59, "pts": 102, "p_gp": 1.92, "plus_minus": 19, "pim": 72 },
+      "baseline_2024_25": [
+        { "league": "OHL", "team": "Sudbury Wolves", "gp": 33, "g": 30, "a": 29, "pts": 59, "p_gp": 1.79, "plus_minus": 1, "pim": 14 },
+        { "league": "AHL", "team": "San Jose Barracuda", "gp": 3, "g": 0, "a": 0, "pts": 0, "p_gp": 0, "plus_minus": 0, "pim": 4 }
+      ],
+      "baseline_2025_26": { "league": "AHL", "team": "San Jose Barracuda", "gp": 61, "g": 21, "a": 24, "pts": 45, "p_gp": 0.74 },
+      "fallback_2026_27": [
+        { "league": "AHL", "team": "San Jose Barracuda", "gp": 0, "g": 0, "a": 0, "pts": 0, "plus_minus": 0, "pim": 0 }
+      ],
+      "comparable": "Tyson Foerster / Jake Neighbours",
+      "expectation_status": "Derailed by Injury (Progressing)",
+      "notes": "Facial injury from Rookie Faceoff; traveling with Sharks on road trip in orange non-contact jersey, week-to-week."
+    },
+    {
+      "id": "luca-cagnoni",
+      "name": "Luca Cagnoni",
+      "position": "LHD",
+      "is_goalie": false,
+      "age": 21,
+      "draft": { "year": 2023, "round": 4, "overall": 123 },
+      "status": "Active",
+      "team": "San Jose Sharks",
+      "league": "NHL",
+      "feeds": [
+        { "provider": "nhl", "league": "NHL", "player_id": 8484152 },
+        { "provider": "hockeytech", "league": "AHL", "player_id": 10226 }
+      ],
+      "baseline_2021_22": { "league": "WHL", "team": "Portland Winterhawks", "gp": 63, "g": 9, "a": 27, "pts": 36, "p_gp": 0.57, "plus_minus": 32, "pim": 12 },
+      "baseline_2022_23": { "league": "WHL", "team": "Portland Winterhawks", "gp": 67, "g": 17, "a": 47, "pts": 64, "p_gp": 0.96, "plus_minus": 11, "pim": 46 },
+      "baseline_2023_24": { "league": "WHL", "team": "Portland Winterhawks", "gp": 65, "g": 18, "a": 72, "pts": 90, "p_gp": 1.38, "plus_minus": 47, "pim": 34 },
+      "baseline_2024_25": [
+        { "league": "AHL", "team": "San Jose Barracuda", "gp": 64, "g": 16, "a": 36, "pts": 52, "p_gp": 0.81, "plus_minus": -7, "pim": 28 },
+        { "league": "NHL", "team": "San Jose Sharks", "gp": 6, "g": 0, "a": 2, "pts": 2, "p_gp": 0.33, "plus_minus": -4, "pim": 8 }
+      ],
+      "baseline_2025_26": { "league": "AHL", "team": "San Jose Barracuda", "gp": 67, "g": 8, "a": 35, "pts": 43, "p_gp": 0.64 },
+      "fallback_2026_27": [
+        { "league": "NHL", "team": "San Jose Sharks", "gp": 20, "g": 2, "a": 4, "pts": 6, "plus_minus": -5, "pim": 10 },
+        { "league": "AHL", "team": "San Jose Barracuda", "gp": 12, "g": 4, "a": 3, "pts": 7, "plus_minus": -5, "pim": 0 }
+      ],
+      "comparable": "Vince Dunn / Shayne Gostisbehere",
+      "expectation_status": "Rebounding",
+      "notes": "Added 1G, 1A in mid-December Sharks wins (6 pts in 20 NHL GP, 0.30 P/GP); holding regular NHL minutes."
+    },
+    {
+      "id": "axel-landen",
+      "name": "Axel Landén",
+      "position": "RHD",
+      "is_goalie": false,
+      "age": 21,
+      "draft": { "year": 2023, "round": 5, "overall": 130 },
+      "status": "Active",
+      "team": "TPS",
+      "league": "Liiga",
+      "feeds": [
+        { "provider": "liiga", "league": "Liiga", "player_id": null }
+      ],
+      "baseline_2021_22": [
+        { "league": "J18 Region", "team": "HV71 J18", "gp": 20, "g": 4, "a": 15, "pts": 19, "p_gp": 0.95, "plus_minus": 19, "pim": 40 },
+        { "league": "J20 Nationell", "team": "HV71 J20", "gp": 3, "g": 0, "a": 0, "pts": 0, "p_gp": 0.00, "plus_minus": 1, "pim": 2 }
+      ],
+      "baseline_2022_23": [
+        { "league": "J20 Nationell", "team": "HV71 J20", "gp": 44, "g": 10, "a": 6, "pts": 16, "p_gp": 0.36, "plus_minus": 16, "pim": 47 },
+        { "league": "J18 Region", "team": "HV71 J18", "gp": 6, "g": 2, "a": 3, "pts": 5, "p_gp": 0.83, "plus_minus": 3, "pim": 2 }
+      ],
+      "baseline_2023_24": [
+        { "league": "SHL", "team": "HV71", "gp": 35, "g": 0, "a": 0, "pts": 0, "p_gp": 0, "plus_minus": -15, "pim": 8 },
+        { "league": "J20 Nationell", "team": "HV71 J20", "gp": 20, "g": 1, "a": 11, "pts": 12, "p_gp": 0.6, "plus_minus": 3, "pim": 22 }
+      ],
+      "baseline_2024_25": [
+        { "league": "HockeyAllsvenskan", "team": "IK Oskarshamn", "gp": 45, "g": 2, "a": 6, "pts": 8, "p_gp": 0.18, "plus_minus": 5, "pim": 29 },
+        { "league": "SHL", "team": "HV71", "gp": 4, "g": 0, "a": 0, "pts": 0, "p_gp": 0, "plus_minus": 0, "pim": 2 },
+        { "league": "AHL", "team": "San Jose Barracuda", "gp": 2, "g": 0, "a": 0, "pts": 0, "p_gp": 0, "plus_minus": 1, "pim": 0 }
+      ],
+      "baseline_2025_26": [
+        { "league": "Liiga", "team": "TPS", "gp": 57, "g": 2, "a": 6, "pts": 8, "p_gp": 0.14, "plus_minus": 6, "pim": 34 }
+      ],
+      "fallback_2026_27": [
+        { "league": "Liiga", "team": "TPS", "gp": 31, "g": 2, "a": 8, "pts": 10, "plus_minus": 10, "pim": 37 }
+      ],
+      "comparable": null,
+      "expectation_status": "Meeting",
+      "notes": "Reached 10 points with physical +10 two-way play in Finland's top league."
+    },
+    {
+      "id": "eric-pohlkamp",
+      "name": "Eric Pohlkamp",
+      "position": "RHD",
+      "is_goalie": false,
+      "age": 22,
+      "draft": { "year": 2023, "round": 5, "overall": 132 },
+      "status": "Active",
+      "team": "San Jose Barracuda",
+      "league": "AHL",
+      "feeds": [
+        { "provider": "hockeytech", "league": "AHL", "player_id": null },
+        { "provider": "nhl", "league": "NHL", "player_id": 8484421 }
+      ],
+      "baseline_2021_22": { "league": "USHL", "team": "Cedar Rapids RoughRiders", "gp": 61, "g": 7, "a": 11, "pts": 18, "p_gp": 0.30 },
+      "baseline_2022_23": { "league": "USHL", "team": "Cedar Rapids RoughRiders", "gp": 59, "g": 16, "a": 35, "pts": 51, "p_gp": 0.86, "plus_minus": -1, "pim": 26 },
+      "baseline_2023_24": { "league": "NCAA", "team": "Bemidji State Univ.", "gp": 32, "g": 11, "a": 13, "pts": 24, "p_gp": 0.75, "plus_minus": 4, "pim": 18 },
+      "baseline_2024_25": { "league": "NCAA", "team": "Univ. of Denver", "gp": 44, "g": 11, "a": 24, "pts": 35, "p_gp": 0.8, "plus_minus": 31, "pim": 22 },
+      "baseline_2025_26": { "league": "NCAA", "team": "Univ. of Denver", "gp": 43, "g": 18, "a": 21, "pts": 39, "p_gp": 0.91, "plus_minus": 24, "pim": 33 },
+      "fallback_2026_27": [
+        { "league": "AHL", "team": "San Jose Barracuda", "gp": 16, "g": 1, "a": 10, "pts": 11, "plus_minus": -3, "pim": 4 },
+        { "league": "NHL", "team": "San Jose Sharks", "gp": 11, "g": 1, "a": 2, "pts": 3, "plus_minus": 0, "pim": 0 }
+      ],
+      "comparable": "Torey Krug / Sean Walker",
+      "expectation_status": "Exceeding",
+      "notes": "0.69 P/GP in AHL since Dec 4 reassignment for heavy minutes; 2025-26 Sharks Prospect of the Year."
+    },
+    {
+      "id": "david-klee",
+      "name": "David Klee",
+      "position": "C/F",
+      "is_goalie": false,
+      "age": 21,
+      "draft": { "year": 2023, "round": 7, "overall": 196 },
+      "status": "Active",
+      "team": "Univ. of Notre Dame",
+      "league": "NCAA",
+      "feeds": [
+        { "provider": "ncaa", "league": "NCAA", "team_slug": "notre-dame", "player_id": null }
+      ],
+      "baseline_2021_22": [
+        { "league": "16U AAA", "team": "Colorado Thunderbirds 16U AAA", "gp": 61, "g": 44, "a": 75, "pts": 119, "p_gp": 1.95, "plus_minus": 51 },
+        { "league": "T1EHL 16U", "team": "Colorado Thunderbirds 16U AAA", "gp": 20, "g": 17, "a": 21, "pts": 38, "p_gp": 1.90, "pim": 32 }
+      ],
+      "baseline_2022_23": { "league": "USHL", "team": "Waterloo Black Hawks", "gp": 57, "g": 3, "a": 10, "pts": 13, "p_gp": 0.23, "plus_minus": -1, "pim": 92 },
+      "baseline_2023_24": { "league": "USHL", "team": "Muskegon Lumberjacks", "gp": 62, "g": 15, "a": 25, "pts": 40, "p_gp": 0.65, "plus_minus": 4, "pim": 99 },
+      "baseline_2024_25": { "league": "USHL", "team": "Muskegon Lumberjacks", "gp": 58, "g": 19, "a": 26, "pts": 45, "p_gp": 0.78, "plus_minus": 14, "pim": 111 },
+      "baseline_2025_26": { "league": "NCAA", "team": "Univ. of North Dakota", "gp": 24, "g": 3, "a": 3, "pts": 6, "p_gp": 0.25, "plus_minus": 4, "pim": 14 },
+      "fallback_2026_27": [
+        { "league": "NCAA", "team": "Univ. of Notre Dame", "gp": 16, "g": 0, "a": 0, "pts": 0, "plus_minus": -6, "pim": 33 }
+      ],
+      "comparable": null,
+      "expectation_status": "Below",
+      "notes": "Pointless through 16 games with 33 PIM at Notre Dame."
+    },
+    {
+      "id": "yegor-rimashevsky",
+      "name": "Yegor Rimashevsky",
+      "position": "RW/LW",
+      "is_goalie": false,
+      "age": 21,
+      "draft": { "year": 2023, "round": 7, "overall": 203 },
+      "status": "IR",
+      "team": "Dynamo Moskva",
+      "league": "KHL",
+      "feeds": [
+        { "provider": "khl", "league": "KHL", "player_id": null }
+      ],
+      "baseline_2021_22": null,
+      "baseline_2022_23": { "league": "MHL", "team": "MHK Dynamo Moskva", "gp": 29, "g": 13, "a": 13, "pts": 26, "p_gp": 0.9, "plus_minus": 5, "pim": 8 },
+      "baseline_2023_24": [
+        { "league": "KHL", "team": "Dynamo Moskva", "gp": 45, "g": 5, "a": 9, "pts": 14, "p_gp": 0.31, "plus_minus": 7, "pim": 4 },
+        { "league": "MHL", "team": "MHK Dynamo Moskva", "gp": 12, "g": 4, "a": 9, "pts": 13, "p_gp": 1.08, "plus_minus": 11, "pim": 2 }
+      ],
+      "baseline_2024_25": { "league": "KHL", "team": "Dynamo Moskva", "gp": 58, "g": 7, "a": 8, "pts": 15, "p_gp": 0.26, "plus_minus": -6, "pim": 18 },
+      "baseline_2025_26": { "league": "KHL", "team": "Dynamo Moskva", "gp": 61, "g": 10, "a": 2, "pts": 12, "p_gp": 0.20, "plus_minus": -3, "pim": 6 },
+      "fallback_2026_27": [
+        { "league": "KHL", "team": "Dynamo Moskva", "gp": 15, "g": 8, "a": 5, "pts": 13, "plus_minus": 8, "pim": 6 }
+      ],
+      "comparable": null,
+      "expectation_status": "Far Exceeding (Injured)",
+      "notes": "Out injured with no set return date as of Dec 16; torrid 0.87 P/GP and +8 rating in the KHL prior to injury."
+    },
+    {
+      "id": "filip-bystedt",
+      "name": "Filip Bystedt",
+      "position": "C/W",
+      "is_goalie": false,
+      "age": 22,
+      "draft": { "year": 2022, "round": 1, "overall": 27 },
+      "status": "Active",
+      "team": "San Jose Barracuda",
+      "league": "AHL",
+      "feeds": [
+        { "provider": "hockeytech", "league": "AHL", "player_id": null },
+        { "provider": "nhl", "league": "NHL", "player_id": 8483428 }
+      ],
+      "baseline_2020_21": [
+        { "league": "J20 Nationell", "team": "Linköping HC J20", "gp": 15, "g": 5, "a": 7, "pts": 12, "p_gp": 0.80, "plus_minus": 8, "pim": 2 },
+        { "league": "SHL", "team": "Linköping HC", "gp": 1, "g": 0, "a": 0, "pts": 0, "p_gp": 0.00, "plus_minus": 0, "pim": 0 }
+      ],
+      "baseline_2021_22": [
+        { "league": "J20 Nationell", "team": "Linköping HC J20", "gp": 40, "g": 16, "a": 33, "pts": 49, "p_gp": 1.23, "plus_minus": 23, "pim": 40 },
+        { "league": "SHL", "team": "Linköping HC", "gp": 15, "g": 1, "a": 1, "pts": 2, "p_gp": 0.13, "plus_minus": -2, "pim": 0 },
+        { "league": "J18 Region", "team": "Linköping HC J18", "gp": 2, "g": 1, "a": 2, "pts": 3, "p_gp": 1.5, "plus_minus": -1, "pim": 0 }
+      ],
+      "baseline_2022_23": [
+        { "league": "SHL", "team": "Linköping HC", "gp": 45, "g": 7, "a": 13, "pts": 20, "p_gp": 0.44, "plus_minus": -12, "pim": 8 },
+        { "league": "J20 Nationell", "team": "Linköping HC J20", "gp": 1, "g": 0, "a": 0, "pts": 0, "p_gp": 0, "plus_minus": 0, "pim": 0 }
+      ],
+      "baseline_2023_24": [
+        { "league": "SHL", "team": "Linköping HC", "gp": 47, "g": 8, "a": 9, "pts": 17, "p_gp": 0.36, "plus_minus": 6, "pim": 2 },
+        { "league": "AHL", "team": "San Jose Barracuda", "gp": 8, "g": 4, "a": 3, "pts": 7, "p_gp": 0.88, "plus_minus": -1, "pim": 8 }
+      ],
+      "baseline_2024_25": { "league": "AHL", "team": "San Jose Barracuda", "gp": 50, "g": 12, "a": 19, "pts": 31, "p_gp": 0.62, "plus_minus": 4, "pim": 26 },
+      "baseline_2025_26": { "league": "AHL", "team": "San Jose Barracuda", "gp": 65, "g": 22, "a": 38, "pts": 60, "p_gp": 0.92 },
+      "fallback_2026_27": [
+        { "league": "AHL", "team": "San Jose Barracuda", "gp": 16, "g": 6, "a": 6, "pts": 12, "plus_minus": -17, "pim": 8 },
+        { "league": "NHL", "team": "San Jose Sharks", "gp": 5, "g": 0, "a": 0, "pts": 0, "plus_minus": -3, "pim": 2 }
+      ],
+      "comparable": "Charlie Coyle / Joel Eriksson Ek",
+      "expectation_status": "Mixed",
+      "notes": "Made NHL debut (0 pts in 5 GP); 0.75 P/GP in AHL (down -0.17 YoY) with -17 rating."
+    },
+    {
+      "id": "cameron-lund",
+      "name": "Cameron Lund",
+      "position": "C/W",
+      "is_goalie": false,
+      "age": 22,
+      "draft": { "year": 2022, "round": 2, "overall": 34 },
+      "status": "Active",
+      "team": "San Jose Sharks",
+      "league": "NHL",
+      "feeds": [
+        { "provider": "nhl", "league": "NHL", "player_id": 8483481 },
+        { "provider": "hockeytech", "league": "AHL", "player_id": 10692 }
+      ],
+      "baseline_2020_21": [
+        { "league": "NCDC", "team": "Boston Junior Bruins", "gp": 40, "g": 17, "a": 17, "pts": 34, "p_gp": 0.85, "pim": 30 },
+        { "league": "USHS-Prep", "team": "Cushing Academy", "gp": 3, "g": 0, "a": 0, "pts": 0, "p_gp": 0.00 },
+        { "league": "USHL", "team": "Green Bay Gamblers", "gp": 2, "g": 1, "a": 0, "pts": 1, "p_gp": 0.50, "pim": 2 }
+      ],
+      "baseline_2021_22": [
+        { "league": "USHL", "team": "Green Bay Gamblers", "gp": 62, "g": 25, "a": 25, "pts": 50, "p_gp": 0.81, "plus_minus": -22, "pim": 49 },
+        { "league": "NTDP", "team": "U.S. National U18 Team", "gp": 1, "g": 0, "a": 1, "pts": 1, "p_gp": 1, "plus_minus": 1, "pim": 0 }
+      ],
+      "baseline_2022_23": { "league": "NCAA", "team": "Northeastern Univ.", "gp": 35, "g": 7, "a": 16, "pts": 23, "p_gp": 0.66, "plus_minus": 1, "pim": 16 },
+      "baseline_2023_24": { "league": "NCAA", "team": "Northeastern Univ.", "gp": 35, "g": 11, "a": 19, "pts": 30, "p_gp": 0.86, "plus_minus": -7, "pim": 22 },
+      "baseline_2024_25": [
+        { "league": "NCAA", "team": "Northeastern Univ.", "gp": 37, "g": 18, "a": 22, "pts": 40, "p_gp": 1.08, "plus_minus": 1, "pim": 14 },
+        { "league": "NHL", "team": "San Jose Sharks", "gp": 11, "g": 2, "a": 1, "pts": 3, "p_gp": 0.27, "plus_minus": -10, "pim": 4 }
+      ],
+      "baseline_2025_26": { "league": "AHL", "team": "San Jose Barracuda", "gp": 37, "g": 9, "a": 16, "pts": 25, "p_gp": 0.68 },
+      "fallback_2026_27": [
+        { "league": "NHL", "team": "San Jose Sharks", "gp": 7, "g": 0, "a": 1, "pts": 1, "plus_minus": -2, "pim": 0 },
+        { "league": "AHL", "team": "San Jose Barracuda", "gp": 13, "g": 1, "a": 7, "pts": 8, "plus_minus": -8, "pim": 4 }
+      ],
+      "comparable": null,
+      "expectation_status": "Meeting (Depth Role)",
+      "notes": "Recorded first NHL point of 2026-27 (assist vs VAN Dec 14); holding 4th-line NHL spot (11:19 ATOI, 18 career NHL GP)."
+    },
+    {
+      "id": "mattias-havelid",
+      "name": "Mattias Hävelid",
+      "position": "RHD",
+      "is_goalie": false,
+      "age": 22,
+      "draft": { "year": 2022, "round": 2, "overall": 45 },
+      "status": "Active",
+      "team": "San Jose Barracuda",
+      "league": "AHL",
+      "feeds": [
+        { "provider": "hockeytech", "league": "AHL", "player_id": null }
+      ],
+      "baseline_2020_21": { "league": "J20 Nationell", "team": "Linköping HC J20", "gp": 12, "g": 0, "a": 6, "pts": 6, "p_gp": 0.50, "plus_minus": 6, "pim": 6 },
+      "baseline_2021_22": [
+        { "league": "J20 Nationell", "team": "Linköping HC J20", "gp": 29, "g": 10, "a": 9, "pts": 19, "p_gp": 0.66, "plus_minus": 16, "pim": 2 },
+        { "league": "SHL", "team": "Linköping HC", "gp": 23, "g": 0, "a": 0, "pts": 0, "p_gp": 0, "plus_minus": -4, "pim": 0 },
+        { "league": "J18 Region", "team": "Linköping HC J18", "gp": 2, "g": 2, "a": 1, "pts": 3, "p_gp": 1.5, "plus_minus": 0, "pim": 0 }
+      ],
+      "baseline_2022_23": { "league": "SHL", "team": "Linköping HC", "gp": 25, "g": 4, "a": 2, "pts": 6, "p_gp": 0.24, "plus_minus": -6, "pim": 2 },
+      "baseline_2023_24": [
+        { "league": "SHL", "team": "Linköping HC", "gp": 43, "g": 2, "a": 10, "pts": 12, "p_gp": 0.28, "plus_minus": -8, "pim": 8 },
+        { "league": "J20 Nationell", "team": "Linköping HC J20", "gp": 2, "g": 1, "a": 1, "pts": 2, "p_gp": 1, "plus_minus": 1, "pim": 0 }
+      ],
+      "baseline_2024_25": [
+        { "league": "SHL", "team": "Linköping HC", "gp": 19, "g": 0, "a": 1, "pts": 1, "p_gp": 0.05, "plus_minus": -10, "pim": 4 },
+        { "league": "HockeyAllsvenskan", "team": "Djurgårdens IF", "gp": 18, "g": 2, "a": 12, "pts": 14, "p_gp": 0.78, "plus_minus": 7, "pim": 4 }
+      ],
+      "baseline_2025_26": { "league": "AHL", "team": "San Jose Barracuda", "gp": 44, "g": 5, "a": 10, "pts": 15, "p_gp": 0.34 },
+      "fallback_2026_27": [
+        { "league": "AHL", "team": "San Jose Barracuda", "gp": 28, "g": 1, "a": 5, "pts": 6, "plus_minus": -10, "pim": 2 }
+      ],
+      "comparable": null,
+      "expectation_status": "Below",
+      "notes": "Picked up 2 assists over last 2 AHL games (0.21 P/GP), still down -0.13 P/GP YoY with -10 rating."
+    },
+    {
+      "id": "michael-fisher",
+      "name": "Michael Fisher",
+      "position": "D",
+      "is_goalie": false,
+      "age": 22,
+      "draft": { "year": 2022, "round": 3, "overall": 76 },
+      "status": "Active",
+      "team": "Cornell Univ.",
+      "league": "NCAA",
+      "feeds": [
+        { "provider": "ncaa", "league": "NCAA", "team_slug": "cornell", "player_id": null }
+      ],
+      "baseline_2020_21": null,
+      "baseline_2021_22": { "league": "USHS-Prep", "team": "St. Mark's School", "gp": 28, "g": 13, "a": 37, "pts": 50, "p_gp": 1.79 },
+      "baseline_2022_23": { "league": "USHL", "team": "Youngstown Phantoms", "gp": 14, "g": 0, "a": 0, "pts": 0, "p_gp": 0, "plus_minus": -4, "pim": 6 },
+      "baseline_2023_24": { "league": "NCAA", "team": "Northeastern Univ.", "gp": 29, "g": 1, "a": 1, "pts": 2, "p_gp": 0.07, "plus_minus": -9, "pim": 14 },
+      "baseline_2024_25": { "league": "BCHL", "team": "Penticton Vees", "gp": 35, "g": 2, "a": 14, "pts": 16, "p_gp": 0.46, "pim": 41 },
+      "baseline_2025_26": { "league": "NCAA", "team": "Cornell Univ.", "gp": 33, "g": 1, "a": 7, "pts": 8, "p_gp": 0.24, "plus_minus": 12, "pim": 14 },
+      "fallback_2026_27": [
+        { "league": "NCAA", "team": "Cornell Univ.", "gp": 12, "g": 1, "a": 3, "pts": 4, "plus_minus": 1, "pim": 4 }
+      ],
+      "comparable": null,
+      "expectation_status": "Meeting",
+      "notes": "Steady +1 ECAC blueliner; added 2 assists in last 3 games."
+    },
+    {
+      "id": "joey-muldowney",
+      "name": "Joey Muldowney",
+      "position": "RW",
+      "is_goalie": false,
+      "age": 21,
+      "draft": { "year": 2022, "round": 6, "overall": 172 },
+      "status": "Active",
+      "team": "Univ. of Connecticut",
+      "league": "NCAA",
+      "feeds": [
+        { "provider": "ncaa", "league": "NCAA", "team_slug": "connecticut", "player_id": null }
+      ],
+      "baseline_2020_21": { "league": "16U AAA", "team": "Buffalo Jr. Sabres 16U AAA", "gp": 24, "g": 15, "a": 11, "pts": 26, "p_gp": 1.08, "pim": 8 },
+      "baseline_2021_22": [
+        { "league": "USHS-Prep", "team": "Nichols School", "gp": 56, "g": 57, "a": 40, "pts": 97, "p_gp": 1.73 },
+        { "league": "USHL", "team": "Des Moines Buccaneers", "gp": 3, "g": 1, "a": 1, "pts": 2, "p_gp": 0.67, "plus_minus": -3, "pim": 2 }
+      ],
+      "baseline_2022_23": { "league": "USHL", "team": "Des Moines Buccaneers", "gp": 61, "g": 15, "a": 14, "pts": 29, "p_gp": 0.48, "plus_minus": -13, "pim": 37 },
+      "baseline_2023_24": { "league": "NCAA", "team": "Univ. of Connecticut", "gp": 35, "g": 5, "a": 9, "pts": 14, "p_gp": 0.4, "plus_minus": -7, "pim": 12 },
+      "baseline_2024_25": { "league": "NCAA", "team": "Univ. of Connecticut", "gp": 39, "g": 29, "a": 18, "pts": 47, "p_gp": 1.21, "plus_minus": 27, "pim": 12 },
+      "baseline_2025_26": { "league": "NCAA", "team": "Univ. of Connecticut", "gp": 34, "g": 17, "a": 12, "pts": 29, "p_gp": 0.85, "plus_minus": 11, "pim": 25 },
+      "fallback_2026_27": [
+        { "league": "NCAA", "team": "Univ. of Connecticut", "gp": 18, "g": 10, "a": 9, "pts": 19, "plus_minus": -6, "pim": 4 }
+      ],
+      "comparable": null,
+      "expectation_status": "Far Exceeding",
+      "notes": "Leads all eligible Sharks prospects at 1.06 P/GP (19 pts in 18 GP)."
+    },
+    {
+      "id": "eli-barnett",
+      "name": "Eli Barnett",
+      "position": "D",
+      "is_goalie": false,
+      "age": 22,
+      "draft": { "year": 2022, "round": 7, "overall": 195 },
+      "status": "Active",
+      "team": "Univ. of New Brunswick",
+      "league": "USports",
+      "feeds": [
+        { "provider": "manual", "league": "USports", "player_id": null }
+      ],
+      "baseline_2020_21": { "league": "MJAHL", "team": "South Shore Lumberjacks", "gp": 22, "g": 0, "a": 6, "pts": 6, "p_gp": 0.27, "pim": 41 },
+      "baseline_2021_22": { "league": "BCHL", "team": "Victoria Grizzlies", "gp": 53, "g": 3, "a": 10, "pts": 13, "p_gp": 0.25, "pim": 40 },
+      "baseline_2022_23": { "league": "BCHL", "team": "Victoria Grizzlies", "gp": 52, "g": 4, "a": 5, "pts": 9, "p_gp": 0.17, "pim": 49 },
+      "baseline_2023_24": { "league": "NCAA", "team": "Univ. of Vermont", "gp": 24, "g": 0, "a": 5, "pts": 5, "p_gp": 0.21, "plus_minus": 6, "pim": 16 },
+      "baseline_2024_25": { "league": "NCAA", "team": "Univ. of Vermont", "gp": 8, "g": 0, "a": 0, "pts": 0, "p_gp": 0, "plus_minus": 6, "pim": 2 },
+      "baseline_2025_26": { "league": "USports", "team": "Univ. of New Brunswick", "gp": 28, "g": 0, "a": 8, "pts": 8, "p_gp": 0.29, "plus_minus": 17, "pim": 28 },
+      "fallback_2026_27": [
+        { "league": "USports", "team": "Univ. of New Brunswick", "gp": 1, "g": 0, "a": 0, "pts": 0, "plus_minus": 0, "pim": 0 }
+      ],
+      "comparable": null,
+      "expectation_status": "Below / Limited",
+      "notes": "Only 1 appearance this season; long-shot NHL signing candidate."
+    },
+    {
+      "id": "reese-laubach",
+      "name": "Reese Laubach",
+      "position": "C",
+      "is_goalie": false,
+      "age": 22,
+      "draft": { "year": 2022, "round": 7, "overall": 217 },
+      "status": "Active",
+      "team": "Penn State Univ.",
+      "league": "NCAA",
+      "feeds": [
+        { "provider": "ncaa", "league": "NCAA", "team_slug": "penn-state", "player_id": null }
+      ],
+      "baseline_2020_21": [
+        { "league": "18U AAA", "team": "Northstar Christian Acad 18U AAA", "gp": 43, "g": 27, "a": 36, "pts": 63, "p_gp": 1.47 },
+        { "league": "NAPHL 18U", "team": "Northstar Christian Acad 18U AAA", "gp": 13, "g": 9, "a": 14, "pts": 23, "p_gp": 1.77 }
+      ],
+      "baseline_2021_22": [
+        { "league": "18U AAA", "team": "Northstar Christian Acad 18U AAA", "gp": 57, "g": 51, "a": 51, "pts": 102, "p_gp": 1.79, "pim": 83 },
+        { "league": "NAPHL 18U", "team": "Northstar Christian Acad 18U AAA", "gp": 26, "g": 19, "a": 26, "pts": 45, "p_gp": 1.73, "pim": 47 },
+        { "league": "USHL", "team": "Youngstown Phantoms", "gp": 2, "g": 0, "a": 0, "pts": 0, "p_gp": 0, "plus_minus": 0, "pim": 0 }
+      ],
+      "baseline_2022_23": [
+        { "league": "USHL", "team": "Omaha Lancers", "gp": 33, "g": 9, "a": 11, "pts": 20, "p_gp": 0.61, "plus_minus": -3, "pim": 36 },
+        { "league": "USHL", "team": "Youngstown Phantoms", "gp": 17, "g": 2, "a": 2, "pts": 4, "p_gp": 0.24, "plus_minus": -3, "pim": 25 }
+      ],
+      "baseline_2023_24": { "league": "NCAA", "team": "Penn State Univ.", "gp": 35, "g": 10, "a": 12, "pts": 22, "p_gp": 0.63, "plus_minus": 4, "pim": 48 },
+      "baseline_2024_25": { "league": "NCAA", "team": "Penn State Univ.", "gp": 35, "g": 15, "a": 15, "pts": 30, "p_gp": 0.86, "plus_minus": 9, "pim": 59 },
+      "baseline_2025_26": { "league": "NCAA", "team": "Penn State Univ.", "gp": 37, "g": 12, "a": 16, "pts": 28, "p_gp": 0.76, "plus_minus": -5, "pim": 30 },
+      "fallback_2026_27": [
+        { "league": "NCAA", "team": "Penn State Univ.", "gp": 17, "g": 1, "a": 4, "pts": 5, "plus_minus": -8, "pim": 14 }
+      ],
+      "comparable": null,
+      "expectation_status": "Below",
+      "notes": "Modest secondary offense (0.29 P/GP) and -8 rating as an older NCAA forward."
+    },
+    {
+      "id": "brady-knowling",
+      "name": "Brady Knowling",
+      "position": "G",
+      "is_goalie": true,
+      "age": 18,
+      "draft": { "year": 2026, "round": 4, "overall": 127 },
+      "status": "Active",
+      "team": "Saginaw Spirit",
+      "league": "OHL",
+      "feeds": [
+        { "provider": "hockeytech", "league": "OHL", "player_id": null }
+      ],
+      "baseline_2024_25": [
+        { "league": "USHL", "team": "USNTDP Juniors", "gp": 13, "w": 1, "l": 7, "ot": 1, "gaa": 6.83, "sv_pct": 0.813, "so": 0 },
+        { "league": "NTDP", "team": "U.S. National U17 Team", "gp": 12, "w": 2, "l": 8, "ot": 0, "gaa": 6.22, "sv_pct": 0.829, "so": 0 }
+      ],
+      "baseline_2025_26": [
+        { "league": "NTDP", "team": "U.S. National U18 Team", "gp": 33, "w": 15, "l": 12, "ot": 0, "gaa": 3.56, "sv_pct": 0.880, "so": 0 },
+        { "league": "USHL", "team": "USNTDP Juniors", "gp": 15, "w": 8, "l": 5, "ot": 1, "gaa": 3.33, "sv_pct": 0.886, "so": 0 },
+        { "league": "NTDP U17", "team": "U.S. National U17 Team", "gp": 1, "gaa": 2.01, "sv_pct": 0.946 }
+      ],
+      "fallback_2026_27": [
+        { "league": "OHL", "team": "Saginaw Spirit", "gp": 21, "w": 10, "l": 7, "ot": 3, "gaa": 3.20, "sv_pct": 0.891, "so": 1 }
+      ],
+      "comparable": null,
+      "expectation_status": "Trending Up / Recognized",
+      "notes": "At Team USA 2027 WJC camp (Dec 15–17) as sole returning goalie and projected starter."
+    },
+    {
+      "id": "joshua-ravensbergen",
+      "name": "Joshua Ravensbergen",
+      "position": "G",
+      "is_goalie": true,
+      "age": 19,
+      "draft": { "year": 2025, "round": 1, "overall": 30 },
+      "status": "Active",
+      "team": "Michigan State Univ.",
+      "league": "NCAA",
+      "feeds": [
+        { "provider": "ncaa", "league": "NCAA", "team_slug": "michigan-state", "player_id": null }
+      ],
+      "baseline_2023_24": { "league": "WHL", "team": "Prince George Cougars", "gp": 38, "w": 26, "l": 4, "ot": 2, "gaa": 2.46, "sv_pct": 0.907, "so": 6 },
+      "baseline_2024_25": { "league": "WHL", "team": "Prince George Cougars", "gp": 51, "w": 33, "l": 13, "ot": 4, "gaa": 3, "sv_pct": 0.901, "so": 0 },
+      "baseline_2025_26": { "league": "WHL", "team": "Prince George Cougars", "gp": 46, "w": 32, "gaa": 2.51, "sv_pct": 0.919 },
+      "fallback_2026_27": [
+        { "league": "NCAA", "team": "Michigan State Univ.", "gp": 15, "w": 9, "l": 5, "ot": 1, "gaa": 2.25, "sv_pct": 0.930, "so": 2 }
+      ],
+      "comparable": "Jake Oettinger",
+      "expectation_status": "Far Exceeding",
+      "notes": "+.011 SV% YoY despite Big Ten step-up (.930 SV%, 2.25 GAA); omitted from Canada's 2-goalie WJC roster."
+    },
+    {
+      "id": "christian-kirsch",
+      "name": "Christian Kirsch",
+      "position": "G",
+      "is_goalie": true,
+      "age": 20,
+      "draft": { "year": 2024, "round": 4, "overall": 116 },
+      "status": "Active",
+      "team": "Quinnipiac Univ.",
+      "league": "NCAA",
+      "feeds": [
+        { "provider": "ncaa", "league": "NCAA", "team_slug": "quinnipiac", "player_id": null }
+      ],
+      "baseline_2022_23": [
+        { "league": "U17-Elit", "team": "EV Zug U17", "gp": 22, "w": 14, "l": 7, "ot": 0, "gaa": 1.69, "sv_pct": null, "so": 6 },
+        { "league": "U20-Elit", "team": "EV Zug U20", "gp": 5, "w": 5, "l": 0, "ot": 0, "gaa": 1.80, "sv_pct": null, "so": 2 }
+      ],
+      "baseline_2023_24": { "league": "U20-Elit", "team": "EV Zug U20", "gp": 30, "w": 22, "l": 5, "ot": 1, "gaa": 2.32, "sv_pct": null, "so": 3 },
+      "baseline_2024_25": [
+        { "league": "NAHL", "team": "Janesville Jets", "gp": 24, "w": 8, "l": 15, "ot": 0, "gaa": 3.16, "sv_pct": 0.912, "so": 0 },
+        { "league": "USHL", "team": "Green Bay Gamblers", "gp": 3, "w": 0, "l": 1, "ot": 1, "gaa": 5.09, "sv_pct": 0.842, "so": 0 }
+      ],
+      "baseline_2025_26": { "league": "OHL", "team": "Kitchener Rangers", "gp": 41, "w": 27, "l": 10, "ot": 3, "gaa": 2.42, "sv_pct": 0.899, "so": 4 },
+      "fallback_2026_27": [
+        { "league": "NCAA", "team": "Quinnipiac Univ.", "gp": 14, "w": 10, "l": 3, "ot": 1, "gaa": 1.76, "sv_pct": 0.931, "so": 2 }
+      ],
+      "comparable": null,
+      "expectation_status": "Far Exceeding",
+      "notes": "Posted 2nd shutout to lead pipeline in both GAA (1.76) and SV% (.931) across 14 NCAA starts."
+    },
+    {
+      "id": "yaroslav-korostelyov",
+      "name": "Yaroslav Korostelyov",
+      "position": "G",
+      "is_goalie": true,
+      "age": 21,
+      "draft": { "year": 2024, "round": 7, "overall": 194 },
+      "status": "Active",
+      "team": "Wichita Thunder",
+      "league": "ECHL",
+      "feeds": [
+        { "provider": "hockeytech", "league": "ECHL", "player_id": null }
+      ],
+      "baseline_2022_23": { "league": "MHL", "team": "SKA-Varyagi St. Petersburg", "gp": 4, "w": 0, "l": 2, "ot": 1, "gaa": 4.12, "sv_pct": 0.890, "so": 0 },
+      "baseline_2023_24": { "league": "MHL", "team": "SKA-Yunior / SKA-1946", "gp": 22, "w": 12, "l": 8, "ot": 2, "gaa": 2.84, "sv_pct": 0.932, "so": 3 },
+      "baseline_2024_25": { "league": "MHL", "team": "SKA-1946 St. Petersburg", "gp": 27, "w": 20, "l": 3, "ot": 0, "gaa": 1.53, "sv_pct": 0.936, "so": 4 },
+      "baseline_2025_26": [
+        { "league": "MHL", "team": "SKA-1946 St. Petersburg", "gp": 20, "w": 14, "l": 5, "ot": 0, "gaa": 2.22, "sv_pct": 0.917, "so": 5 },
+        { "league": "VHL", "team": "SKA-VMF St. Petersburg", "gp": 1, "w": 0, "l": 1, "ot": 0, "gaa": 9.09, "sv_pct": 0.839, "so": 0 }
+      ],
+      "fallback_2026_27": [
+        { "league": "ECHL", "team": "Wichita Thunder", "gp": 6, "w": 4, "l": 1, "ot": 0, "gaa": 3.60, "sv_pct": 0.897, "so": 0 }
+      ],
+      "comparable": null,
+      "expectation_status": "Cooling (Small Sample)",
+      "notes": "Took first pro loss over last 2 outings; small-sample ECHL stint."
+    }
+  ]
+}

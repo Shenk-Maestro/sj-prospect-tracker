@@ -1,0 +1,58 @@
+name: Update Sharks Stats & Deploy Pages
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    # Runs daily at 14:00 UTC (7:00 AM MST / 6:00 AM PST)
+    - cron: "0 14 * * *"
+  workflow_dispatch: # Adds a manual "Run workflow" button in the GitHub Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sharks-prospects
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: sharks-prospects/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch latest prospect stats
+        run: python scripts/update_stats.py
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./sharks-prospects/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

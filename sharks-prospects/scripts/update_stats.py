@@ -1,0 +1,509 @@
+import json
+import logging
+import re
+import time
+import unicodedata
+from datetime import datetime, timezone
+from functools import lru_cache
+from importlib import import_module
+from pathlib import Path
+from urllib.parse import urljoin
+
+import requests
+from bs4 import BeautifulSoup
+
+NHL_API = "https://api-web.nhle.com/v1"
+CHN_STATS_INDEX = "https://www.collegehockeynews.com/stats/"
+HTTP_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; SharksProspectTracker/1.0)",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+REQUEST_DELAY = 0.35
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+CONFIG_PATH = PROJECT_DIR / "data" / "prospects_config.json"
+OUTPUT_PATH = PROJECT_DIR / "site" / "latest.json"
+
+NCAA_SLUG_ALIASES = {
+    "north-dakota": ["north dakota"],
+    "denver": ["denver"],
+    "boston-university": ["boston university"],
+    "michigan": ["michigan"],
+    "boston-college": ["boston college"],
+    "colorado-college": ["colorado college"],
+    "umass-lowell": ["umass lowell", "massachusetts lowell", "mass lowell"],
+    "notre-dame": ["notre dame"],
+    "harvard": ["harvard"],
+    "cornell": ["cornell"],
+    "connecticut": ["connecticut", "uconn"],
+    "penn-state": ["penn state"],
+    "michigan-state": ["michigan state"],
+    "quinnipiac": ["quinnipiac"],
+}
+
+
+def normalized(value: str) -> str:
+    value = unicodedata.normalize("NFKD", value.casefold())
+    return "".join(char for char in value if char.isalnum() and not unicodedata.combining(char))
+
+
+def name_keys(value: str) -> set[str]:
+    cleaned = re.sub(r"\s+", " ", value.strip())
+    cleaned = re.sub(r"\s*\([^)]*\)\s*$", "", cleaned).strip()
+    cleaned = re.sub(
+        r"\s*,\s*(?:F|D|G|Fr|So|Jr|Sr|Gr|Grad)\.?"
+        r"(?:\s*,\s*(?:Fr|So|Jr|Sr|Gr|Grad)\.?)?$",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    ).strip()
+    variants = {cleaned}
+    nickname = re.match(r"^(\S+)\s*\(([^)]+)\)\s+(.+)$", cleaned)
+    if nickname:
+        first, alternate, last = nickname.groups()
+        variants.update((f"{first} {last}", f"{alternate} {last}"))
+    return {key for variant in variants if (key := normalized(variant))}
+
+
+def parse_int(value, default=0):
+    try:
+        return int(float(value)) if value not in (None, "") else default
+    except (TypeError, ValueError):
+        return default
+
+
+def parse_float(value, default=0.0):
+    try:
+        return float(value) if value not in (None, "") else default
+    except (TypeError, ValueError):
+        return default
+
+
+def build_nhl_id_lookup(prospects: list[dict]) -> dict[str, set[int]]:
+    missing = [
+        player for player in prospects
+        if any(feed.get("provider") == "nhl" and not feed.get("player_id")
+               for feed in player.get("feeds", []))
+    ]
+    years = sorted({
+        int(player["draft"]["year"]) for player in missing
+        if player.get("draft", {}).get("year")
+    })
+    lookup: dict[str, set[int]] = {}
+
+    def add(first: str, last: str, player_id) -> None:
+        if not player_id or not (first or last):
+            return
+        for key in name_keys(f"{first} {last}"):
+            lookup.setdefault(key, set()).add(int(player_id))
+
+    for year in years:
+        try:
+            response = requests.get(f"{NHL_API}/draft/picks/{year}/all", timeout=15)
+            response.raise_for_status()
+            for pick in response.json().get("picks", []):
+                if pick.get("teamAbbrev") == "SJS":
+                    add(
+                        pick.get("firstName", {}).get("default", ""),
+                        pick.get("lastName", {}).get("default", ""),
+                        pick.get("playerId"),
+                    )
+        except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+            logging.warning("NHL draft ID lookup failed for %s: %s", year, exc)
+        time.sleep(REQUEST_DELAY)
+
+    try:
+        response = requests.get(f"{NHL_API}/roster/SJS/current", timeout=15)
+        response.raise_for_status()
+        roster = response.json()
+        for group in ("forwards", "defensemen", "goalies"):
+            for player in roster.get(group, []):
+                add(
+                    player.get("firstName", {}).get("default", ""),
+                    player.get("lastName", {}).get("default", ""),
+                    player.get("id"),
+                )
+    except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+        logging.warning("NHL roster ID lookup failed: %s", exc)
+    return lookup
+
+
+def resolve_nhl_id(player: dict, lookup: dict[str, set[int]]) -> int | None:
+    candidates = set()
+    for key in name_keys(player["name"]):
+        candidates.update(lookup.get(key, set()))
+    if len(candidates) == 1:
+        return candidates.pop()
+    if candidates:
+        logging.warning("%s: NHL ID lookup was ambiguous", player["name"])
+    return None
+
+
+class NcaaStatsCache:
+    def __init__(self):
+        self._team_urls = None
+        self._parsed_teams = {}
+
+    def _discover_team_urls(self):
+        if self._team_urls is not None:
+            return self._team_urls
+        urls = {}
+        try:
+            response = requests.get(CHN_STATS_INDEX, headers=HTTP_HEADERS, timeout=20)
+            response.raise_for_status()
+            soup = BeautifulSoup(response.text, "html.parser")
+            for link in soup.find_all("a", href=True):
+                if "/stats/team/" in link["href"]:
+                    label = link.get_text(" ", strip=True)
+                    if label:
+                        urls[normalized(label)] = urljoin(CHN_STATS_INDEX, link["href"])
+            time.sleep(REQUEST_DELAY)
+        except requests.RequestException as exc:
+            logging.warning("College Hockey News index fetch failed: %s", exc)
+        self._team_urls = urls
+        return urls
+
+    def _resolve_team_url(self, team_slug):
+        urls = self._discover_team_urls()
+        aliases = NCAA_SLUG_ALIASES.get(team_slug, [team_slug.replace("-", " ")])
+        for alias in aliases:
+            key = normalized(alias)
+            if key in urls:
+                return urls[key]
+            matches = {url for label, url in urls.items() if key in label}
+            if len(matches) == 1:
+                return matches.pop()
+        return None
+
+    def get_player(self, team_slug, player_name, team_label, is_goalie):
+        if team_slug not in self._parsed_teams:
+            self._parsed_teams[team_slug] = self._fetch_team_table(team_slug, team_label)
+        keys = name_keys(player_name)
+        matches = [
+            row for row in self._parsed_teams[team_slug]
+            if keys.intersection(row["_name_keys"]) and row["_is_goalie"] == is_goalie
+        ]
+        if len(matches) != 1:
+            if matches:
+                logging.warning("%s: NCAA name match was ambiguous on %s", player_name, team_label)
+            return None
+        row = matches[0]
+        return {key: value for key, value in row.items() if not key.startswith("_")}
+
+    def _fetch_team_table(self, team_slug, team_label):
+        url = self._resolve_team_url(team_slug)
+        if not url:
+            logging.warning("Could not find College Hockey News stats page for %s", team_label)
+            return []
+        try:
+            response = requests.get(url, headers=HTTP_HEADERS, timeout=20)
+            response.raise_for_status()
+            time.sleep(REQUEST_DELAY)
+        except requests.RequestException as exc:
+            logging.warning("College Hockey News fetch failed for %s: %s", team_label, exc)
+            return []
+
+        parsed = []
+        soup = BeautifulSoup(response.text, "html.parser")
+        for table in soup.find_all("table"):
+            headers = [
+                re.sub(r"[^A-Z0-9+/%-]", "", cell.get_text(" ", strip=True).upper())
+                for cell in table.find_all("th")
+            ]
+            headers = ["PLAYER" if header in {"NAME", "NAMEYR"} else header for header in headers]
+            if not headers:
+                continue
+            goalie_table = "SV%" in headers or "GAA" in headers
+            if not goalie_table and not ("PTS" in headers and "GP" in headers):
+                continue
+            columns = {header: index for index, header in enumerate(headers)}
+            name_column = columns.get("PLAYER", columns.get("NAME", 0))
+            for row in table.find_all("tr"):
+                cells = [cell.get_text(" ", strip=True) for cell in row.find_all("td")]
+                if len(cells) < len(headers) or name_column >= len(cells):
+                    continue
+                player_name = cells[name_column]
+                if not player_name or player_name.casefold() in {"totals", "team", "opponents"}:
+                    continue
+                gp = parse_int(cells[columns["GP"]]) if "GP" in columns else 0
+                if goalie_table:
+                    sv_pct = parse_float(cells[columns["SV%"]]) if "SV%" in columns else 0.0
+                    if sv_pct > 1:
+                        sv_pct /= 100
+                    stats = {
+                        "league": "NCAA", "team": team_label, "gp": gp,
+                        "w": parse_int(cells[columns["W"]]) if "W" in columns else 0,
+                        "gaa": parse_float(cells[columns["GAA"]]) if "GAA" in columns else 0.0,
+                        "sv_pct": round(sv_pct, 3),
+                    }
+                    for column, field in (("L", "l"), ("T", "ot"), ("OT", "ot"), ("SO", "so")):
+                        if column in columns:
+                            stats[field] = parse_int(cells[columns[column]])
+                else:
+                    goals = parse_int(cells[columns["G"]]) if "G" in columns else 0
+                    assists = parse_int(cells[columns["A"]]) if "A" in columns else 0
+                    points = parse_int(cells[columns["PTS"]])
+                    stats = {
+                        "league": "NCAA", "team": team_label, "gp": gp,
+                        "g": goals, "a": assists, "pts": points,
+                        "p_gp": round(points / gp, 2) if gp else 0.0,
+                        "plus_minus": parse_int(cells[columns["+/-"]]) if "+/-" in columns else 0,
+                        "pim": parse_int(cells[columns["PIM"]]) if "PIM" in columns else 0,
+                    }
+                parsed.append({
+                    **stats,
+                    "_name_keys": name_keys(player_name),
+                    "_is_goalie": goalie_table,
+                })
+        return parsed
+
+
+@lru_cache(maxsize=None)
+def hockey_teams(league: str, end_year: int) -> list:
+    module = import_module(f"sportsdataverse.hockey.{league.lower()}")
+    return getattr(module, f"{league.lower()}_teams")(season=end_year).to_dicts()
+
+
+@lru_cache(maxsize=None)
+def hockey_roster(league: str, team_id: int, end_year: int) -> list:
+    module = import_module(f"sportsdataverse.hockey.{league.lower()}")
+    return getattr(module, f"{league.lower()}_team_roster")(
+        team_id=team_id, season=end_year
+    ).to_dicts()
+
+
+def fetch_hockey_stats(player: dict, feed: dict, start_year: int) -> dict:
+    league = feed["league"].lower()
+    teams = [team for team in hockey_teams(league, start_year + 1)
+             if normalized(team.get("team_name") or "") == normalized(player["team"])]
+    if len(teams) != 1:
+        raise ValueError(f"could not uniquely match team {player['team']!r} in {league.upper()}")
+    team_id = teams[0]["team_id"]
+    player_id = feed.get("player_id")
+    if not player_id:
+        player_keys = name_keys(player["name"])
+        matches = [row for row in hockey_roster(league, team_id, start_year + 1)
+                   if player_keys.intersection(name_keys(row.get("name") or ""))]
+        player_ids = {row.get("player_id") or row.get("id") for row in matches}
+        player_ids.discard(None)
+        if len(player_ids) != 1:
+            raise ValueError("could not uniquely match player on current team roster")
+        player_id = player_ids.pop()
+    module = import_module(f"sportsdataverse.hockey.{league}")
+    rows = getattr(module, f"{league}_player_stats")(player_id=player_id).to_dicts()
+    season_pattern = rf"^{start_year}\s*-\s*{str(start_year + 1)[-2:]}\b"
+    matches = [row for row in rows if re.match(season_pattern, str(row.get("season_name", "")))
+               and row.get("stat_type") == "regular" and row.get("team_id") is not None]
+    if not matches or not any(row.get("team_id") == team_id for row in matches):
+        raise ValueError("could not match current team and regular season stats")
+    if len({row["team_id"] for row in matches}) != len(matches):
+        raise ValueError("duplicate team lines in regular season stats")
+    fields = {
+        "gp": "games_played", "g": "goals", "a": "assists", "pts": "points",
+        "plus_minus": "plus_minus", "pim": "penalty_minutes", "w": "wins",
+        "gaa": "goals_against_average", "sv_pct": "savepct",
+    }
+    stats = {}
+    for target, source in fields.items():
+        values = [row.get(source) for row in matches]
+        if all(value is not None and value != "" for value in values):
+            if target not in ("gaa", "sv_pct"):
+                stats[target] = sum(int(value) for value in values)
+            elif len(matches) == 1:
+                stats[target] = float(values[0])
+    if len(matches) > 1:
+        for target, numerator, denominator, scale in (
+            ("gaa", "goals_against", "seconds_played", 3600),
+            ("sv_pct", "saves", "shots_against", 1),
+        ):
+            numerators = [row.get(numerator) for row in matches]
+            denominators = [row.get(denominator) for row in matches]
+            if all(value is not None and value != "" for value in numerators + denominators):
+                total = sum(float(value) for value in denominators)
+                if total > 0:
+                    stats[target] = sum(float(value) for value in numerators) / total * scale
+    if "gp" not in stats:
+        raise ValueError("current season statistics have no games played")
+    return stats
+
+
+def fetch_nhl_player_stats(nhl_id: int) -> tuple[str, dict]:
+    response = requests.get(f"{NHL_API}/player/{nhl_id}/landing", timeout=15)
+    response.raise_for_status()
+    featured = response.json()["featuredStats"]
+    season = str(featured["season"])
+    if not re.fullmatch(r"\d{8}", season):
+        raise ValueError(f"Invalid NHL season: {season}")
+    stats = featured["regularSeason"]["subSeason"]
+    fields = {
+        "gp": "gamesPlayed", "g": "goals", "a": "assists", "pts": "points",
+        "plus_minus": "plusMinus", "pim": "pim", "w": "wins",
+        "gaa": "goalsAgainstAvg", "sv_pct": "savePctg",
+    }
+    return f"{season[:4]}_{season[6:]}", {
+        target: stats[source] for target, source in fields.items() if source in stats
+    }
+
+
+def snapshot_for_player(player: dict, rows: list) -> dict | None:
+    if not rows:
+        return None
+    exact = [row for row in rows if row.get("league") == player.get("league")
+             and row.get("team") == player.get("team")]
+    if len(exact) == 1:
+        return exact[0]
+    same_league = [row for row in rows if row.get("league") == player.get("league")]
+    if len(same_league) == 1:
+        return same_league[0]
+    if len(rows) == 1:
+        return rows[0]
+    logging.warning("%s: cannot select an unambiguous fallback stat line", player["name"])
+    return None
+
+
+def snapshot_leagues(player: dict, rows: list) -> dict:
+    groups = {}
+    for row in rows:
+        if row.get("league"):
+            groups.setdefault(row["league"], []).append(row)
+    result = {}
+    for league, lines in groups.items():
+        if len(lines) == 1:
+            result[league] = dict(lines[0])
+        elif not player.get("is_goalie") and player.get("position") != "G":
+            stats = {"league": league}
+            for field in ("gp", "g", "a", "pts", "plus_minus", "pim"):
+                values = [line.get(field) for line in lines]
+                if all(isinstance(value, (int, float)) and not isinstance(value, bool) for value in values):
+                    stats[field] = sum(values)
+            result[league] = stats
+        else:
+            logging.warning("%s: cannot combine goalie snapshots for %s", player["name"], league)
+    return result
+
+
+def build_player(
+    player: dict,
+    as_of: str | None,
+    ncaa_cache: NcaaStatsCache | None = None,
+    nhl_ids: dict[str, set[int]] | None = None,
+) -> dict:
+    entry = dict(player)
+    for key, value in player.items():
+        match = re.fullmatch(r"(baseline|fallback)_(\d{4}_\d{2})", key)
+        if not match or not value:
+            continue
+        if isinstance(value, list):
+            season = match.group(2)
+            leagues = snapshot_leagues(player, value)
+            entry[f"stats_by_league_{season}"] = leagues
+            entry.setdefault("stats_sources_by_league", {})[season] = {
+                league: {"type": "snapshot", "as_of": as_of} for league in leagues
+            }
+            if leagues:
+                continue
+        stats = snapshot_for_player(player, value) if isinstance(value, list) else value
+        if stats:
+            entry[f"stats_{match.group(2)}"] = stats
+            entry.setdefault("stats_sources", {})[match.group(2)] = {
+                "type": "snapshot", "as_of": as_of
+            }
+
+    today = datetime.now(timezone.utc)
+    start_year = today.year if today.month >= 7 else today.year - 1
+    current_season = f"{start_year}_{str(start_year + 1)[-2:]}"
+    for feed in player.get("feeds", []):
+        provider, league = feed.get("provider"), feed.get("league")
+        if provider == "nhl" and league == "NHL":
+            player_id = feed.get("player_id") or resolve_nhl_id(player, nhl_ids or {})
+            if not player_id:
+                logging.warning("%s: NHL player ID could not be resolved; using configured snapshot if available", player["name"])
+                continue
+            try:
+                season, stats = fetch_nhl_player_stats(player_id)
+                if not stats:
+                    raise ValueError("NHL response contains no season statistics")
+                if season != current_season:
+                    raise ValueError(f"NHL response is for {season}, not {current_season}")
+            except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+                logging.warning("%s: NHL update failed; using configured snapshot if available: %s", player["name"], exc)
+                continue
+        elif provider == "ncaa" and league == "NCAA":
+            team_slug = feed.get("team_slug")
+            if not team_slug:
+                logging.warning("%s: NCAA team slug missing; using configured snapshot if available", player["name"])
+                continue
+            season = current_season
+            cache = ncaa_cache or NcaaStatsCache()
+            stats = cache.get_player(
+                team_slug,
+                player["name"],
+                player.get("team", ""),
+                bool(player.get("is_goalie")) or player.get("position") == "G",
+            )
+            if not stats:
+                logging.warning("%s: NCAA stats unavailable; using configured snapshot if available", player["name"])
+                continue
+        elif provider == "hockeytech" and league in ("AHL", "OHL", "WHL", "ECHL"):
+            season = current_season
+            lines = player.get(f"fallback_{season}", [])
+            candidates = [line for line in lines if line.get("league") == league and line.get("team")]
+            team = player.get("team") if league == player.get("league") else (candidates[-1]["team"] if candidates else None)
+            if not team:
+                logging.warning("%s: %s team missing; using configured snapshot if available", player["name"], league)
+                continue
+            try:
+                stats = fetch_hockey_stats({**player, "team": team}, feed, start_year)
+            except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+                logging.warning("%s: %s update failed; using configured snapshot if available: %s",
+                                player["name"], league, exc)
+                continue
+        else:
+            continue
+        by_league = entry.setdefault(f"stats_by_league_{season}", {})
+        existing = by_league.get(league, {})
+        team = existing.get("team") or (player.get("team") if league == player.get("league") else None)
+        by_league[league] = {**({"team": team} if team else {}), **stats, "league": league}
+        entry.setdefault("stats_sources_by_league", {}).setdefault(season, {})[league] = {"type": provider}
+
+    for key, leagues in list(entry.items()):
+        if not key.startswith("stats_by_league_") or not leagues:
+            continue
+        season = key.removeprefix("stats_by_league_")
+        def rank(item):
+            league, stats = item
+            games = stats.get("gp")
+            return (-(games if isinstance(games, (int, float)) and not isinstance(games, bool) else -1),
+                    league != player.get("league"), league)
+        league, stats = min(leagues.items(), key=rank)
+        entry[f"stats_{season}"] = stats
+        entry.setdefault("stats_sources", {})[season] = entry["stats_sources_by_league"][season][league]
+    return entry
+
+
+def main():
+    config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    if not isinstance(config.get("prospects"), list) or not config["prospects"]:
+        raise ValueError("prospects_config.json must contain a non-empty prospects array")
+    prospects = config["prospects"]
+    missing_nhl_ids = any(
+        feed.get("provider") == "nhl" and not feed.get("player_id")
+        for player in prospects for feed in player.get("feeds", [])
+    )
+    nhl_ids = build_nhl_id_lookup(prospects) if missing_nhl_ids else {}
+    ncaa_cache = NcaaStatsCache()
+    results = [
+        build_player(player, config.get("as_of"), ncaa_cache, nhl_ids)
+        for player in prospects
+    ]
+    payload = {
+        "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "prospects": results,
+    }
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    logging.info("Wrote %d prospects to %s", len(results), OUTPUT_PATH)
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+    main()

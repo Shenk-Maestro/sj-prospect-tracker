@@ -1,2 +1,128 @@
 # sj-prospect-tracker
 A simple tracker for San Jose Sharks prospects.
+
+## Local preview
+
+Install the updater dependencies with `python3 -m pip install -r sharks-prospects/requirements.txt`.
+Run `python3 sharks-prospects/scripts/update_stats.py` from the repository root
+to generate the local JSON, then run `python3 -m http.server 8000 --directory sharks-prospects/site` and open
+`http://localhost:8000/` in VS Code's browser or a web browser. The dashboard fetches
+`site/latest.json`, so opening the HTML directly as a file will not work reliably.
+
+The JSON must contain a `prospects` array and may include `updated_at_utc`. Prospect
+records use `name`, `team`, `league`, `position`, and season objects such as
+`stats_2026_27`. Skater statistics use `gp`, `g`, `a`, and `pts`; goalies can use
+`gp`, `w`, `gaa`, and `sv_pct` (a decimal or percentage). Year-over-year comparisons
+use the two most recent season objects: NHLe per 84 games for skaters and save
+percentage for goalies. Missing statistics are shown as unavailable. The updater
+retains separate league totals in `stats_by_league_2026_27` and selects the
+league with the most games for `stats_2026_27`, preferring the configured league
+in a tie. Stats from multiple teams in the same league are combined.
+
+Select a player's name to open a shareable profile with available player details
+and season-by-season league statistics, oldest first. Skater profiles graph NHLe
+for every available season using its primary league. If that league has no
+calculable NHLe, the calculable league with the most games becomes that season's
+main trajectory point (ties use the first listed league). Seasons without any
+calculable NHLe leave gaps in the line. Each league has a consistent color across
+profiles, shared by its primary and secondary dots and its color tag in the
+NHLe by league table. Main connections blend the endpoint colors when leagues change.
+Select a league name in that table to make it the only primary league across
+the chart. All other leagues become secondary, including seasons with no
+appearance in the chosen league. Only this explicitly selected league's solid
+line connects available points across nonconsecutive seasons; default main
+connections and all secondary connections still require adjacent seasons.
+Select the same league again to restore the default assignments, or a different
+league to switch. League averages are preserved. Selecting a league gives all
+its plotted dots black selection rings and highlights their matching stat rows.
+Selecting any dot or stat row exits league mode and restores the default primary
+trajectory, keeping only that point and row selected. Clicking an already-selected
+dot in a multi-point league also keeps just that dot selected. For a single-point
+league, clicking its selected dot clears both the dot and league instead.
+Outside league mode, clicking an already-selected dot deselects it.
+The override resets when opening another profile.
+Secondary dots float without visible connections by default. Hovering a dot
+fades in its ring and, for secondary dots, its thin dotted connections.
+Hovering a league name in the NHLe by league table previews all its dots the same
+way, without changing primary/secondary roles, selections, or highlighted rows.
+These previews fade out when the pointer leaves unless the dot is selected.
+Primary dots draw above secondary dots by default, including after a league
+override. Hovered dots draw above selected dots, which draw above the default
+layers, so an active overlapping point remains visible.
+Gap-spanning solid lines draw above inactive dots, but hovered or selected dots
+draw above those lines. The lines do not block pointer interaction with dots.
+Selecting a secondary dot or its stat row keeps its ring and connections visible until
+it is deselected or another point or row is selected. Connections prefer the same league in adjacent
+seasons, falling back to the main point when no calculable same-league point exists.
+Primary dots preview only their ring. Keyboard focus shows a focus ring;
+press Enter or Space to select the dot and reveal secondary connections.
+Secondary labels are lighter, not italicized, and placed above or below points to reduce overlap.
+The compact chart appears above the season stats,
+with draft-relative labels: D0 is the season ending in the draft year, D1 is the
+following season, and D-1 is the preceding season. Click a chart point (or focus
+it and press Enter or Space) to highlight only that season and league's stat row.
+Number labels are not clickable.
+Select a stat row, or its season button, to highlight the matching chart point.
+Rows without calculable NHLe are not selectable.
+Beside the graph, the league table shows this player's games-weighted NHLe across
+all available seasons: `(total points / total games) × league factor × 84`.
+It includes both primary and secondary league lines with calculable NHLe and
+stacks below the graph on narrow screens.
+When the draft year is missing,
+the chart shows calendar seasons instead. Goalies do not have an NHLe. Profiles show only
+seasons and statistics present in the JSON; missing values are marked with a dash.
+Add historical seasons to a prospect's configuration as `baseline_YYYY_YY`
+objects or lists of league records (for example, `baseline_2024_25`). The updater
+includes all configured seasons in the site JSON but does not automatically fetch
+historical data. The separate year-over-year dashboard continues to compare only
+the two most recent seasons in the dataset. The prospect-pool
+position filter groups centers, wings, defensemen, and goalies; players listed
+at multiple positions appear in each applicable group.
+
+## NHLe and year-over-year comparisons
+
+The leaders show an estimated 84-game NHL equivalent: `(points / games played)
+× league factor × 84`. All seasons use the same 84-game basis for comparability.
+These are rough historical estimates, not predictions;
+small samples and snapshot data can make them misleading. The dashboard uses
+each stat line's league and does not blend multiple seasons or leagues. When a
+player has appeared in multiple leagues, the leaderboard uses their primary
+league and shows other leagues' NHLe below it. League filters and YoY comparisons
+also use the primary league for each season.
+Goalies, zero-game lines and leagues without a listed factor have no NHLe;
+they still appear in the full prospect list.
+
+The factors are NHL 1.00, AHL 0.47, OHL 0.30, WHL 0.29, KHL 0.73, MHL 0.31,
+SHL 0.67 and Liiga 0.60 from [Tulloch's 2017 discussion](https://theleafsnation.com/news/re-approaching-the-methodology-of-nhle);
+NCAA 0.41 from the [published college translation factor](https://hockey.kodoanalytics.com/articles/college-translation-factor-tested-2026);
+and ECHL 0.32 from [HockeyScout](https://hockeyscout.dev/behind-the-math).
+These sources use different methodologies and older factors may not reflect
+current league strength. USports and ambiguous league combinations cannot be
+assigned an NHLe until an appropriate factor and unambiguous stat line are available.
+
+The year-over-year chart and top risers/regressors compare each season's NHLe,
+using the league factor for that season. Only skaters with a calculable NHLe in
+both seasons are included. Goalie save-percentage comparisons remain separate.
+
+## Daily deployment
+
+The workflow in `.github/workflows/deploy.yml` runs daily at 14:00 UTC, on pushes
+to `main`, or manually from the Actions tab. It runs the updater from
+`sharks-prospects` and deploys `sharks-prospects/site` as a GitHub Pages artifact.
+In repository Settings > Pages, select **GitHub Actions** as the source, then
+commit and push the workflow, updater, site, and populated prospect configuration.
+The updater fetches NHL statistics for players with an NHL `player_id` in their
+`feeds`, and AHL, OHL, WHL and ECHL statistics through SportsDataverse. Secondary
+league feeds use the team in the configured fallback record; when a player ID is
+absent, the updater matches the player on that team's roster. If a feed cannot
+be matched or is unavailable, the updater logs a warning and uses the dated
+snapshot, which can be stale. When an NHL player ID is missing, the updater
+attempts to resolve it from Sharks draft picks and the current roster. NCAA
+statistics are fetched from College Hockey News team tables using each feed's
+`team_slug`; unmatched players and unavailable pages keep their configured
+snapshots. KHL, Liiga, MHL, and USports continue to use configured snapshots.
+The roster is manually maintained. The config's existing eligibility criteria
+and exclusions do not automatically enforce the age-or-games-played rule.
+Injury status is also maintained in the config: set a player's `status` to
+`IR`, `LTIR`, or `Injured` to show the injury tag, and update it when they return.
+Regenerate `latest.json` after changing the config.

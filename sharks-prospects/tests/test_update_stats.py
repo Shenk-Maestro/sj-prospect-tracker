@@ -1,0 +1,230 @@
+import unittest
+from datetime import datetime, timezone
+from unittest.mock import Mock, patch
+
+import requests
+
+from scripts import update_stats
+
+
+class UpdaterTests(unittest.TestCase):
+    def setUp(self):
+        clock = patch("scripts.update_stats.datetime")
+        self.addCleanup(clock.stop)
+        clock.start().now.return_value = datetime(2026, 12, 15, tzinfo=timezone.utc)
+
+    @patch("scripts.update_stats.import_module")
+    @patch("scripts.update_stats.hockey_roster")
+    @patch("scripts.update_stats.hockey_teams")
+    def test_hockeytech_matches_player_team_and_regular_season(self, teams, roster, module):
+        teams.return_value = [{"team_name": "Portland Winterhawks", "team_id": 208}]
+        roster.return_value = [{"name": "Jake Gustafson", "player_id": 123}]
+        module.return_value.whl_player_stats.return_value.to_dicts.return_value = [
+            {"season_name": "2026 - 27 Regular Season", "stat_type": "regular",
+             "team_id": 208, "games_played": "29", "goals": "7", "points": "13"},
+            {"season_name": "2026 - 27 Playoffs", "stat_type": "playoff",
+             "team_id": 208, "games_played": "4", "goals": "2", "points": "4"},
+        ]
+        player = {"name": "Jake Gustafson", "team": "Portland Winterhawks"}
+        stats = update_stats.fetch_hockey_stats(player, {"league": "WHL"}, 2026)
+        self.assertEqual(stats, {"gp": 29, "g": 7, "pts": 13})
+
+    def test_combines_same_league_fallbacks(self):
+        player = {
+            "name": "Player", "team": "Current", "league": "OHL",
+            "fallback_2026_27": [
+                {"team": "Former", "league": "OHL", "gp": 10, "pts": 8},
+                {"team": "Current", "league": "OHL", "gp": 5, "pts": 3},
+            ],
+            "baseline_2025_26": {"gp": 10, "pts": 5},
+        }
+        result = update_stats.build_player(player, "2026-12-13")
+        self.assertEqual(result["stats_2026_27"], {"league": "OHL", "gp": 15, "pts": 11})
+        self.assertEqual(result["stats_2025_26"]["pts"], 5)
+        self.assertEqual(result["stats_sources"]["2026_27"], {
+            "type": "snapshot", "as_of": "2026-12-13"
+        })
+
+    @patch("scripts.update_stats.requests.get")
+    def test_live_nhl_response_replaces_matching_snapshot(self, get):
+        response = Mock()
+        response.json.return_value = {"featuredStats": {
+            "season": 20262027,
+            "regularSeason": {"subSeason": {"gamesPlayed": 10, "points": 12}},
+        }}
+        get.return_value = response
+        player = {
+            "name": "Player", "league": "NHL", "team": "Sharks",
+            "feeds": [{"provider": "nhl", "league": "NHL", "player_id": 123}],
+            "fallback_2026_27": [{"league": "NHL", "team": "Sharks", "pts": 5}],
+        }
+        result = update_stats.build_player(player, "2026-12-13")
+        self.assertEqual(result["stats_2026_27"], {
+            "league": "NHL", "team": "Sharks", "gp": 10, "pts": 12
+        })
+        self.assertEqual(result["stats_sources"]["2026_27"], {"type": "nhl"})
+
+    @patch("scripts.update_stats.requests.get", side_effect=requests.Timeout("offline"))
+    def test_failed_live_request_retains_labeled_snapshot(self, get):
+        player = {
+            "name": "Player", "league": "NHL", "team": "Sharks",
+            "feeds": [{"provider": "nhl", "league": "NHL", "player_id": 123}],
+            "fallback_2026_27": [{"league": "NHL", "team": "Sharks", "pts": 5}],
+        }
+        with self.assertLogs(level="WARNING"):
+            result = update_stats.build_player(player, "2026-12-13")
+        self.assertEqual(result["stats_2026_27"]["pts"], 5)
+        self.assertEqual(result["stats_sources"]["2026_27"]["type"], "snapshot")
+
+    def test_primary_league_uses_games_and_current_league_breaks_ties(self):
+        player = {
+            "name": "Player", "league": "NHL", "team": "Sharks",
+            "fallback_2026_27": [
+                {"league": "NHL", "team": "Sharks", "gp": 5, "pts": 1},
+                {"league": "AHL", "team": "Barracuda", "gp": 12, "pts": 8},
+            ],
+        }
+        result = update_stats.build_player(player, "2026-12-13")
+        self.assertEqual(result["stats_2026_27"]["league"], "AHL")
+        self.assertEqual(result["stats_by_league_2026_27"]["NHL"]["pts"], 1)
+        player["fallback_2026_27"][0]["gp"] = 12
+        result = update_stats.build_player(player, "2026-12-13")
+        self.assertEqual(result["stats_2026_27"]["league"], "NHL")
+
+    @patch("scripts.update_stats.fetch_hockey_stats")
+    @patch("scripts.update_stats.fetch_nhl_player_stats")
+    def test_refreshes_secondary_feed_and_selects_updated_totals(self, nhl, hockey):
+        nhl.return_value = ("2026_27", {"gp": 6, "pts": 2})
+        hockey.return_value = {"gp": 15, "pts": 10}
+        player = {
+            "name": "Player", "league": "NHL", "team": "Sharks",
+            "feeds": [
+                {"provider": "nhl", "league": "NHL", "player_id": 123},
+                {"provider": "hockeytech", "league": "AHL"},
+            ],
+            "fallback_2026_27": [
+                {"league": "NHL", "team": "Sharks", "gp": 5, "pts": 1},
+                {"league": "AHL", "team": "Barracuda", "gp": 12, "pts": 8},
+            ],
+        }
+        result = update_stats.build_player(player, "2026-12-13")
+        self.assertEqual(hockey.call_args.args[0]["team"], "Barracuda")
+        self.assertEqual(result["stats_2026_27"]["league"], "AHL")
+        self.assertEqual(result["stats_2026_27"]["gp"], 15)
+        self.assertEqual(result["stats_by_league_2026_27"]["NHL"]["pts"], 2)
+        self.assertEqual(result["stats_sources_by_league"]["2026_27"]["AHL"], {"type": "hockeytech"})
+
+    @patch("scripts.update_stats.fetch_hockey_stats", side_effect=ValueError("not on roster"))
+    def test_failed_secondary_feed_keeps_its_snapshot(self, hockey):
+        player = {
+            "name": "Player", "league": "NHL", "team": "Sharks",
+            "feeds": [{"provider": "hockeytech", "league": "AHL"}],
+            "fallback_2026_27": [
+                {"league": "NHL", "team": "Sharks", "gp": 5, "pts": 1},
+                {"league": "AHL", "team": "Barracuda", "gp": 12, "pts": 8},
+            ],
+        }
+        with self.assertLogs(level="WARNING"):
+            result = update_stats.build_player(player, "2026-12-13")
+        self.assertEqual(result["stats_2026_27"]["league"], "AHL")
+        self.assertEqual(result["stats_by_league_2026_27"]["AHL"]["pts"], 8)
+        self.assertEqual(result["stats_sources"]["2026_27"], {"type": "snapshot", "as_of": "2026-12-13"})
+
+    @patch("scripts.update_stats.fetch_nhl_player_stats", return_value=("2025_26", {"gp": 20, "pts": 10}))
+    def test_old_nhl_response_does_not_replace_baseline(self, nhl):
+        player = {
+            "name": "Player", "league": "NHL", "team": "Sharks",
+            "feeds": [{"provider": "nhl", "league": "NHL", "player_id": 123}],
+            "baseline_2025_26": {"league": "OHL", "gp": 15, "pts": 9},
+        }
+        with self.assertLogs(level="WARNING"):
+            result = update_stats.build_player(player, "2026-12-13")
+        self.assertEqual(result["stats_2025_26"]["league"], "OHL")
+
+    @patch("scripts.update_stats.import_module")
+    @patch("scripts.update_stats.hockey_teams")
+    def test_hockeytech_combines_multiple_teams_in_same_league(self, teams, module):
+        teams.return_value = [{"team_name": "Current", "team_id": 2}]
+        module.return_value.ohl_player_stats.return_value.to_dicts.return_value = [
+            {"season_name": "2026 - 27 Regular Season", "stat_type": "regular",
+             "team_id": 1, "games_played": "10", "points": "8"},
+            {"season_name": "2026 - 27 Regular Season", "stat_type": "regular",
+             "team_id": 2, "games_played": "5", "points": "3"},
+        ]
+        result = update_stats.fetch_hockey_stats(
+            {"name": "Player", "team": "Current"}, {"league": "OHL", "player_id": 123}, 2026
+        )
+        self.assertEqual(result, {"gp": 15, "pts": 11})
+
+    @patch("scripts.update_stats.fetch_nhl_player_stats")
+    @patch("scripts.update_stats.time.sleep")
+    @patch("scripts.update_stats.requests.get")
+    def test_nhl_missing_id_is_resolved_and_live_stats_are_used(self, get, sleep, fetch_stats):
+        draft = Mock()
+        draft.json.return_value = {"picks": [{
+            "teamAbbrev": "SJS", "playerId": 123,
+            "firstName": {"default": "Haoxi"}, "lastName": {"default": "Wang"},
+        }]}
+        roster = Mock()
+        roster.json.return_value = {"forwards": [], "defensemen": [], "goalies": []}
+        get.side_effect = [draft, roster]
+        player = {
+            "name": "Haoxi (Simon) Wang", "league": "NHL", "team": "Sharks",
+            "draft": {"year": 2025},
+            "feeds": [{"provider": "nhl", "league": "NHL", "player_id": None}],
+            "fallback_2026_27": [{"league": "NHL", "team": "Sharks", "gp": 4, "pts": 1}],
+        }
+        ids = update_stats.build_nhl_id_lookup([player])
+        self.assertEqual(update_stats.resolve_nhl_id(player, ids), 123)
+        fetch_stats.return_value = ("2026_27", {"gp": 5, "pts": 4})
+        result = update_stats.build_player(player, "2026-12-13", nhl_ids=ids)
+        fetch_stats.assert_called_once_with(123)
+        self.assertEqual(result["stats_2026_27"]["pts"], 4)
+
+    @patch("scripts.update_stats.time.sleep")
+    @patch("scripts.update_stats.requests.get")
+    def test_ncaa_scraper_matches_nickname_and_parses_skater_stats(self, get, sleep):
+        index = Mock()
+        index.text = '<a href="/stats/team/bu/">Boston University</a>'
+        page = Mock()
+        page.text = """
+          <table><thead><tr><th>Name, Yr</th><th>GP</th><th>G</th><th>A</th>
+          <th>Pts.</th><th>+/-</th><th>PIM</th></tr></thead>
+          <tbody><tr><td>Simon Wang, F, Fr</td><td>18</td><td>3</td><td>7</td>
+          <td>10</td><td>2</td><td>4</td></tr></tbody></table>
+        """
+        get.side_effect = [index, page]
+        stats = update_stats.NcaaStatsCache().get_player(
+            "boston-university", "Haoxi (Simon) Wang", "Boston Univ.", False
+        )
+        self.assertEqual(stats, {
+            "league": "NCAA", "team": "Boston Univ.", "gp": 18,
+            "g": 3, "a": 7, "pts": 10, "p_gp": 0.56,
+            "plus_minus": 2, "pim": 4,
+        })
+
+    @patch("scripts.update_stats.time.sleep")
+    @patch("scripts.update_stats.requests.get")
+    def test_ncaa_scraper_normalizes_goalie_save_percentage(self, get, sleep):
+        index = Mock()
+        index.text = '<a href="/stats/team/und/">North Dakota</a>'
+        page = Mock()
+        page.text = """
+          <table><tr><th>Name, Yr</th><th>GP</th><th>G</th><th>A</th><th>Pts.</th></tr>
+          <tr><td>Goalie Example, G, Fr</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></table>
+          <table><tr><th>Name, Yr</th><th>GP</th><th>W</th><th>GAA</th>
+          <th>SV%</th></tr><tr><td>Goalie Example, G, Fr</td><td>12</td>
+          <td>8</td><td>1.90</td><td>93.4</td></tr></table>
+        """
+        get.side_effect = [index, page]
+        stats = update_stats.NcaaStatsCache().get_player(
+            "north-dakota", "Goalie Example", "North Dakota", True
+        )
+        self.assertEqual(stats, {
+            "league": "NCAA", "team": "North Dakota", "gp": 12,
+            "w": 8, "gaa": 1.9, "sv_pct": 0.934,
+        })
+
+
+if __name__ == "__main__":
+    unittest.main()

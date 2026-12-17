@@ -1,0 +1,592 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const html = fs.readFileSync(path.join(__dirname, "../site/index.html"), "utf8");
+const script = html.split("<script>")[1].split("const themeButton")[0];
+const profile = { innerHTML: "" };
+const context = vm.createContext({
+  document: { querySelector: () => profile },
+});
+vm.runInContext(`${script}
+  globalThis.site = {
+    positionGroups, playerName, renderProfile, selectTrajectorySeason, selectTrajectoryLeague, previewTrajectorySeason, updateTrajectoryConnections, updateTrajectoryPointOrder, nhleForStats,
+    setPlayers(value) { players = value; currentSeason = "stats_2026_27"; }
+  };`, context);
+const { site } = context;
+
+test("NHLe projects scoring rates over 84 NHL games", () => {
+  const player = { position: "C" };
+  assert.equal(site.nhleForStats(player, "NHL", { gp: 20, pts: 20 }).value, 84);
+  assert.ok(Math.abs(site.nhleForStats(player, "WHL", { gp: 20, pts: 10 }).value - 12.18) < 1e-10);
+  assert.equal(site.nhleForStats(player, "NHL", { gp: 20, pts: 0 }).value, 0);
+});
+
+test("position groups include both eligible positions without treating C/F as a wing", () => {
+  const groups = (position) => Array.from(site.positionGroups({ position }));
+  assert.deepEqual(groups("C/LW"), ["C", "LW/RW"]);
+  assert.deepEqual(groups("C/W"), ["C", "LW/RW"]);
+  assert.deepEqual(groups("C/F"), ["C"]);
+  assert.deepEqual(groups("RHD"), ["D"]);
+  assert.deepEqual(groups("LHD"), ["D"]);
+  assert.deepEqual(groups("G"), ["G"]);
+});
+
+test("profile links and skater tables show each available season and league", () => {
+  const player = {
+    id: "test-player", name: "Test <Player>", position: "C",
+    stats_2025_26: { league: "WHL", team: "Old team", gp: 20, g: 4, a: 6, pts: 10 },
+    stats_2026_27: { league: "AHL", team: "Primary", gp: 10, g: 2, a: 3, pts: 5 },
+    stats_by_league_2026_27: {
+      AHL: { team: "Primary", gp: 10, g: 2, a: 3, pts: 5 },
+      NHL: { team: "Other", gp: 2, g: 1, a: 0, pts: 1 },
+    },
+  };
+  site.setPlayers([player]);
+  assert.match(site.playerName(player), /href="#player=test-player">Test &lt;Player&gt;<\/a>/);
+  site.renderProfile(player);
+  const statsTable = profile.innerHTML.split('<table class="stats-table">')[1].split("</table>")[0];
+  assert.equal((statsTable.match(/<tr(?:\s[^>]*)?>/g) || []).length, 4);
+  assert.match(profile.innerHTML, /2025–26/);
+  assert.match(profile.innerHTML, /Old team/);
+  assert.match(profile.innerHTML, /Primary/);
+  assert.match(profile.innerHTML, /Other/);
+  assert.match(profile.innerHTML, /<td>—<\/td>/);
+});
+
+test("goalie profiles show goalie statistics and missing values", () => {
+  const player = {
+    id: "goalie", name: "Goalie", position: "G",
+    stats_2025_26: { league: "WHL", gp: 10, w: 6, sv_pct: 0.919 },
+  };
+  site.setPlayers([player]);
+  site.renderProfile(player);
+  assert.match(profile.innerHTML, /<th scope="col">SV%<\/th>/);
+  assert.match(profile.innerHTML, /<td>\.919<\/td>/);
+  assert.match(profile.innerHTML, /<td>—<\/td>/);
+  assert.doesNotMatch(profile.innerHTML, /<th scope="col">NHLe<\/th>/);
+  assert.match(profile.innerHTML, /NHLe is not calculated for goalies/);
+  assert.doesNotMatch(profile.innerHTML, /<svg/);
+});
+
+test("profile orders multiple seasons and graphs primary-league NHLe without bridging gaps", () => {
+  const player = {
+    name: "Skater", position: "C",
+    stats_2026_27: { league: "NHL", gp: 10, pts: 0 },
+    stats_2023_24: { league: "WHL", gp: 10, pts: 10 },
+    stats_2024_25: { league: "Unknown", gp: 10, pts: 4 },
+    stats_2025_26: { league: "AHL", gp: 10, pts: 5 },
+    stats_by_league_2025_26: {
+      AHL: { gp: 10, pts: 5 },
+      NHL: { gp: 2, pts: 2 },
+    },
+  };
+  site.setPlayers([player]);
+  site.renderProfile(player);
+  const table = profile.innerHTML.split('<table class="stats-table">')[1].split("<tbody>")[1].split("</tbody>")[0];
+  assert.deepEqual([...table.matchAll(/<tr data-season="stats_(\d{4})_(\d{2})"/g)].map((match) => `${match[1]}–${match[2]}`),
+    ["2023–24", "2024–25", "2025–26", "2025–26", "2026–27"]);
+  assert.match(profile.innerHTML, /2023–24: 24\.4 NHLe, WHL; 2024–25: NHLe unavailable; 2025–26: 19\.7 NHLe, AHL; 2026–27: 0\.0 NHLe, NHL/);
+  assert.equal((profile.innerHTML.match(/class="trajectory-point"/g) || []).length, 4);
+  assert.equal((profile.innerHTML.match(/class="trajectory-line"/g) || []).length, 2);
+});
+
+test("trajectory handles a single season and missing NHLe", () => {
+  const player = { name: "Skater", position: "LW", stats_2025_26: { league: "WHL", gp: 10, pts: 5 } };
+  site.setPlayers([player]);
+  site.renderProfile(player);
+  assert.equal((profile.innerHTML.match(/class="trajectory-point"/g) || []).length, 1);
+  assert.equal((profile.innerHTML.match(/class="trajectory-line"/g) || []).length, 0);
+  player.stats_2025_26.gp = 0;
+  site.renderProfile(player);
+  assert.match(profile.innerHTML, /No calculable NHLe is available/);
+  assert.doesNotMatch(profile.innerHTML, /<svg/);
+});
+
+test("compact trajectory precedes stats and labels seasons relative to the draft year", () => {
+  const player = {
+    name: "Skater", position: "C", draft: { year: 2025 },
+    stats_2023_24: { league: "WHL", gp: 10, pts: 5 },
+    stats_2024_25: { league: "WHL", gp: 10, pts: 10 },
+    stats_2025_26: { league: "WHL", gp: 10, pts: 15 },
+  };
+  site.setPlayers([player]);
+  site.renderProfile(player);
+  const chart = profile.innerHTML.split("<svg")[1].split("</svg>")[0];
+  assert.match(chart, />D-1<\/text>/);
+  assert.match(chart, />D0<\/text>/);
+  assert.match(chart, />D1<\/text>/);
+  assert.match(chart, /2024–25: 24\.4 NHLe/);
+  assert.ok(profile.innerHTML.indexOf("trajectory-panel") < profile.innerHTML.indexOf("<h3>Season statistics"));
+  const [, width, height] = chart.match(/viewBox="0 0 (\d+) (\d+)"/);
+  assert.ok(Number(width) < 560 && Number(height) < 275);
+  delete player.draft;
+  site.renderProfile(player);
+  assert.match(profile.innerHTML, /Draft year unavailable; showing season labels/);
+  assert.match(profile.innerHTML, />2024–25<\/text>/);
+  assert.doesNotMatch(profile.innerHTML, />D0<\/text>/);
+});
+
+test("trajectory points map to season rows and have equal grid-edge padding", () => {
+  const player = {
+    name: "Skater", position: "C",
+    stats_2024_25: { league: "WHL", gp: 10, pts: 10 },
+    stats_2025_26: { league: "AHL", gp: 10, pts: 5 },
+  };
+  site.setPlayers([player]);
+  site.renderProfile(player);
+  assert.match(profile.innerHTML, /class="trajectory-season" data-season="stats_2024_25" role="button" tabindex="0"/);
+  assert.match(profile.innerHTML, /<tr data-season="stats_2024_25" data-league="WHL" data-selectable="true">/);
+  const [, left, right] = profile.innerHTML.match(/class="trajectory-grid" x1="([\d.]+)"[^>]*x2="([\d.]+)"/);
+  const points = [...profile.innerHTML.matchAll(/class="trajectory-point" cx="([\d.]+)"/g)].map((match) => Number(match[1]));
+  assert.ok(points[0] - Number(left) >= 30);
+  assert.equal(points[0] - Number(left), Number(right) - points.at(-1));
+});
+
+test("league colors match across primary points, secondary points, and the league table", () => {
+  const player = {
+    name: "Skater", position: "C",
+    stats_2024_25: { league: "MHL", gp: 10, pts: 5 },
+    stats_by_league_2024_25: {
+      MHL: { gp: 10, pts: 5 }, KHL: { gp: 5, pts: 10 },
+    },
+    stats_2025_26: { league: "AHL", gp: 10, pts: 5 },
+    stats_by_league_2025_26: {
+      AHL: { gp: 10, pts: 5 }, NHL: { gp: 5, pts: 10 }, KHL: { gp: 2, pts: 1 },
+      Unknown: { gp: 5, pts: 10 },
+    },
+  };
+  site.setPlayers([player]);
+  site.renderProfile(player);
+  const secondary = [...profile.innerHTML.matchAll(/<g[^>]*data-secondary="true"[^>]*>/g)].map((match) => match[0]);
+  assert.equal(secondary.length, 3);
+  const colors = new Map();
+  for (const [, league, color] of profile.innerHTML.matchAll(/<g[^>]*data-league="([^"]+)"[^>]*style="--point-color:([^"]+)"/g)) {
+    if (colors.has(league)) assert.equal(color, colors.get(league));
+    colors.set(league, color);
+    assert.ok(profile.innerHTML.includes(`style="--league-color:${color}" aria-hidden="true"></span>${league}</button></td>`));
+  }
+  assert.equal(new Set(colors.values()).size, 4);
+  assert.match(profile.innerHTML, />170<\/text>/);
+  assert.equal((profile.innerHTML.match(/class="trajectory-line"/g) || []).length, 3);
+  const khlColor = colors.get("KHL");
+  player.stats_2024_25 = { league: "KHL", gp: 5, pts: 10 };
+  site.renderProfile(player);
+  assert.ok(profile.innerHTML.includes(`data-league="KHL" data-secondary="false" style="--point-color:${khlColor}"`));
+  assert.doesNotMatch(profile.innerHTML, /trajectory-legend|NHLe league legend/);
+});
+
+test("season-to-season league transitions use league-colored dots and gradient connections", () => {
+  const player = {
+    name: "Skater", position: "C",
+    stats_2024_25: { league: "MHL", gp: 10, pts: 5 },
+    stats_by_league_2024_25: { MHL: { gp: 10, pts: 5 } },
+    stats_2025_26: { league: "KHL", gp: 10, pts: 5 },
+    stats_by_league_2025_26: { KHL: { gp: 10, pts: 5 } },
+  };
+  site.setPlayers([player]);
+  site.renderProfile(player);
+  assert.doesNotMatch(profile.innerHTML, /data-secondary="true"|trajectory-legend/);
+  const colors = [...profile.innerHTML.matchAll(/<g[^>]*style="--point-color:([^"]+)"/g)].map((match) => match[1]);
+  assert.notEqual(colors[0], colors[1]);
+  assert.ok(profile.innerHTML.includes(`<stop offset="0%" stop-color="${colors[0]}">`));
+  assert.ok(profile.innerHTML.includes(`<stop offset="100%" stop-color="${colors[1]}">`));
+  assert.match(profile.innerHTML, /class="trajectory-line" style="--line-color:url\(#trajectory-gradient-0\)"/);
+});
+
+test("a supported secondary league replaces an unsupported primary in the main trajectory", () => {
+  const player = {
+    name: "Skater", position: "C",
+    stats_2024_25: { league: "Unknown", gp: 10, pts: 5 },
+    stats_by_league_2024_25: { Unknown: { gp: 10, pts: 5 }, NHL: { gp: 2, pts: 1 } },
+    stats_2025_26: { league: "NHL", gp: 3, pts: 1 },
+  };
+  site.setPlayers([player]);
+  site.renderProfile(player);
+  assert.doesNotMatch(profile.innerHTML, /data-secondary="true"/);
+  assert.match(profile.innerHTML, /2024–25: 42\.0 NHLe, NHL; 2025–26: 28\.0 NHLe, NHL/);
+  assert.equal((profile.innerHTML.match(/class="trajectory-point"/g) || []).length, 2);
+  assert.equal((profile.innerHTML.match(/class="trajectory-line"/g) || []).length, 1);
+  const table = profile.innerHTML.split('<table class="league-average-table">')[1].split("</table>")[0];
+  assert.match(table, /NHL<\/button><\/td><td>5<\/td><td>33\.6<\/td>/);
+});
+
+test("primary fallback chooses the most games and supports seasons with only per-league stats", () => {
+  const player = {
+    name: "Skater", position: "C",
+    stats_2024_25: { league: "WHL", gp: 0, pts: 0 },
+    stats_by_league_2024_25: {
+      WHL: { gp: 0, pts: 0 }, SHL: { gp: 12, pts: 6 },
+      AHL: { gp: 20, pts: 10 }, NHL: { gp: 5, pts: 2 },
+    },
+    stats_by_league_2025_26: { NHL: { gp: 5, pts: 0 } },
+  };
+  site.setPlayers([player]);
+  site.renderProfile(player);
+  assert.match(profile.innerHTML, /2024–25: 19\.7 NHLe, AHL; 2025–26: 0\.0 NHLe, NHL/);
+  assert.match(profile.innerHTML, /data-league="AHL" data-secondary="false"/);
+  assert.equal((profile.innerHTML.match(/<g[^>]*data-secondary="true"/g) || []).length, 2);
+  assert.equal((profile.innerHTML.match(/class="trajectory-point"/g) || []).length, 4);
+});
+
+test("choosing a league makes every other league secondary and resetting restores defaults", () => {
+  const player = {
+    name: "Skater", position: "C",
+    stats_2023_24: { league: "AHL", gp: 20, pts: 10 },
+    stats_2024_25: { league: "AHL", gp: 20, pts: 10 },
+    stats_by_league_2024_25: { AHL: { gp: 20, pts: 10 }, NHL: { gp: 5, pts: 1 } },
+    stats_2025_26: { league: "NHL", gp: 10, pts: 2 },
+    stats_2026_27: { league: "OHL", gp: 20, pts: 10 },
+  };
+  site.setPlayers([player]);
+  site.renderProfile(player);
+  const defaults = profile.innerHTML;
+  assert.equal((defaults.match(/<g[^>]*data-secondary="false"/g) || []).length, 4);
+  site.renderProfile(player, "NHL");
+  const mainPoints = [...profile.innerHTML.matchAll(/<g[^>]*data-secondary="false"[^>]*>/g)].map((match) => match[0]);
+  assert.equal(mainPoints.length, 2);
+  assert.ok(mainPoints.every((point) => point.includes('data-league="NHL"')));
+  assert.equal((profile.innerHTML.match(/<g[^>]*data-secondary="true"/g) || []).length, 3);
+  assert.equal((profile.innerHTML.match(/<line class="trajectory-line" style=/g) || []).length, 1);
+  assert.match(profile.innerHTML, /data-season="stats_2023_24"[^>]*data-league="AHL" data-secondary="true"/);
+  assert.match(profile.innerHTML, /data-season="stats_2026_27"[^>]*data-league="OHL" data-secondary="true"/);
+  assert.match(profile.innerHTML, /class="trajectory-league-select"[^>]*data-league="NHL" aria-pressed="true"/);
+  const averages = (markup) => markup.split('<table class="league-average-table">')[1].split("</table>")[0].replaceAll('aria-pressed="true"', 'aria-pressed="false"');
+  assert.equal(averages(profile.innerHTML), averages(defaults));
+  site.renderProfile(player);
+  assert.equal(profile.innerHTML, defaults);
+});
+
+test("secondary lines prefer same-league neighbors and fall back to adjacent primary points", () => {
+  const player = { name: "Skater", position: "D" };
+  for (const season of ["2023_24", "2024_25", "2025_26", "2026_27"]) {
+    player[`stats_${season}`] = { league: "MHL", gp: 20, pts: 10 };
+  }
+  for (const season of ["2024_25", "2025_26"]) {
+    player[`stats_by_league_${season}`] = {
+      MHL: { gp: 20, pts: 10 }, KHL: { gp: 5, pts: 2 },
+    };
+  }
+  site.setPlayers([player]);
+  site.renderProfile(player);
+  const edges = [...profile.innerHTML.matchAll(/<line class="trajectory-line" data-secondary="true"[^>]*>/g)].map((match) => match[0]);
+  assert.equal(edges.length, 3);
+  const khlColor = profile.innerHTML.match(/<g[^>]*data-league="KHL"[^>]*style="--point-color:([^"]+)"/)[1];
+  assert.ok(edges.every((edge) => edge.includes(`--line-color:${khlColor}`)));
+  assert.match(edges[0], /data-from-season="stats_2023_24" data-from-league="MHL" data-to-season="stats_2024_25" data-to-league="KHL"/);
+  assert.match(edges[1], /data-from-season="stats_2024_25" data-from-league="KHL" data-to-season="stats_2025_26" data-to-league="KHL"/);
+  assert.match(edges[2], /data-from-season="stats_2025_26" data-from-league="KHL" data-to-season="stats_2026_27" data-to-league="MHL"/);
+  player.stats_2026_27.league = "KHL";
+  site.renderProfile(player);
+  assert.match(profile.innerHTML, /data-from-season="stats_2025_26" data-from-league="KHL" data-to-season="stats_2026_27" data-to-league="KHL"/);
+});
+
+test("only an explicitly chosen league's solid trajectory bridges nonconsecutive seasons", () => {
+  const player = {
+    name: "Skater", position: "C",
+    stats_2023_24: { league: "NHL", gp: 10, pts: 2 },
+    stats_by_league_2023_24: { NHL: { gp: 10, pts: 2 }, AHL: { gp: 20, pts: 10 } },
+    stats_2024_25: { league: "Unknown", gp: 10, pts: 2 },
+    stats_2025_26: { league: "NHL", gp: 10, pts: 3 },
+    stats_by_league_2025_26: { NHL: { gp: 10, pts: 3 }, AHL: { gp: 20, pts: 10 } },
+  };
+  site.setPlayers([player]);
+  site.renderProfile(player);
+  assert.doesNotMatch(profile.innerHTML, /class="trajectory-line"/);
+  site.renderProfile(player, "NHL");
+  assert.match(profile.innerHTML, /class="trajectory-line" style="[^"]+" data-from-season="stats_2023_24" data-to-season="stats_2025_26"/);
+  assert.equal((profile.innerHTML.match(/class="trajectory-line"/g) || []).length, 1);
+  const bridge = profile.innerHTML.match(/<line[^>]*data-bridge="true"[^>]*>/)[0];
+  assert.ok(profile.innerHTML.indexOf(bridge) > profile.innerHTML.lastIndexOf('<g class="trajectory-season"'));
+  assert.doesNotMatch(profile.innerHTML, /<line[^>]*data-secondary="true"/);
+  site.renderProfile(player);
+  assert.doesNotMatch(profile.innerHTML, /class="trajectory-line"/);
+});
+
+test("close primary and secondary labels appear on opposite sides of the points", () => {
+  const player = {
+    name: "Skater", position: "C",
+    stats_2024_25: { league: "AHL", gp: 20, pts: 10 },
+    stats_by_league_2024_25: {
+      AHL: { gp: 20, pts: 10 }, NHL: { gp: 40, pts: 10 },
+    },
+  };
+  site.setPlayers([player]);
+  site.renderProfile(player);
+  const groups = [...profile.innerHTML.matchAll(/<g class="trajectory-season"[^>]*>[\s\S]*?<\/g>/g)].map((match) => match[0]);
+  assert.match(groups[0], /data-secondary="true"/);
+  assert.match(groups[1], /data-secondary="false"/);
+  groups.reverse();
+  const positions = groups.map((group) => ({
+    point: Number(group.match(/cy="([\d.]+)"/)[1]),
+    label: Number(group.match(/<text[^>]* y="([\d.]+)"/)[1]),
+  }));
+  assert.ok(positions[0].label > positions[0].point);
+  assert.ok(positions[1].label < positions[1].point);
+  assert.ok(Math.abs(positions[0].label - positions[1].label) >= 16);
+  assert.match(groups[1], /class="trajectory-secondary-value"[^>]*>21\.0<\/text>/);
+  player.stats_by_league_2024_25.NHL.pts = 9;
+  site.renderProfile(player);
+  const lowerSecondary = profile.innerHTML.match(/<g class="trajectory-season"[^>]*data-secondary="true"[^>]*>[\s\S]*?<\/g>/)[0];
+  assert.ok(Number(lowerSecondary.match(/<text[^>]* y="([\d.]+)"/)[1]) > Number(lowerSecondary.match(/cy="([\d.]+)"/)[1]));
+});
+
+test("point selection highlights only the selected season and league", () => {
+  const rows = [
+    { dataset: { season: "stats_2024_25", league: "AHL" } },
+    { dataset: { season: "stats_2024_25", league: "NHL" } },
+    { dataset: { season: "stats_2025_26", league: "NHL" } },
+  ];
+  rows.forEach((row) => {
+    row.classList = { toggle: (_, selected) => { row.selected = selected; } };
+    row.querySelector = () => null;
+  });
+  const point = { dataset: rows[1].dataset, setAttribute: () => {}, getAttribute: () => "false" };
+  profile.querySelectorAll = (selector) => selector === ".trajectory-season" ? [point] : selector === ".stats-table tr[data-season]" ? rows : [];
+  site.selectTrajectorySeason({ type: "click", target: { closest: () => point }, preventDefault: () => {} });
+  assert.deepEqual(rows.map((row) => row.selected), [false, true, false]);
+  point.dataset = rows[0].dataset;
+  site.selectTrajectorySeason({ type: "keydown", key: "Enter", target: { closest: () => point }, preventDefault: () => {} });
+  assert.deepEqual(rows.map((row) => row.selected), [true, false, false]);
+});
+
+test("clicking a point label or group does not select a season", () => {
+  const point = { dataset: { season: "stats_2024_25", league: "NHL" } };
+  let prevented = false;
+  site.selectTrajectorySeason({
+    type: "click",
+    target: { closest: (selector) => selector === ".trajectory-point" ? null : point },
+    preventDefault: () => { prevented = true; },
+  });
+  assert.equal(prevented, false);
+});
+
+test("stat row selection updates the matching point and clears the previous league", () => {
+  const points = ["AHL", "NHL"].map((league) => ({
+    dataset: { season: "stats_2024_25", league },
+    setAttribute(_, value) { this.pressed = value; },
+    getAttribute() { return this.pressed; },
+  }));
+  const rows = points.map((point) => ({
+    dataset: point.dataset,
+    classList: { toggle: () => {} },
+    querySelector: () => null,
+  }));
+  profile.querySelectorAll = (selector) => selector === ".trajectory-season" ? points : selector === ".stats-table tr[data-season]" ? rows : [];
+  site.selectTrajectorySeason({ type: "click", target: { closest: (selector) => selector === ".trajectory-season" ? null : rows[1] }, preventDefault: () => {} });
+  assert.deepEqual(points.map((point) => point.pressed), ["false", "true"]);
+  site.selectTrajectorySeason({ type: "keydown", key: " ", target: { closest: (selector) => selector === ".trajectory-season" ? null : rows[0] }, preventDefault: () => {} });
+  assert.deepEqual(points.map((point) => point.pressed), ["true", "false"]);
+});
+
+test("hover previews secondary connections without changing or clearing the pinned selection", () => {
+  const points = ["AHL", "NHL"].map((league) => ({
+    dataset: { season: "stats_2024_25", league },
+    pressed: "false",
+    getAttribute() { return this.pressed; },
+    setAttribute(_, value) { this.pressed = value; },
+  }));
+  const rows = points.map((point) => ({
+    dataset: point.dataset, classList: { toggle: () => {} }, querySelector: () => null,
+  }));
+  const lines = points.map((point) => {
+    const line = {
+      dataset: { fromSeason: "stats_2023_24", fromLeague: "WHL", toSeason: point.dataset.season, toLeague: point.dataset.league },
+    };
+    line.classList = { toggle: (_, visible) => { line.visible = visible; } };
+    return line;
+  });
+  profile.querySelectorAll = (selector) => {
+    if (selector === ".trajectory-season" || selector === '.trajectory-season[data-secondary="true"]') return points;
+    if (selector === '.trajectory-line[data-secondary="true"]') return lines;
+    return selector === ".stats-table tr[data-season]" ? rows : [];
+  };
+  points[1].dataset.focused = "true";
+  site.updateTrajectoryConnections();
+  assert.deepEqual(lines.map((line) => line.visible), [false, false]);
+  const preview = (type, point) => {
+    const dot = { closest: () => point, contains: () => false };
+    site.previewTrajectorySeason({ type, target: { closest: () => dot }, relatedTarget: null, pointerType: "mouse" });
+  };
+  preview("pointerover", points[0]);
+  assert.deepEqual(lines.map((line) => line.visible), [true, false]);
+  assert.ok(points.every((point) => point.pressed === "false"));
+  preview("pointerout", points[0]);
+  assert.deepEqual(lines.map((line) => line.visible), [false, false]);
+  site.selectTrajectorySeason({ type: "click", target: { closest: (selector) => selector === ".trajectory-season" ? null : rows[0] }, preventDefault: () => {} });
+  assert.deepEqual(lines.map((line) => line.visible), [true, false]);
+  preview("pointerover", points[1]);
+  assert.deepEqual(lines.map((line) => line.visible), [true, true]);
+  preview("pointerout", points[1]);
+  assert.deepEqual(lines.map((line) => line.visible), [true, false]);
+  site.selectTrajectorySeason({ type: "keydown", key: "Enter", target: { closest: () => points[1] }, preventDefault: () => {} });
+  assert.deepEqual(lines.map((line) => line.visible), [false, true]);
+});
+
+test("league hover previews every matching dot without changing roles or pinned selections", () => {
+  const points = [
+    { dataset: { season: "stats_2024_25", league: "AHL", secondary: "false" }, pressed: "false" },
+    { dataset: { season: "stats_2025_26", league: "AHL", secondary: "true" }, pressed: "false" },
+    { dataset: { season: "stats_2025_26", league: "NHL", secondary: "true" }, pressed: "true" },
+  ];
+  points.forEach((point) => { point.getAttribute = () => point.pressed; });
+  const lines = points.slice(1).map((point) => {
+    const line = { dataset: { fromSeason: point.dataset.season, fromLeague: point.dataset.league } };
+    line.classList = { toggle: (_, value) => { line.visible = value; } };
+    return line;
+  });
+  profile.querySelectorAll = (selector) => selector === ".trajectory-season" ? points
+    : selector === '.trajectory-season[data-secondary="true"]' ? points.slice(1)
+      : selector === '.trajectory-line[data-secondary="true"]' ? lines : [];
+  const child = {};
+  const button = { dataset: { league: "AHL" }, closest: () => null, contains: (target) => target === child };
+  const preview = (type, relatedTarget = null, pointerType = "mouse") => site.previewTrajectorySeason({
+    type, target: { closest: () => button }, relatedTarget, pointerType,
+  });
+  preview("pointerover", null, "touch");
+  assert.ok(points.every((point) => point.dataset.hovered === undefined));
+  preview("pointerover");
+  assert.deepEqual(points.map((point) => point.dataset.hovered), ["true", "true", undefined]);
+  assert.deepEqual(lines.map((line) => line.visible), [true, true]);
+  preview("pointerout", child);
+  assert.equal(points[0].dataset.hovered, "true");
+  preview("pointerout");
+  assert.deepEqual(points.map((point) => point.dataset.hovered), ["false", "false", undefined]);
+  assert.deepEqual(lines.map((line) => line.visible), [false, true]);
+  assert.deepEqual(points.map((point) => point.dataset.secondary), ["false", "true", "true"]);
+  assert.deepEqual(points.map((point) => point.pressed), ["false", "false", "true"]);
+});
+
+test("league mode selects all plotted seasons and exits into an individual selection", () => {
+  const originalRoute = context.showRoute;
+  const routes = [];
+  const points = [
+    { dataset: { season: "stats_2024_25", league: "NHL" } },
+    { dataset: { season: "stats_2024_25", league: "AHL" } },
+    { dataset: { season: "stats_2025_26", league: "AHL" } },
+  ];
+  points.forEach((point) => {
+    point.pressed = "false";
+    point.getAttribute = () => point.pressed;
+    point.setAttribute = (_, value) => { point.pressed = value; };
+    point.focus = () => { point.focused = true; };
+  });
+  const rows = points.map((point) => ({
+    dataset: point.dataset,
+    classList: { toggle: (_, value) => { point.rowSelected = value; } },
+    querySelector: () => null,
+  }));
+  const unplottedRow = { dataset: { season: "stats_2026_27", league: "AHL" }, classList: { toggle: (_, value) => { unplottedRow.selected = value; } }, querySelector: () => null };
+  rows.push(unplottedRow);
+  const button = { dataset: { league: "NHL" }, pressed: "false", getAttribute() { return this.pressed; }, focus: () => {} };
+  profile.querySelectorAll = (selector) => selector === ".trajectory-season" ? points
+    : selector === ".stats-table tr[data-season]" ? rows : selector === ".trajectory-league-select" ? [button] : [];
+  context.showRoute = (_, league = null) => {
+    routes.push(league);
+    button.pressed = String(league !== null);
+    points.forEach((point) => { point.pressed = "false"; point.rowSelected = false; });
+  };
+  const clickDot = (point, type = "click") => site.selectTrajectorySeason({
+    type, key: "Enter", target: { closest: () => point }, preventDefault: () => {},
+  });
+  try {
+    site.selectTrajectoryLeague({ target: { closest: () => button } });
+    assert.deepEqual(points.map((point) => point.pressed), ["true", "false", "false"]);
+    assert.equal(points[0].rowSelected, true);
+    clickDot(points[0]);
+    assert.deepEqual(routes, ["NHL", null]);
+    assert.ok(points.every((point) => point.pressed === "false"));
+
+    button.dataset.league = "AHL";
+    site.selectTrajectoryLeague({ target: { closest: () => button } });
+    assert.deepEqual(points.map((point) => point.pressed), ["false", "true", "true"]);
+    assert.deepEqual(points.map((point) => point.rowSelected), [false, true, true]);
+    assert.equal(unplottedRow.selected, false);
+    clickDot(points[1], "keydown");
+    assert.deepEqual(points.map((point) => point.pressed), ["false", "true", "false"]);
+    assert.equal(points[1].focused, true);
+    assert.equal(button.pressed, "false");
+    assert.equal(points[1].pressed, "true");
+    clickDot(points[1]);
+    assert.ok(points.every((point) => point.pressed === "false"));
+    assert.ok(points.every((point) => point.rowSelected === false));
+    assert.deepEqual(routes, ["NHL", null, "AHL", null]);
+
+    site.selectTrajectoryLeague({ target: { closest: () => button } });
+    clickDot(points[0]);
+    assert.deepEqual(points.map((point) => point.pressed), ["true", "false", "false"]);
+    assert.equal(button.pressed, "false");
+    site.selectTrajectoryLeague({ target: { closest: () => button } });
+    site.selectTrajectorySeason({ type: "click", target: { closest: (selector) => selector === ".trajectory-season" ? null : rows[2] }, preventDefault: () => {} });
+    assert.deepEqual(points.map((point) => point.pressed), ["false", "false", "true"]);
+    assert.equal(button.pressed, "false");
+    site.selectTrajectoryLeague({ target: { closest: () => button } });
+    site.selectTrajectoryLeague({ target: { closest: () => button } });
+    assert.ok(points.every((point) => point.pressed === "false"));
+    assert.equal(button.pressed, "false");
+  } finally {
+    context.showRoute = originalRoute;
+  }
+});
+
+test("gap-spanning lines stay above default dots but below hovered and selected dots", () => {
+  const primary = { dataset: { secondary: "false" } };
+  const selected = { dataset: { secondary: "true" } };
+  const hovered = { dataset: { secondary: "true" } };
+  const bridge = { dataset: { bridge: "true" } };
+  const points = [primary, selected, hovered, bridge];
+  const parent = {
+    append(point) { points.splice(points.indexOf(point), 1); points.push(point); },
+  };
+  points.forEach((point) => {
+    point.parentNode = parent;
+    point.pressed = "false";
+    point.getAttribute = () => point.pressed;
+  });
+  profile.querySelectorAll = () => points;
+  site.updateTrajectoryPointOrder();
+  assert.equal(points.at(-1), bridge);
+  assert.equal(points.at(-2), primary);
+  selected.pressed = "true";
+  site.updateTrajectoryPointOrder();
+  assert.equal(points.at(-1), selected);
+  assert.equal(points.at(-2), bridge);
+  hovered.dataset.hovered = "true";
+  site.updateTrajectoryPointOrder();
+  assert.equal(points.at(-1), hovered);
+  hovered.dataset.hovered = "false";
+  site.updateTrajectoryPointOrder();
+  assert.equal(points.at(-1), selected);
+  selected.pressed = "false";
+  site.updateTrajectoryPointOrder();
+  assert.equal(points.at(-1), bridge);
+  assert.equal(points.at(-2), primary);
+  primary.dataset.secondary = "true";
+  selected.dataset.secondary = "false";
+  site.updateTrajectoryPointOrder();
+  assert.equal(points.at(-1), bridge);
+  assert.equal(points.at(-2), selected);
+});
+
+test("league NHLe averages weight by games and include secondary seasons without double counting", () => {
+  const player = {
+    name: "Skater", position: "C",
+    stats_2023_24: { league: "AHL", gp: 10, pts: 10 },
+    stats_2024_25: { league: "AHL", gp: 30, pts: 0 },
+    stats_by_league_2024_25: {
+      AHL: { gp: 30, pts: 0 }, NHL: { gp: 5, pts: 2 },
+    },
+    stats_2025_26: { league: "NHL", gp: 15, pts: 8 },
+    stats_by_league_2025_26: {
+      NHL: { gp: 15, pts: 8 }, AHL: { gp: 0, pts: 0 }, Unknown: { gp: 10, pts: 5 },
+    },
+  };
+  site.setPlayers([player]);
+  site.renderProfile(player);
+  const table = profile.innerHTML.split('<table class="league-average-table">')[1].split("</table>")[0];
+  assert.match(table, /AHL<\/button><\/td><td>40<\/td><td>9\.9<\/td><\/tr>/);
+  assert.match(table, /NHL<\/button><\/td><td>20<\/td><td>42\.0<\/td><\/tr>/);
+  assert.doesNotMatch(table, /Unknown/);
+});
