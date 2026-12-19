@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-19T04:17:07.434866+00:00",
+  "updated_at_utc": "2026-12-19T18:10:12.259921+00:00",
   "league_save_percentages": {
     "2025_26": {
       "OHL": 0.8962,
@@ -10,7 +10,7 @@
     "2026_27": {
       "NCAA": 0.8994581577363034,
       "OHL": 0.8909802367625935,
-      "ECHL": 0.9066528441359416
+      "ECHL": 0.906687053109682
     }
   },
   "prospects": [
@@ -568,11 +568,11 @@
       "stats_by_league_2026_27": {
         "WHL": {
           "team": "Portland Winterhawks",
-          "gp": 29,
+          "gp": 30,
           "g": 7,
           "a": 6,
           "pts": 13,
-          "plus_minus": -9,
+          "plus_minus": -10,
           "pim": 14,
           "league": "WHL"
         }
@@ -586,11 +586,11 @@
       },
       "stats_2026_27": {
         "team": "Portland Winterhawks",
-        "gp": 29,
+        "gp": 30,
         "g": 7,
         "a": 6,
         "pts": 13,
-        "plus_minus": -9,
+        "plus_minus": -10,
         "pim": 14,
         "league": "WHL"
       }
@@ -4724,7 +4724,7 @@
           "g": 1,
           "a": 10,
           "pts": 11,
-          "plus_minus": -3,
+          "plus_minus": -2,
           "pim": 4,
           "league": "AHL"
         },
@@ -4755,7 +4755,7 @@
         "g": 1,
         "a": 10,
         "pts": 11,
-        "plus_minus": -3,
+        "plus_minus": -2,
         "pim": 4,
         "league": "AHL"
       }
@@ -5626,7 +5626,7 @@
           "g": 8,
           "a": 6,
           "pts": 14,
-          "plus_minus": -15,
+          "plus_minus": -17,
           "pim": 8,
           "league": "AHL"
         },
@@ -5691,7 +5691,7 @@
         "g": 8,
         "a": 6,
         "pts": 14,
-        "plus_minus": -15,
+        "plus_minus": -17,
         "pim": 8,
         "league": "AHL"
       }
@@ -6442,11 +6442,11 @@
       "stats_by_league_2026_27": {
         "AHL": {
           "team": "San Jose Barracuda",
-          "gp": 28,
+          "gp": 29,
           "g": 1,
           "a": 5,
           "pts": 6,
-          "plus_minus": -10,
+          "plus_minus": -12,
           "pim": 2,
           "league": "AHL"
         }
@@ -6486,11 +6486,11 @@
       },
       "stats_2026_27": {
         "team": "San Jose Barracuda",
-        "gp": 28,
+        "gp": 29,
         "g": 1,
         "a": 5,
         "pts": 6,
-        "plus_minus": -10,
+        "plus_minus": -12,
         "pim": 2,
         "league": "AHL"
       }
@@ -7547,6 +7547,1691 @@
         "p_gp": 0.29,
         "plus_minus": -8,
         "pim": 14
+      }
+    },
+    {
+      "id": "nolan-allan",
+      "name": "Nolan Allan",
+      "position": "LHD",
+      "is_goalie": false,
+      "age": 23,
+      "draft": {
+        "year": 2021,
+        "round": 1,
+        "overall": 32,
+        "team": "CHI"
+      },
+      "acquired": "Trade from CHI (Jan 8, 2026)",
+      "status": "Active",
+      "team": "San Jose Sharks",
+      "league": "NHL",
+      "feeds": [
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "player_id": 8482700
+        },
+        {
+          "provider": "hockeytech",
+          "league": "AHL",
+          "player_id": 9153
+        }
+      ],
+      "baseline_2019_20": {
+        "league": "WHL",
+        "team": "Prince Albert Raiders",
+        "gp": 58,
+        "g": 2,
+        "a": 6,
+        "pts": 8,
+        "p_gp": 0.14,
+        "plus_minus": 16,
+        "pim": 25
+      },
+      "baseline_2020_21": [
+        {
+          "league": "WHL",
+          "team": "Prince Albert Raiders",
+          "gp": 16,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "p_gp": 0.13,
+          "plus_minus": -3,
+          "pim": 21
+        },
+        {
+          "league": "SJHL",
+          "team": "La Ronge Ice Wolves",
+          "gp": 5,
+          "g": 2,
+          "a": 3,
+          "pts": 5,
+          "p_gp": 1.0,
+          "pim": 10
+        }
+      ],
+      "baseline_2021_22": {
+        "league": "WHL",
+        "team": "Prince Albert Raiders",
+        "gp": 65,
+        "g": 7,
+        "a": 34,
+        "pts": 41,
+        "p_gp": 0.63,
+        "plus_minus": -4,
+        "pim": 69
+      },
+      "baseline_2022_23": [
+        {
+          "league": "WHL",
+          "team": "Prince Albert Raiders",
+          "gp": 16,
+          "g": 4,
+          "a": 7,
+          "pts": 11,
+          "p_gp": 0.69,
+          "plus_minus": -5,
+          "pim": 10
+        },
+        {
+          "league": "WHL",
+          "team": "Seattle Thunderbirds",
+          "gp": 41,
+          "g": 7,
+          "a": 9,
+          "pts": 16,
+          "p_gp": 0.39,
+          "plus_minus": 27,
+          "pim": 40
+        }
+      ],
+      "baseline_2023_24": {
+        "league": "AHL",
+        "team": "Rockford IceHogs",
+        "gp": 60,
+        "g": 5,
+        "a": 12,
+        "pts": 17,
+        "p_gp": 0.28,
+        "plus_minus": 2,
+        "pim": 47
+      },
+      "baseline_2024_25": [
+        {
+          "league": "NHL",
+          "team": "Chicago Blackhawks",
+          "gp": 43,
+          "g": 1,
+          "a": 7,
+          "pts": 8,
+          "p_gp": 0.19,
+          "plus_minus": -13,
+          "pim": 16
+        },
+        {
+          "league": "AHL",
+          "team": "Rockford IceHogs",
+          "gp": 20,
+          "g": 2,
+          "a": 4,
+          "pts": 6,
+          "p_gp": 0.3,
+          "plus_minus": 0,
+          "pim": 43
+        }
+      ],
+      "baseline_2025_26": [
+        {
+          "league": "AHL",
+          "team": "Rockford IceHogs",
+          "gp": 29,
+          "g": 2,
+          "a": 4,
+          "pts": 6,
+          "p_gp": 0.21,
+          "plus_minus": -2,
+          "pim": 39
+        },
+        {
+          "league": "AHL",
+          "team": "San Jose Barracuda",
+          "gp": 35,
+          "g": 2,
+          "a": 12,
+          "pts": 14,
+          "p_gp": 0.4,
+          "plus_minus": -10,
+          "pim": 28
+        }
+      ],
+      "fallback_2026_27": [
+        {
+          "league": "NHL",
+          "team": "San Jose Sharks",
+          "gp": 17,
+          "g": 3,
+          "a": 1,
+          "pts": 4,
+          "plus_minus": -5,
+          "pim": 10
+        }
+      ],
+      "comparable": null,
+      "expectation_status": "Meeting (Depth Role)",
+      "notes": "Acquired from CHI Jan 2026 (43 career NHL GP entering 2026-27); rotating on Sharks' third pair (16:23 ATOI) with 3 goals in 17 NHL GP.",
+      "stats_2019_20": {
+        "league": "WHL",
+        "team": "Prince Albert Raiders",
+        "gp": 58,
+        "g": 2,
+        "a": 6,
+        "pts": 8,
+        "p_gp": 0.14,
+        "plus_minus": 16,
+        "pim": 25
+      },
+      "stats_sources": {
+        "2019_20": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2021_22": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2023_24": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2020_21": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2022_23": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2024_25": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2025_26": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2026_27": {
+          "type": "nhl"
+        }
+      },
+      "stats_by_league_2020_21": {
+        "WHL": {
+          "league": "WHL",
+          "team": "Prince Albert Raiders",
+          "gp": 16,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "p_gp": 0.13,
+          "plus_minus": -3,
+          "pim": 21
+        },
+        "SJHL": {
+          "league": "SJHL",
+          "team": "La Ronge Ice Wolves",
+          "gp": 5,
+          "g": 2,
+          "a": 3,
+          "pts": 5,
+          "p_gp": 1.0,
+          "pim": 10
+        }
+      },
+      "stats_sources_by_league": {
+        "2020_21": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          },
+          "SJHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          }
+        },
+        "2022_23": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          }
+        },
+        "2024_25": {
+          "NHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          },
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          }
+        },
+        "2025_26": {
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          }
+        },
+        "2026_27": {
+          "NHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "stats_2021_22": {
+        "league": "WHL",
+        "team": "Prince Albert Raiders",
+        "gp": 65,
+        "g": 7,
+        "a": 34,
+        "pts": 41,
+        "p_gp": 0.63,
+        "plus_minus": -4,
+        "pim": 69
+      },
+      "stats_by_league_2022_23": {
+        "WHL": {
+          "league": "WHL",
+          "gp": 57,
+          "g": 11,
+          "a": 16,
+          "pts": 27,
+          "plus_minus": 22,
+          "pim": 50
+        }
+      },
+      "stats_2023_24": {
+        "league": "AHL",
+        "team": "Rockford IceHogs",
+        "gp": 60,
+        "g": 5,
+        "a": 12,
+        "pts": 17,
+        "p_gp": 0.28,
+        "plus_minus": 2,
+        "pim": 47
+      },
+      "stats_by_league_2024_25": {
+        "NHL": {
+          "league": "NHL",
+          "team": "Chicago Blackhawks",
+          "gp": 43,
+          "g": 1,
+          "a": 7,
+          "pts": 8,
+          "p_gp": 0.19,
+          "plus_minus": -13,
+          "pim": 16
+        },
+        "AHL": {
+          "league": "AHL",
+          "team": "Rockford IceHogs",
+          "gp": 20,
+          "g": 2,
+          "a": 4,
+          "pts": 6,
+          "p_gp": 0.3,
+          "plus_minus": 0,
+          "pim": 43
+        }
+      },
+      "stats_by_league_2025_26": {
+        "AHL": {
+          "league": "AHL",
+          "gp": 64,
+          "g": 4,
+          "a": 16,
+          "pts": 20,
+          "plus_minus": -12,
+          "pim": 67
+        }
+      },
+      "stats_by_league_2026_27": {
+        "NHL": {
+          "team": "San Jose Sharks",
+          "gp": 17,
+          "g": 3,
+          "a": 1,
+          "pts": 4,
+          "plus_minus": -5,
+          "pim": 10,
+          "league": "NHL"
+        }
+      },
+      "stats_2020_21": {
+        "league": "WHL",
+        "team": "Prince Albert Raiders",
+        "gp": 16,
+        "g": 1,
+        "a": 1,
+        "pts": 2,
+        "p_gp": 0.13,
+        "plus_minus": -3,
+        "pim": 21
+      },
+      "stats_2022_23": {
+        "league": "WHL",
+        "gp": 57,
+        "g": 11,
+        "a": 16,
+        "pts": 27,
+        "plus_minus": 22,
+        "pim": 50
+      },
+      "stats_2024_25": {
+        "league": "NHL",
+        "team": "Chicago Blackhawks",
+        "gp": 43,
+        "g": 1,
+        "a": 7,
+        "pts": 8,
+        "p_gp": 0.19,
+        "plus_minus": -13,
+        "pim": 16
+      },
+      "stats_2025_26": {
+        "league": "AHL",
+        "gp": 64,
+        "g": 4,
+        "a": 16,
+        "pts": 20,
+        "plus_minus": -12,
+        "pim": 67
+      },
+      "stats_2026_27": {
+        "team": "San Jose Sharks",
+        "gp": 17,
+        "g": 3,
+        "a": 1,
+        "pts": 4,
+        "plus_minus": -5,
+        "pim": 10,
+        "league": "NHL"
+      }
+    },
+    {
+      "id": "ethan-cardwell",
+      "name": "Ethan Cardwell",
+      "position": "RW/C",
+      "is_goalie": false,
+      "age": 24,
+      "draft": {
+        "year": 2021,
+        "round": 4,
+        "overall": 121
+      },
+      "status": "Active",
+      "team": "San Jose Barracuda",
+      "league": "AHL",
+      "feeds": [
+        {
+          "provider": "hockeytech",
+          "league": "AHL",
+          "player_id": 9251
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "player_id": 8482206
+        }
+      ],
+      "baseline_2019_20": [
+        {
+          "league": "OHL",
+          "team": "Saginaw Spirit",
+          "gp": 37,
+          "g": 12,
+          "a": 9,
+          "pts": 21,
+          "p_gp": 0.57,
+          "plus_minus": 1,
+          "pim": 21
+        },
+        {
+          "league": "OHL",
+          "team": "Barrie Colts",
+          "gp": 26,
+          "g": 11,
+          "a": 15,
+          "pts": 26,
+          "p_gp": 1.0,
+          "plus_minus": -3,
+          "pim": 20
+        }
+      ],
+      "baseline_2020_21": {
+        "league": "HockeyEttan",
+        "team": "Surahammars IF",
+        "gp": 18,
+        "g": 9,
+        "a": 18,
+        "pts": 27,
+        "p_gp": 1.5,
+        "plus_minus": 10,
+        "pim": 22
+      },
+      "baseline_2021_22": {
+        "league": "OHL",
+        "team": "Barrie Colts",
+        "gp": 49,
+        "g": 23,
+        "a": 35,
+        "pts": 58,
+        "p_gp": 1.18,
+        "plus_minus": 20,
+        "pim": 28
+      },
+      "baseline_2022_23": {
+        "league": "OHL",
+        "team": "Barrie Colts",
+        "gp": 62,
+        "g": 43,
+        "a": 47,
+        "pts": 90,
+        "p_gp": 1.45,
+        "plus_minus": 23,
+        "pim": 21
+      },
+      "baseline_2023_24": {
+        "league": "AHL",
+        "team": "San Jose Barracuda",
+        "gp": 71,
+        "g": 23,
+        "a": 20,
+        "pts": 43,
+        "p_gp": 0.61,
+        "plus_minus": -6,
+        "pim": 52
+      },
+      "baseline_2024_25": [
+        {
+          "league": "AHL",
+          "team": "San Jose Barracuda",
+          "gp": 63,
+          "g": 11,
+          "a": 37,
+          "pts": 48,
+          "p_gp": 0.76,
+          "plus_minus": 13,
+          "pim": 40
+        },
+        {
+          "league": "NHL",
+          "team": "San Jose Sharks",
+          "gp": 6,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "p_gp": 0.17,
+          "plus_minus": -2,
+          "pim": 2
+        }
+      ],
+      "baseline_2025_26": [
+        {
+          "league": "AHL",
+          "team": "San Jose Barracuda",
+          "gp": 24,
+          "g": 7,
+          "a": 8,
+          "pts": 15,
+          "p_gp": 0.63,
+          "plus_minus": 2,
+          "pim": 17
+        },
+        {
+          "league": "NHL",
+          "team": "San Jose Sharks",
+          "gp": 7,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "p_gp": 0.14,
+          "plus_minus": -3,
+          "pim": 2
+        }
+      ],
+      "fallback_2026_27": [
+        {
+          "league": "AHL",
+          "team": "San Jose Barracuda",
+          "gp": 28,
+          "g": 8,
+          "a": 18,
+          "pts": 26,
+          "plus_minus": -9,
+          "pim": 14
+        }
+      ],
+      "comparable": null,
+      "expectation_status": "Far Exceeding",
+      "notes": "Re-signed Jun 2026; 13 career NHL GP. Pacing the Barracuda at 0.93 P/GP and tied for 10th in the AHL with 18 assists after his second 3-assist game on Dec 16.",
+      "stats_by_league_2019_20": {
+        "OHL": {
+          "league": "OHL",
+          "gp": 63,
+          "g": 23,
+          "a": 24,
+          "pts": 47,
+          "plus_minus": -2,
+          "pim": 41
+        }
+      },
+      "stats_sources_by_league": {
+        "2019_20": {
+          "OHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          }
+        },
+        "2024_25": {
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          },
+          "NHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          }
+        },
+        "2025_26": {
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          },
+          "NHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          }
+        },
+        "2026_27": {
+          "AHL": {
+            "type": "hockeytech"
+          }
+        }
+      },
+      "stats_2020_21": {
+        "league": "HockeyEttan",
+        "team": "Surahammars IF",
+        "gp": 18,
+        "g": 9,
+        "a": 18,
+        "pts": 27,
+        "p_gp": 1.5,
+        "plus_minus": 10,
+        "pim": 22
+      },
+      "stats_sources": {
+        "2020_21": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2021_22": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2022_23": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2023_24": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2019_20": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2024_25": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2025_26": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2026_27": {
+          "type": "hockeytech"
+        }
+      },
+      "stats_2021_22": {
+        "league": "OHL",
+        "team": "Barrie Colts",
+        "gp": 49,
+        "g": 23,
+        "a": 35,
+        "pts": 58,
+        "p_gp": 1.18,
+        "plus_minus": 20,
+        "pim": 28
+      },
+      "stats_2022_23": {
+        "league": "OHL",
+        "team": "Barrie Colts",
+        "gp": 62,
+        "g": 43,
+        "a": 47,
+        "pts": 90,
+        "p_gp": 1.45,
+        "plus_minus": 23,
+        "pim": 21
+      },
+      "stats_2023_24": {
+        "league": "AHL",
+        "team": "San Jose Barracuda",
+        "gp": 71,
+        "g": 23,
+        "a": 20,
+        "pts": 43,
+        "p_gp": 0.61,
+        "plus_minus": -6,
+        "pim": 52
+      },
+      "stats_by_league_2024_25": {
+        "AHL": {
+          "league": "AHL",
+          "team": "San Jose Barracuda",
+          "gp": 63,
+          "g": 11,
+          "a": 37,
+          "pts": 48,
+          "p_gp": 0.76,
+          "plus_minus": 13,
+          "pim": 40
+        },
+        "NHL": {
+          "league": "NHL",
+          "team": "San Jose Sharks",
+          "gp": 6,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "p_gp": 0.17,
+          "plus_minus": -2,
+          "pim": 2
+        }
+      },
+      "stats_by_league_2025_26": {
+        "AHL": {
+          "league": "AHL",
+          "team": "San Jose Barracuda",
+          "gp": 24,
+          "g": 7,
+          "a": 8,
+          "pts": 15,
+          "p_gp": 0.63,
+          "plus_minus": 2,
+          "pim": 17
+        },
+        "NHL": {
+          "league": "NHL",
+          "team": "San Jose Sharks",
+          "gp": 7,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "p_gp": 0.14,
+          "plus_minus": -3,
+          "pim": 2
+        }
+      },
+      "stats_by_league_2026_27": {
+        "AHL": {
+          "team": "San Jose Barracuda",
+          "gp": 29,
+          "g": 9,
+          "a": 19,
+          "pts": 28,
+          "plus_minus": -9,
+          "pim": 14,
+          "league": "AHL"
+        }
+      },
+      "stats_2019_20": {
+        "league": "OHL",
+        "gp": 63,
+        "g": 23,
+        "a": 24,
+        "pts": 47,
+        "plus_minus": -2,
+        "pim": 41
+      },
+      "stats_2024_25": {
+        "league": "AHL",
+        "team": "San Jose Barracuda",
+        "gp": 63,
+        "g": 11,
+        "a": 37,
+        "pts": 48,
+        "p_gp": 0.76,
+        "plus_minus": 13,
+        "pim": 40
+      },
+      "stats_2025_26": {
+        "league": "AHL",
+        "team": "San Jose Barracuda",
+        "gp": 24,
+        "g": 7,
+        "a": 8,
+        "pts": 15,
+        "p_gp": 0.63,
+        "plus_minus": 2,
+        "pim": 17
+      },
+      "stats_2026_27": {
+        "team": "San Jose Barracuda",
+        "gp": 29,
+        "g": 9,
+        "a": 19,
+        "pts": 28,
+        "plus_minus": -9,
+        "pim": 14,
+        "league": "AHL"
+      }
+    },
+    {
+      "id": "andre-gasseau",
+      "name": "Andre Gasseau",
+      "position": "C/LW",
+      "is_goalie": false,
+      "age": 23,
+      "draft": {
+        "year": 2021,
+        "round": 7,
+        "overall": 213,
+        "team": "BOS"
+      },
+      "acquired": "Free Agent ELC (Jul 1, 2026)",
+      "status": "Active",
+      "team": "San Jose Barracuda",
+      "league": "AHL",
+      "feeds": [
+        {
+          "provider": "hockeytech",
+          "league": "AHL",
+          "player_id": null
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "player_id": 8482776
+        }
+      ],
+      "baseline_2019_20": [
+        {
+          "league": "16U AAA",
+          "team": "Shattuck St. Mary's 16U AAA",
+          "gp": 45,
+          "g": 33,
+          "a": 29,
+          "pts": 62,
+          "p_gp": 1.38,
+          "pim": 25
+        },
+        {
+          "league": "USHL",
+          "team": "USNTDP Juniors",
+          "gp": 3,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "p_gp": 0.0,
+          "plus_minus": -2,
+          "pim": 0
+        },
+        {
+          "league": "NTDP",
+          "team": "U.S. National U17 Team",
+          "gp": 3,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "p_gp": 0.0,
+          "plus_minus": -2,
+          "pim": 0
+        }
+      ],
+      "baseline_2020_21": [
+        {
+          "league": "NTDP",
+          "team": "U.S. National U18 Team",
+          "gp": 42,
+          "g": 12,
+          "a": 15,
+          "pts": 27,
+          "p_gp": 0.64,
+          "plus_minus": 4,
+          "pim": 39
+        },
+        {
+          "league": "USHL",
+          "team": "USNTDP Juniors",
+          "gp": 23,
+          "g": 3,
+          "a": 5,
+          "pts": 8,
+          "p_gp": 0.35,
+          "plus_minus": -8,
+          "pim": 29
+        },
+        {
+          "league": "NTDP U17",
+          "team": "U.S. National U17 Team",
+          "gp": 2,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "p_gp": 0.5,
+          "pim": 0
+        }
+      ],
+      "baseline_2021_22": {
+        "league": "USHL",
+        "team": "Fargo Force",
+        "gp": 60,
+        "g": 22,
+        "a": 16,
+        "pts": 38,
+        "p_gp": 0.63,
+        "plus_minus": -5,
+        "pim": 20
+      },
+      "baseline_2022_23": {
+        "league": "NCAA",
+        "team": "Boston College",
+        "gp": 36,
+        "g": 10,
+        "a": 19,
+        "pts": 29,
+        "p_gp": 0.81,
+        "plus_minus": 6,
+        "pim": 14
+      },
+      "baseline_2023_24": {
+        "league": "NCAA",
+        "team": "Boston College",
+        "gp": 40,
+        "g": 12,
+        "a": 17,
+        "pts": 29,
+        "p_gp": 0.73,
+        "plus_minus": 17,
+        "pim": 27
+      },
+      "baseline_2024_25": {
+        "league": "NCAA",
+        "team": "Boston College",
+        "gp": 36,
+        "g": 15,
+        "a": 15,
+        "pts": 30,
+        "p_gp": 0.83,
+        "plus_minus": 23,
+        "pim": 49
+      },
+      "baseline_2025_26": {
+        "league": "NCAA",
+        "team": "Boston College",
+        "gp": 23,
+        "g": 6,
+        "a": 17,
+        "pts": 23,
+        "p_gp": 1.0,
+        "plus_minus": -2,
+        "pim": 12
+      },
+      "fallback_2026_27": [
+        {
+          "league": "AHL",
+          "team": "San Jose Barracuda",
+          "gp": 17,
+          "g": 6,
+          "a": 3,
+          "pts": 9,
+          "plus_minus": -6,
+          "pim": 10
+        }
+      ],
+      "comparable": null,
+      "expectation_status": "Exceeding",
+      "notes": "Former Boston College captain (BOS 2021 7th-rd pick) signed as UFA Jul 2026; strong 6-goal start in first pro AHL season.",
+      "stats_by_league_2019_20": {
+        "16U AAA": {
+          "league": "16U AAA",
+          "team": "Shattuck St. Mary's 16U AAA",
+          "gp": 45,
+          "g": 33,
+          "a": 29,
+          "pts": 62,
+          "p_gp": 1.38,
+          "pim": 25
+        },
+        "USHL": {
+          "league": "USHL",
+          "team": "USNTDP Juniors",
+          "gp": 3,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "p_gp": 0.0,
+          "plus_minus": -2,
+          "pim": 0
+        },
+        "NTDP": {
+          "league": "NTDP",
+          "team": "U.S. National U17 Team",
+          "gp": 3,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "p_gp": 0.0,
+          "plus_minus": -2,
+          "pim": 0
+        }
+      },
+      "stats_sources_by_league": {
+        "2019_20": {
+          "16U AAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          },
+          "USHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          },
+          "NTDP": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          }
+        },
+        "2020_21": {
+          "NTDP": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          },
+          "USHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          },
+          "NTDP U17": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          }
+        },
+        "2026_27": {
+          "AHL": {
+            "type": "hockeytech"
+          }
+        }
+      },
+      "stats_by_league_2020_21": {
+        "NTDP": {
+          "league": "NTDP",
+          "team": "U.S. National U18 Team",
+          "gp": 42,
+          "g": 12,
+          "a": 15,
+          "pts": 27,
+          "p_gp": 0.64,
+          "plus_minus": 4,
+          "pim": 39
+        },
+        "USHL": {
+          "league": "USHL",
+          "team": "USNTDP Juniors",
+          "gp": 23,
+          "g": 3,
+          "a": 5,
+          "pts": 8,
+          "p_gp": 0.35,
+          "plus_minus": -8,
+          "pim": 29
+        },
+        "NTDP U17": {
+          "league": "NTDP U17",
+          "team": "U.S. National U17 Team",
+          "gp": 2,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "p_gp": 0.5,
+          "pim": 0
+        }
+      },
+      "stats_2021_22": {
+        "league": "USHL",
+        "team": "Fargo Force",
+        "gp": 60,
+        "g": 22,
+        "a": 16,
+        "pts": 38,
+        "p_gp": 0.63,
+        "plus_minus": -5,
+        "pim": 20
+      },
+      "stats_sources": {
+        "2021_22": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2022_23": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2023_24": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2024_25": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2025_26": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2019_20": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2020_21": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2026_27": {
+          "type": "hockeytech"
+        }
+      },
+      "stats_2022_23": {
+        "league": "NCAA",
+        "team": "Boston College",
+        "gp": 36,
+        "g": 10,
+        "a": 19,
+        "pts": 29,
+        "p_gp": 0.81,
+        "plus_minus": 6,
+        "pim": 14
+      },
+      "stats_2023_24": {
+        "league": "NCAA",
+        "team": "Boston College",
+        "gp": 40,
+        "g": 12,
+        "a": 17,
+        "pts": 29,
+        "p_gp": 0.73,
+        "plus_minus": 17,
+        "pim": 27
+      },
+      "stats_2024_25": {
+        "league": "NCAA",
+        "team": "Boston College",
+        "gp": 36,
+        "g": 15,
+        "a": 15,
+        "pts": 30,
+        "p_gp": 0.83,
+        "plus_minus": 23,
+        "pim": 49
+      },
+      "stats_2025_26": {
+        "league": "NCAA",
+        "team": "Boston College",
+        "gp": 23,
+        "g": 6,
+        "a": 17,
+        "pts": 23,
+        "p_gp": 1.0,
+        "plus_minus": -2,
+        "pim": 12
+      },
+      "stats_by_league_2026_27": {
+        "AHL": {
+          "team": "San Jose Barracuda",
+          "gp": 17,
+          "g": 6,
+          "a": 3,
+          "pts": 9,
+          "plus_minus": -6,
+          "pim": 10,
+          "league": "AHL"
+        }
+      },
+      "stats_2019_20": {
+        "league": "16U AAA",
+        "team": "Shattuck St. Mary's 16U AAA",
+        "gp": 45,
+        "g": 33,
+        "a": 29,
+        "pts": 62,
+        "p_gp": 1.38,
+        "pim": 25
+      },
+      "stats_2020_21": {
+        "league": "NTDP",
+        "team": "U.S. National U18 Team",
+        "gp": 42,
+        "g": 12,
+        "a": 15,
+        "pts": 27,
+        "p_gp": 0.64,
+        "plus_minus": 4,
+        "pim": 39
+      },
+      "stats_2026_27": {
+        "team": "San Jose Barracuda",
+        "gp": 17,
+        "g": 6,
+        "a": 3,
+        "pts": 9,
+        "plus_minus": -6,
+        "pim": 10,
+        "league": "AHL"
+      }
+    },
+    {
+      "id": "phillip-sinn",
+      "name": "Phillip Sinn",
+      "position": "LHD",
+      "is_goalie": false,
+      "age": 22,
+      "draft": {
+        "year": null,
+        "round": null,
+        "overall": null,
+        "undrafted": true,
+        "draft_eligible_year": 2022
+      },
+      "acquired": "Free Agent ELC (May 28, 2026)",
+      "status": "Active",
+      "team": "San Jose Barracuda",
+      "league": "AHL",
+      "feeds": [
+        {
+          "provider": "hockeytech",
+          "league": "AHL",
+          "player_id": null
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "player_id": 8486205
+        }
+      ],
+      "baseline_2020_21": [
+        {
+          "league": "ICEYSL",
+          "team": "RB Hockey Academy U20",
+          "gp": 15,
+          "g": 5,
+          "a": 9,
+          "pts": 14,
+          "p_gp": 0.93,
+          "plus_minus": 9,
+          "pim": 8
+        },
+        {
+          "league": "ICEJL",
+          "team": "RB Hockey Academy U18",
+          "gp": 1,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "p_gp": 1.0,
+          "plus_minus": 1,
+          "pim": 0
+        }
+      ],
+      "baseline_2021_22": {
+        "league": "Czechia U20",
+        "team": "RB Hockey Academy U18",
+        "gp": 26,
+        "g": 3,
+        "a": 8,
+        "pts": 11,
+        "p_gp": 0.42,
+        "plus_minus": -12,
+        "pim": 16
+      },
+      "baseline_2022_23": [
+        {
+          "league": "AlpsHL",
+          "team": "RB Hockey Juniors",
+          "gp": 28,
+          "g": 6,
+          "a": 11,
+          "pts": 17,
+          "p_gp": 0.61,
+          "plus_minus": 27,
+          "pim": 20
+        },
+        {
+          "league": "DEL",
+          "team": "EHC M\u00fcnchen",
+          "gp": 2,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "p_gp": 0.0,
+          "plus_minus": -1,
+          "pim": 0
+        },
+        {
+          "league": "Czechia U20 2",
+          "team": "RB Hockey Academy U18",
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "p_gp": 0.0,
+          "plus_minus": 0,
+          "pim": 0
+        }
+      ],
+      "baseline_2023_24": [
+        {
+          "league": "ICEHL",
+          "team": "EC Salzburg",
+          "gp": 30,
+          "g": 1,
+          "a": 6,
+          "pts": 7,
+          "p_gp": 0.23,
+          "plus_minus": 6,
+          "pim": 4
+        },
+        {
+          "league": "AlpsHL",
+          "team": "RB Hockey Juniors",
+          "gp": 7,
+          "g": 2,
+          "a": 6,
+          "pts": 8,
+          "p_gp": 1.14,
+          "plus_minus": 8,
+          "pim": 8
+        }
+      ],
+      "baseline_2024_25": [
+        {
+          "league": "ICEHL",
+          "team": "EC Salzburg",
+          "gp": 32,
+          "g": 1,
+          "a": 5,
+          "pts": 6,
+          "p_gp": 0.19,
+          "plus_minus": 0,
+          "pim": 6
+        },
+        {
+          "league": "AlpsHL",
+          "team": "RB Hockey Juniors",
+          "gp": 3,
+          "g": 2,
+          "a": 1,
+          "pts": 3,
+          "p_gp": 1.0,
+          "plus_minus": 0,
+          "pim": 4
+        }
+      ],
+      "baseline_2025_26": [
+        {
+          "league": "DEL",
+          "team": "EHC M\u00fcnchen",
+          "gp": 35,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "p_gp": 0.09,
+          "plus_minus": 6,
+          "pim": 18
+        },
+        {
+          "league": "DEL2",
+          "team": "ESV Kaufbeuren",
+          "gp": 7,
+          "g": 0,
+          "a": 4,
+          "pts": 4,
+          "p_gp": 0.57,
+          "plus_minus": -10,
+          "pim": 6
+        }
+      ],
+      "fallback_2026_27": [
+        {
+          "league": "AHL",
+          "team": "San Jose Barracuda",
+          "gp": 18,
+          "g": 0,
+          "a": 5,
+          "pts": 5,
+          "plus_minus": -10,
+          "pim": 10
+        }
+      ],
+      "comparable": null,
+      "expectation_status": "Adjusting",
+      "notes": "Undrafted German blueliner (2024 Germany WJC captain) signed to 2-year ELC May 2026; adjusting to North American ice with 5 assists in 18 AHL GP.",
+      "stats_by_league_2020_21": {
+        "ICEYSL": {
+          "league": "ICEYSL",
+          "team": "RB Hockey Academy U20",
+          "gp": 15,
+          "g": 5,
+          "a": 9,
+          "pts": 14,
+          "p_gp": 0.93,
+          "plus_minus": 9,
+          "pim": 8
+        },
+        "ICEJL": {
+          "league": "ICEJL",
+          "team": "RB Hockey Academy U18",
+          "gp": 1,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "p_gp": 1.0,
+          "plus_minus": 1,
+          "pim": 0
+        }
+      },
+      "stats_sources_by_league": {
+        "2020_21": {
+          "ICEYSL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          },
+          "ICEJL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          }
+        },
+        "2022_23": {
+          "AlpsHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          },
+          "DEL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          },
+          "Czechia U20 2": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          }
+        },
+        "2023_24": {
+          "ICEHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          },
+          "AlpsHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          }
+        },
+        "2024_25": {
+          "ICEHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          },
+          "AlpsHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          }
+        },
+        "2025_26": {
+          "DEL": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          },
+          "DEL2": {
+            "type": "snapshot",
+            "as_of": "2026-12-17"
+          }
+        },
+        "2026_27": {
+          "AHL": {
+            "type": "hockeytech"
+          }
+        }
+      },
+      "stats_2021_22": {
+        "league": "Czechia U20",
+        "team": "RB Hockey Academy U18",
+        "gp": 26,
+        "g": 3,
+        "a": 8,
+        "pts": 11,
+        "p_gp": 0.42,
+        "plus_minus": -12,
+        "pim": 16
+      },
+      "stats_sources": {
+        "2021_22": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2020_21": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2022_23": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2023_24": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2024_25": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2025_26": {
+          "type": "snapshot",
+          "as_of": "2026-12-17"
+        },
+        "2026_27": {
+          "type": "hockeytech"
+        }
+      },
+      "stats_by_league_2022_23": {
+        "AlpsHL": {
+          "league": "AlpsHL",
+          "team": "RB Hockey Juniors",
+          "gp": 28,
+          "g": 6,
+          "a": 11,
+          "pts": 17,
+          "p_gp": 0.61,
+          "plus_minus": 27,
+          "pim": 20
+        },
+        "DEL": {
+          "league": "DEL",
+          "team": "EHC M\u00fcnchen",
+          "gp": 2,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "p_gp": 0.0,
+          "plus_minus": -1,
+          "pim": 0
+        },
+        "Czechia U20 2": {
+          "league": "Czechia U20 2",
+          "team": "RB Hockey Academy U18",
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "p_gp": 0.0,
+          "plus_minus": 0,
+          "pim": 0
+        }
+      },
+      "stats_by_league_2023_24": {
+        "ICEHL": {
+          "league": "ICEHL",
+          "team": "EC Salzburg",
+          "gp": 30,
+          "g": 1,
+          "a": 6,
+          "pts": 7,
+          "p_gp": 0.23,
+          "plus_minus": 6,
+          "pim": 4
+        },
+        "AlpsHL": {
+          "league": "AlpsHL",
+          "team": "RB Hockey Juniors",
+          "gp": 7,
+          "g": 2,
+          "a": 6,
+          "pts": 8,
+          "p_gp": 1.14,
+          "plus_minus": 8,
+          "pim": 8
+        }
+      },
+      "stats_by_league_2024_25": {
+        "ICEHL": {
+          "league": "ICEHL",
+          "team": "EC Salzburg",
+          "gp": 32,
+          "g": 1,
+          "a": 5,
+          "pts": 6,
+          "p_gp": 0.19,
+          "plus_minus": 0,
+          "pim": 6
+        },
+        "AlpsHL": {
+          "league": "AlpsHL",
+          "team": "RB Hockey Juniors",
+          "gp": 3,
+          "g": 2,
+          "a": 1,
+          "pts": 3,
+          "p_gp": 1.0,
+          "plus_minus": 0,
+          "pim": 4
+        }
+      },
+      "stats_by_league_2025_26": {
+        "DEL": {
+          "league": "DEL",
+          "team": "EHC M\u00fcnchen",
+          "gp": 35,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "p_gp": 0.09,
+          "plus_minus": 6,
+          "pim": 18
+        },
+        "DEL2": {
+          "league": "DEL2",
+          "team": "ESV Kaufbeuren",
+          "gp": 7,
+          "g": 0,
+          "a": 4,
+          "pts": 4,
+          "p_gp": 0.57,
+          "plus_minus": -10,
+          "pim": 6
+        }
+      },
+      "stats_by_league_2026_27": {
+        "AHL": {
+          "team": "San Jose Barracuda",
+          "gp": 18,
+          "g": 0,
+          "a": 5,
+          "pts": 5,
+          "plus_minus": -10,
+          "pim": 10,
+          "league": "AHL"
+        }
+      },
+      "stats_2020_21": {
+        "league": "ICEYSL",
+        "team": "RB Hockey Academy U20",
+        "gp": 15,
+        "g": 5,
+        "a": 9,
+        "pts": 14,
+        "p_gp": 0.93,
+        "plus_minus": 9,
+        "pim": 8
+      },
+      "stats_2022_23": {
+        "league": "AlpsHL",
+        "team": "RB Hockey Juniors",
+        "gp": 28,
+        "g": 6,
+        "a": 11,
+        "pts": 17,
+        "p_gp": 0.61,
+        "plus_minus": 27,
+        "pim": 20
+      },
+      "stats_2023_24": {
+        "league": "ICEHL",
+        "team": "EC Salzburg",
+        "gp": 30,
+        "g": 1,
+        "a": 6,
+        "pts": 7,
+        "p_gp": 0.23,
+        "plus_minus": 6,
+        "pim": 4
+      },
+      "stats_2024_25": {
+        "league": "ICEHL",
+        "team": "EC Salzburg",
+        "gp": 32,
+        "g": 1,
+        "a": 5,
+        "pts": 6,
+        "p_gp": 0.19,
+        "plus_minus": 0,
+        "pim": 6
+      },
+      "stats_2025_26": {
+        "league": "DEL",
+        "team": "EHC M\u00fcnchen",
+        "gp": 35,
+        "g": 1,
+        "a": 2,
+        "pts": 3,
+        "p_gp": 0.09,
+        "plus_minus": 6,
+        "pim": 18
+      },
+      "stats_2026_27": {
+        "team": "San Jose Barracuda",
+        "gp": 18,
+        "g": 0,
+        "a": 5,
+        "pts": 5,
+        "plus_minus": -10,
+        "pim": 10,
+        "league": "AHL"
       }
     },
     {

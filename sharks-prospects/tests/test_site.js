@@ -47,15 +47,18 @@ test("overview combines search, league, position and draft-year filters", () => 
     { name: "Old wing", position: "RW", draft: { year: 2025 }, stats_2026_27: { team: "Shared", league: "AHL", gp: 10, pts: 1 } },
     { name: "Other league", position: "C", draft: { year: 2026 }, stats_2026_27: { team: "Shared", league: "NHL", gp: 10, pts: 1 } },
     { name: "Goalie", position: "G", stats_2026_27: { team: "Shared", league: "AHL", gp: 10 } },
+    { name: "Undrafted 2022", position: "D", draft: { year: null, undrafted: true, draft_eligible_year: 2022 }, stats_2026_27: { team: "Shared", league: "AHL", gp: 10, pts: 1 } },
   ]);
   search.value = "shared";
   site.setOverviewFilters("AHL", "C", 2026);
   site.renderOverview();
-  assert.match(overview.innerHTML, /Showing 1 of 6 prospects/);
+  assert.match(overview.innerHTML, /Showing 1 of 7 prospects/);
   assert.match(overview.innerHTML, />Center<\/a>/);
   assert.doesNotMatch(overview.innerHTML, />Wing<\/a>|>Defense<\/a>|>Old wing<\/a>|>Other league<\/a>|>Goalie<\/a>/);
   assert.match(overview.innerHTML, /data-position="C" aria-pressed="true"/);
   assert.match(overview.innerHTML, /data-year="2026" aria-pressed="true"/);
+  assert.match(overview.innerHTML, /<option value="AHL" selected>AHL \(6\)<\/option>/);
+  assert.ok(overview.innerHTML.indexOf('class="leader-list"') < overview.innerHTML.indexOf("Estimated NHL points per 84 games"));
   search.value = "no matches";
   site.renderOverview();
   assert.match(overview.innerHTML, /No prospects match these filters/);
@@ -70,6 +73,11 @@ test("overview combines search, league, position and draft-year filters", () => 
   assert.match(overview.innerHTML, /goalie-heading separated/);
   assert.ok(overview.innerHTML.indexOf(">Old wing</a>") < overview.innerHTML.indexOf('class="goalie-heading separated"'));
   assert.ok(overview.innerHTML.indexOf('class="goalie-heading separated"') < overview.innerHTML.indexOf(">Goalie</a>"));
+  site.setOverviewFilters("AHL", "", 2022);
+  site.renderOverview();
+  assert.match(overview.innerHTML, /Showing 1 of 7 prospects/);
+  assert.match(overview.innerHTML, />Undrafted 2022<\/a>/);
+  assert.match(overview.innerHTML, /data-year="2022" aria-pressed="true"/);
 });
 
 test("GSAA/60 uses exact counts and season-specific averages and ranks goalies separately", () => {
@@ -160,6 +168,7 @@ test("profile links and skater tables show each available season and league", ()
   site.setPlayers([player]);
   assert.match(site.playerName(player), /href="#player=test-player">Test &lt;Player&gt;<\/a>/);
   site.renderProfile(player);
+  assert.match(profile.innerHTML, /<details class="trajectory-help">.*Estimated NHL points per 84 games\./);
   const statsTable = profile.innerHTML.split('<table class="stats-table">')[1].split("</table>")[0];
   assert.equal((statsTable.match(/<tr(?:\s[^>]*)?>/g) || []).length, 4);
   assert.match(profile.innerHTML, /2025–26/);
@@ -167,6 +176,17 @@ test("profile links and skater tables show each available season and league", ()
   assert.match(profile.innerHTML, /Primary/);
   assert.match(profile.innerHTML, /Other/);
   assert.match(profile.innerHTML, /<td>—<\/td>/);
+});
+
+test("undrafted prospects show their draft-eligible year beside their name", () => {
+  const player = {
+    id: "phillip-sinn", name: "Phillip Sinn", position: "LHD",
+    draft: { year: null, undrafted: true, draft_eligible_year: 2022 },
+  };
+  site.setPlayers([player]);
+  assert.match(site.playerName(player), /Phillip Sinn<\/a> <span class="draft-info">\(2022\) · Undrafted<\/span>/);
+  site.renderProfile(player);
+  assert.match(profile.innerHTML, /<h2 tabindex="-1">Phillip Sinn <span class="draft-info">\(2022\) · Undrafted<\/span><\/h2>/);
 });
 
 test("goalie profiles show goalie statistics and missing values", () => {
