@@ -106,9 +106,10 @@ seconds played`. The updater calculates current NCAA D-I league SV% from
 [College Hockey Inc. team totals](https://collegehockeyinc.com/conferences/national/)
 and OHL/ECHL league SV% from HockeyTech goalie totals, counting traded goalies'
 team lines once and excluding teams outside the league. NCAA team totals include
-empty-net goals; NCAA goalie minutes from College Hockey News are rounded to
-whole minutes. HockeyTech seconds and configured snapshot times retain their
-available precision. The 2025–26 reference averages are OHL .8962, QMJHL .8946,
+empty-net goals. Goalie season statistics use `toi_minutes` as a float, preserving
+the precision supplied by College Hockey News, HockeyTech, or configured snapshot
+times. Original `baseline_` and `fallback_` configuration records remain unchanged
+in the JSON. The 2025–26 reference averages are OHL .8962, QMJHL .8946,
 WHL .8935 and NHL .897. Other historical leagues or seasons remain unavailable
 unless a matching league average is provided; a failed live league fetch also
 leaves the value unavailable and logs a warning. A snapshot goalie line may be

@@ -1,5 +1,6 @@
 import json
 import logging
+import math
 import re
 import time
 import unicodedata
@@ -81,6 +82,45 @@ def parse_float(value, default=0.0):
         return float(value) if value not in (None, "") else default
     except (TypeError, ValueError):
         return default
+
+
+def parse_count(value):
+    text = str(value).strip()
+    if not re.fullmatch(r"(?:\d+|\d{1,3}(?:,\d{3})+)", text):
+        raise ValueError(f"Invalid count: {value!r}")
+    return int(text.replace(",", ""))
+
+
+def parse_minutes(value):
+    text = str(value).strip()
+    match = re.fullmatch(r"(\d+):([0-5]\d)", text)
+    if match:
+        minutes = int(match.group(1)) + int(match.group(2)) / 60
+    elif re.fullmatch(r"(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?", text):
+        minutes = float(text.replace(",", ""))
+    else:
+        raise ValueError(f"Invalid minutes: {value!r}")
+    if not math.isfinite(minutes):
+        raise ValueError(f"Invalid minutes: {value!r}")
+    return float(minutes)
+
+
+def normalize_stat_time(stats, player_name):
+    result = dict(stats)
+    for field in ("toi_minutes", "toi_seconds", "toi"):
+        value = result.get(field)
+        if value is not None and value != "":
+            try:
+                result["toi_minutes"] = (
+                    parse_count(value) / 60 if field == "toi_seconds" else parse_minutes(value)
+                )
+            except ValueError as exc:
+                result.pop("toi_minutes", None)
+                logging.warning("%s: invalid goalie time: %s", player_name, exc)
+            break
+    result.pop("toi_seconds", None)
+    result.pop("toi", None)
+    return result
 
 
 def build_nhl_id_lookup(prospects: list[dict]) -> dict[str, set[int]]:
@@ -244,8 +284,13 @@ class NcaaStatsCache:
                         if column in columns:
                             stats[field] = parse_int(cells[columns[column]])
                     for column, field in (("GA", "ga"), ("SV", "saves"), ("MIN", "toi_minutes")):
-                        if column in columns and cells[columns[column]].strip().isdigit():
-                            stats[field] = int(cells[columns[column]])
+                        if column in columns:
+                            value = cells[columns[column]].strip()
+                            if value and value not in {"-", "—"}:
+                                try:
+                                    stats[field] = parse_minutes(value) if column == "MIN" else parse_count(value)
+                                except ValueError as exc:
+                                    logging.warning("%s: invalid NCAA %s: %s", player_name, column, exc)
                     if "ga" in stats and "saves" in stats:
                         stats["sa"] = stats["ga"] + stats["saves"]
                 else:
@@ -356,7 +401,7 @@ def fetch_ncaa_league_save_percentage(end_year: int) -> float:
                 values = [cell.get_text(" ", strip=True) for cell in row.find_all(["th", "td"])]
                 if len(values) != len(cells):
                     raise ValueError("Unexpected NCAA team statistics row")
-                ga, sa = int(values[ga_index]), int(values[sa_index])
+                ga, sa = parse_count(values[ga_index]), parse_count(values[sa_index])
                 if ga < 0 or sa < ga:
                     raise ValueError("Invalid NCAA team goalie totals")
                 totals.append((ga, sa))
@@ -392,7 +437,7 @@ def fetch_hockey_league_save_percentage(league: str, end_year: int) -> float:
         for line in lines:
             if line.get("team_code") not in teams:
                 continue
-            ga, sa = int(line["goals_against"]), int(line["shots"])
+            ga, sa = parse_count(line["goals_against"]), parse_count(line["shots"])
             if ga < 0 or sa < ga:
                 raise ValueError(f"{league} goalie statistics contain invalid totals")
             goals += ga
@@ -529,7 +574,7 @@ def build_player(
                 continue
             try:
                 stats = fetch_hockey_stats({**player, "team": team}, feed, start_year)
-            except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+            except (requests.RequestException, SportsDataverseError, ValueError, KeyError, TypeError) as exc:
                 logging.warning("%s: %s update failed; using configured snapshot if available: %s",
                                 player["name"], league, exc)
                 continue
@@ -540,6 +585,15 @@ def build_player(
         team = existing.get("team") or (player.get("team") if league == player.get("league") else None)
         by_league[league] = {**({"team": team} if team else {}), **stats, "league": league}
         entry.setdefault("stats_sources_by_league", {}).setdefault(season, {})[league] = {"type": provider}
+
+    for key, stats in list(entry.items()):
+        if re.fullmatch(r"stats_\d{4}_\d{2}", key) and isinstance(stats, dict):
+            entry[key] = normalize_stat_time(stats, player["name"])
+        elif re.fullmatch(r"stats_by_league_\d{4}_\d{2}", key):
+            entry[key] = {
+                league: normalize_stat_time(line, player["name"])
+                for league, line in stats.items()
+            }
 
     for key, leagues in list(entry.items()):
         if not key.startswith("stats_by_league_") or not leagues:

@@ -76,6 +76,16 @@ class UpdaterTests(unittest.TestCase):
         self.assertEqual(result["stats_2026_27"]["pts"], 5)
         self.assertEqual(result["stats_sources"]["2026_27"]["type"], "snapshot")
 
+    def test_invalid_snapshot_time_is_not_reported_as_minutes(self):
+        player = {
+            "name": "Goalie", "position": "G",
+            "baseline_2025_26": {"league": "OHL", "toi": "1:60"},
+        }
+        with self.assertLogs(level="WARNING"):
+            result = update_stats.build_player(player, "2026-12-13")
+        self.assertNotIn("toi_minutes", result["stats_2025_26"])
+        self.assertNotIn("toi", result["stats_2025_26"])
+
     def test_primary_league_uses_games_and_current_league_breaks_ties(self):
         player = {
             "name": "Player", "league": "NHL", "team": "Sharks",
@@ -233,7 +243,8 @@ class UpdaterTests(unittest.TestCase):
           <tbody><tr><td>One</td><td>5</td><td>50</td></tr>
           <tr><td>Two</td><td>10</td><td>200</td></tr></tbody></table>
         """
-        self.assertAlmostEqual(update_stats.fetch_ncaa_league_save_percentage(2027), 0.94)
+        get.return_value.text = get.return_value.text.replace("<td>200</td>", "<td>1,200</td>")
+        self.assertAlmostEqual(update_stats.fetch_ncaa_league_save_percentage(2027), 1 - 15 / 1250)
         with self.assertRaises(ValueError):
             update_stats.fetch_ncaa_league_save_percentage(2026)
 
@@ -246,7 +257,7 @@ class UpdaterTests(unittest.TestCase):
             {"row": {"player_id": "1", "team_code": "ONE", "shots": "100", "goals_against": "9"},
              "teams": [{"team_code": "ONE", "shots": "40", "goals_against": "4"},
                        {"team_code": "TWO", "shots": "60", "goals_against": "5"}]},
-            {"row": {"player_id": "2", "team_code": "TWO", "shots": "100", "goals_against": "11"}},
+            {"row": {"player_id": "2", "team_code": "TWO", "shots": "1,100", "goals_against": "111"}},
             {"row": {"player_id": "3", "team_code": "OTHER", "shots": "50", "goals_against": "20"}},
         ]}]}]
         self.assertAlmostEqual(update_stats.fetch_hockey_league_save_percentage("OHL", 2027), 0.9)
@@ -282,6 +293,57 @@ class UpdaterTests(unittest.TestCase):
         get.side_effect = [index, page]
         stats = update_stats.NcaaStatsCache().get_player("north-dakota", "Goalie Example", "North Dakota", True)
         self.assertEqual((stats["ga"], stats["sa"], stats["toi_minutes"]), (20, 320, 700))
+
+    @patch("scripts.update_stats.fetch_hockey_stats", side_effect=update_stats.SportsDataverseError("offline"))
+    def test_sportsdataverse_error_keeps_snapshot(self, hockey):
+        player = {
+            "name": "Goalie", "position": "G", "league": "OHL", "team": "Current",
+            "feeds": [{"provider": "hockeytech", "league": "OHL"}],
+            "fallback_2026_27": [{"league": "OHL", "team": "Current", "gp": 5}],
+        }
+        with self.assertLogs(level="WARNING"):
+            result = update_stats.build_player(player, "2026-12-13")
+        self.assertEqual(result["stats_2026_27"]["gp"], 5)
+        self.assertEqual(result["stats_sources"]["2026_27"]["type"], "snapshot")
+
+    @patch("scripts.update_stats.time.sleep")
+    @patch("scripts.update_stats.requests.get")
+    def test_ncaa_goalie_minutes_accept_clock_decimal_and_commas(self, get, sleep):
+        index, page = Mock(), Mock()
+        index.text = '<a href="/stats/team/und/">North Dakota</a>'
+        page.text = """
+          <table><tr><th>Name</th><th>GP</th><th>GA</th><th>MIN</th><th>SV</th><th>SV%</th></tr>
+          <tr><td>Clock Goalie</td><td>12</td><td>20</td><td>819:36</td><td>1,042</td><td>.981</td></tr>
+          <tr><td>Decimal Goalie</td><td>12</td><td>20</td><td>1,200.5</td><td>300</td><td>.938</td></tr>
+          <tr><td>Invalid Goalie</td><td>12</td><td>20</td><td>1:60</td><td>300</td><td>.938</td></tr></table>
+        """
+        get.side_effect = [index, page]
+        cache = update_stats.NcaaStatsCache()
+        with self.assertLogs(level="WARNING"):
+            clock = cache.get_player("north-dakota", "Clock Goalie", "North Dakota", True)
+        decimal = cache.get_player("north-dakota", "Decimal Goalie", "North Dakota", True)
+        invalid = cache.get_player("north-dakota", "Invalid Goalie", "North Dakota", True)
+        self.assertEqual((clock["toi_minutes"], clock["sa"]), (819.6, 1062))
+        self.assertEqual(decimal["toi_minutes"], 1200.5)
+        self.assertNotIn("toi_minutes", invalid)
+
+    @patch("scripts.update_stats.fetch_hockey_stats", return_value={"gp": 10, "toi_seconds": 35000})
+    def test_build_player_normalizes_goalie_time_without_mutating_snapshots(self, hockey):
+        player = {
+            "name": "Goalie", "position": "G", "league": "OHL", "team": "Current",
+            "feeds": [{"provider": "hockeytech", "league": "OHL"}],
+            "baseline_2024_25": {"league": "OHL", "toi": "819:36"},
+            "baseline_2025_26": [{"league": "OHL", "gp": 2, "toi": "60:30"}],
+            "fallback_2026_27": [{"league": "OHL", "team": "Current", "gp": 5, "toi": "100:00"}],
+        }
+        result = update_stats.build_player(player, "2026-12-13")
+        self.assertEqual(result["stats_2024_25"]["toi_minutes"], 819.6)
+        self.assertEqual(result["stats_by_league_2025_26"]["OHL"]["toi_minutes"], 60.5)
+        self.assertAlmostEqual(result["stats_2026_27"]["toi_minutes"], 35000 / 60)
+        for stats in (result["stats_2024_25"], result["stats_2025_26"], result["stats_2026_27"]):
+            self.assertNotIn("toi", stats)
+            self.assertNotIn("toi_seconds", stats)
+        self.assertEqual(player["baseline_2024_25"]["toi"], "819:36")
 
 
 if __name__ == "__main__":

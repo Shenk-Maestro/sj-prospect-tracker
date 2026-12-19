@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-18T00:37:51.272320+00:00",
+  "updated_at_utc": "2026-12-19T04:17:07.434866+00:00",
   "league_save_percentages": {
     "2025_26": {
       "OHL": 0.8962,
@@ -8,9 +8,9 @@
       "NHL": 0.897
     },
     "2026_27": {
-      "NCAA": 0.89936188450427,
-      "OHL": 0.8907162619120812,
-      "ECHL": 0.9070256625999159
+      "NCAA": 0.8994581577363034,
+      "OHL": 0.8909802367625935,
+      "ECHL": 0.9066528441359416
     }
   },
   "prospects": [
@@ -4720,7 +4720,7 @@
       "stats_by_league_2026_27": {
         "AHL": {
           "team": "San Jose Barracuda",
-          "gp": 16,
+          "gp": 17,
           "g": 1,
           "a": 10,
           "pts": 11,
@@ -4751,7 +4751,7 @@
       },
       "stats_2026_27": {
         "team": "San Jose Barracuda",
-        "gp": 16,
+        "gp": 17,
         "g": 1,
         "a": 10,
         "pts": 11,
@@ -5622,11 +5622,11 @@
       "stats_by_league_2026_27": {
         "AHL": {
           "team": "San Jose Barracuda",
-          "gp": 16,
-          "g": 6,
+          "gp": 17,
+          "g": 8,
           "a": 6,
-          "pts": 12,
-          "plus_minus": -17,
+          "pts": 14,
+          "plus_minus": -15,
           "pim": 8,
           "league": "AHL"
         },
@@ -5687,11 +5687,11 @@
       },
       "stats_2026_27": {
         "team": "San Jose Barracuda",
-        "gp": 16,
-        "g": 6,
+        "gp": 17,
+        "g": 8,
         "a": 6,
-        "pts": 12,
-        "plus_minus": -17,
+        "pts": 14,
+        "plus_minus": -15,
         "pim": 8,
         "league": "AHL"
       }
@@ -7680,10 +7680,10 @@
           "ga": 65,
           "saves": 283,
           "sa": 348,
-          "toi": "571:10",
           "gaa": 6.83,
           "sv_pct": 0.813,
-          "so": 0
+          "so": 0,
+          "toi_minutes": 571.1666666666666
         },
         "NTDP": {
           "league": "NTDP",
@@ -7695,10 +7695,10 @@
           "ga": 71,
           "saves": 343,
           "sa": 414,
-          "toi": "684:31",
           "gaa": 6.22,
           "sv_pct": 0.829,
-          "so": 0
+          "so": 0,
+          "toi_minutes": 684.5166666666667
         }
       },
       "stats_sources_by_league": {
@@ -7743,10 +7743,10 @@
           "ga": 104,
           "saves": 762,
           "sa": 866,
-          "toi": "1751:05",
           "gaa": 3.56,
           "sv_pct": 0.88,
-          "so": 0
+          "so": 0,
+          "toi_minutes": 1751.0833333333333
         },
         "USHL": {
           "league": "USHL",
@@ -7758,10 +7758,10 @@
           "ga": 48,
           "saves": 374,
           "sa": 422,
-          "toi": "865:14",
           "gaa": 3.33,
           "sv_pct": 0.886,
-          "so": 0
+          "so": 0,
+          "toi_minutes": 865.2333333333333
         },
         "NTDP U17": {
           "league": "NTDP U17",
@@ -7773,10 +7773,10 @@
           "ga": 2,
           "saves": 35,
           "sa": 37,
-          "toi": "59:36",
           "gaa": 2.01,
           "sv_pct": 0.946,
-          "so": 0
+          "so": 0,
+          "toi_minutes": 59.6
         }
       },
       "stats_by_league_2026_27": {
@@ -7793,11 +7793,11 @@
           "ga": 66,
           "sa": 604,
           "saves": 538,
-          "toi_seconds": 74195,
           "l": 7,
           "ot": 3,
           "so": 1,
-          "league": "OHL"
+          "league": "OHL",
+          "toi_minutes": 1236.5833333333333
         }
       },
       "stats_2024_25": {
@@ -7810,10 +7810,10 @@
         "ga": 65,
         "saves": 283,
         "sa": 348,
-        "toi": "571:10",
         "gaa": 6.83,
         "sv_pct": 0.813,
-        "so": 0
+        "so": 0,
+        "toi_minutes": 571.1666666666666
       },
       "stats_sources": {
         "2024_25": {
@@ -7838,10 +7838,10 @@
         "ga": 104,
         "saves": 762,
         "sa": 866,
-        "toi": "1751:05",
         "gaa": 3.56,
         "sv_pct": 0.88,
-        "so": 0
+        "so": 0,
+        "toi_minutes": 1751.0833333333333
       },
       "stats_2026_27": {
         "team": "Saginaw Spirit",
@@ -7856,11 +7856,11 @@
         "ga": 66,
         "sa": 604,
         "saves": 538,
-        "toi_seconds": 74195,
         "l": 7,
         "ot": 3,
         "so": 1,
-        "league": "OHL"
+        "league": "OHL",
+        "toi_minutes": 1236.5833333333333
       }
     },
     {
@@ -7960,10 +7960,10 @@
         "ga": 85,
         "saves": 832,
         "sa": 917,
-        "toi": "2072:00",
         "gaa": 2.46,
         "sv_pct": 0.907,
-        "so": 6
+        "so": 6,
+        "toi_minutes": 2072.0
       },
       "stats_sources": {
         "2023_24": {
@@ -7992,10 +7992,10 @@
         "ga": 148,
         "saves": 1352,
         "sa": 1500,
-        "toi": "2964:00",
         "gaa": 3.0,
         "sv_pct": 0.901,
-        "so": 0
+        "so": 0,
+        "toi_minutes": 2964.0
       },
       "stats_2025_26": {
         "league": "WHL",
@@ -8007,10 +8007,10 @@
         "ga": 112,
         "saves": 1267,
         "sa": 1379,
-        "toi": "2680:00",
         "gaa": 2.51,
         "sv_pct": 0.919,
-        "so": 4
+        "so": 4,
+        "toi_minutes": 2680.0
       },
       "stats_by_league_2026_27": {
         "NCAA": {
@@ -8025,7 +8025,7 @@
           "so": 2,
           "ga": 33,
           "saves": 437,
-          "toi_minutes": 879,
+          "toi_minutes": 879.0,
           "sa": 470
         }
       },
@@ -8048,7 +8048,7 @@
         "so": 2,
         "ga": 33,
         "saves": 437,
-        "toi_minutes": 879,
+        "toi_minutes": 879.0,
         "sa": 470
       }
     },
@@ -8199,10 +8199,10 @@
           "ga": 35,
           "saves": null,
           "sa": null,
-          "toi": "1246:05",
           "gaa": 1.69,
           "sv_pct": null,
-          "so": 6
+          "so": 6,
+          "toi_minutes": 1246.0833333333333
         },
         "U20-Elit": {
           "league": "U20-Elit",
@@ -8214,10 +8214,10 @@
           "ga": 9,
           "saves": null,
           "sa": null,
-          "toi": "300:37",
           "gaa": 1.8,
           "sv_pct": null,
-          "so": 2
+          "so": 2,
+          "toi_minutes": 300.6166666666667
         }
       },
       "stats_sources_by_league": {
@@ -8257,10 +8257,10 @@
         "ga": 70,
         "saves": null,
         "sa": null,
-        "toi": "1811:36",
         "gaa": 2.32,
         "sv_pct": null,
-        "so": 3
+        "so": 3,
+        "toi_minutes": 1811.6
       },
       "stats_sources": {
         "2023_24": {
@@ -8294,10 +8294,10 @@
           "ga": 70,
           "saves": 729,
           "sa": 799,
-          "toi": "1328:16",
           "gaa": 3.16,
           "sv_pct": 0.912,
-          "so": 0
+          "so": 0,
+          "toi_minutes": 1328.2666666666667
         },
         "USHL": {
           "league": "USHL",
@@ -8309,10 +8309,10 @@
           "ga": 12,
           "saves": 64,
           "sa": 76,
-          "toi": "141:19",
           "gaa": 5.09,
           "sv_pct": 0.842,
-          "so": 0
+          "so": 0,
+          "toi_minutes": 141.31666666666666
         }
       },
       "stats_2025_26": {
@@ -8325,10 +8325,10 @@
         "ga": 96,
         "saves": 856,
         "sa": 952,
-        "toi": "2382:04",
         "gaa": 2.42,
         "sv_pct": 0.899,
-        "so": 4
+        "so": 4,
+        "toi_minutes": 2382.0666666666666
       },
       "stats_by_league_2026_27": {
         "NCAA": {
@@ -8343,7 +8343,7 @@
           "so": 2,
           "ga": 24,
           "saves": 326,
-          "toi_minutes": 820,
+          "toi_minutes": 820.0,
           "sa": 350
         }
       },
@@ -8357,10 +8357,10 @@
         "ga": 35,
         "saves": null,
         "sa": null,
-        "toi": "1246:05",
         "gaa": 1.69,
         "sv_pct": null,
-        "so": 6
+        "so": 6,
+        "toi_minutes": 1246.0833333333333
       },
       "stats_2024_25": {
         "league": "NAHL",
@@ -8372,10 +8372,10 @@
         "ga": 70,
         "saves": 729,
         "sa": 799,
-        "toi": "1328:16",
         "gaa": 3.16,
         "sv_pct": 0.912,
-        "so": 0
+        "so": 0,
+        "toi_minutes": 1328.2666666666667
       },
       "stats_2026_27": {
         "team": "Quinnipiac Univ.",
@@ -8389,7 +8389,7 @@
         "so": 2,
         "ga": 24,
         "saves": 326,
-        "toi_minutes": 820,
+        "toi_minutes": 820.0,
         "sa": 350
       }
     },
@@ -8521,10 +8521,10 @@
         "ga": 15,
         "saves": 121,
         "sa": 136,
-        "toi": "218:30",
         "gaa": 4.12,
         "sv_pct": 0.89,
-        "so": 0
+        "so": 0,
+        "toi_minutes": 218.5
       },
       "stats_sources": {
         "2022_23": {
@@ -8558,10 +8558,10 @@
         "ga": 56,
         "saves": 764,
         "sa": 820,
-        "toi": "1183:10",
         "gaa": 2.84,
         "sv_pct": 0.932,
-        "so": 3
+        "so": 3,
+        "toi_minutes": 1183.1666666666667
       },
       "stats_2024_25": {
         "league": "MHL",
@@ -8573,10 +8573,10 @@
         "ga": 36,
         "saves": 526,
         "sa": 562,
-        "toi": "1416:09",
         "gaa": 1.53,
         "sv_pct": 0.936,
-        "so": 4
+        "so": 4,
+        "toi_minutes": 1416.15
       },
       "stats_by_league_2025_26": {
         "MHL": {
@@ -8589,10 +8589,10 @@
           "ga": 39,
           "saves": 433,
           "sa": 472,
-          "toi": "1054:56",
           "gaa": 2.22,
           "sv_pct": 0.917,
-          "so": 5
+          "so": 5,
+          "toi_minutes": 1054.9333333333334
         },
         "VHL": {
           "league": "VHL",
@@ -8604,10 +8604,10 @@
           "ga": 5,
           "saves": 26,
           "sa": 31,
-          "toi": "33:00",
           "gaa": 9.09,
           "sv_pct": 0.839,
-          "so": 0
+          "so": 0,
+          "toi_minutes": 33.0
         }
       },
       "stats_sources_by_league": {
@@ -8639,10 +8639,10 @@
           "ga": 18,
           "saves": 156,
           "sa": 174,
-          "toi": "299:46",
           "gaa": 3.6,
           "sv_pct": 0.897,
-          "so": 0
+          "so": 0,
+          "toi_minutes": 299.76666666666665
         }
       },
       "stats_2025_26": {
@@ -8655,10 +8655,10 @@
         "ga": 39,
         "saves": 433,
         "sa": 472,
-        "toi": "1054:56",
         "gaa": 2.22,
         "sv_pct": 0.917,
-        "so": 5
+        "so": 5,
+        "toi_minutes": 1054.9333333333334
       },
       "stats_2026_27": {
         "league": "ECHL",
@@ -8670,10 +8670,10 @@
         "ga": 18,
         "saves": 156,
         "sa": 174,
-        "toi": "299:46",
         "gaa": 3.6,
         "sv_pct": 0.897,
-        "so": 0
+        "so": 0,
+        "toi_minutes": 299.76666666666665
       }
     }
   ]

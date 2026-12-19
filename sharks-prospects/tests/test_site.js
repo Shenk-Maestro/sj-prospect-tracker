@@ -76,6 +76,7 @@ test("GSAA/60 uses exact counts and season-specific averages and ranks goalies s
   site.setLeagueSavePercentages({ "2026_27": { AHL: 0.9 }, "2025_26": { AHL: 0.91 } });
   const stats = { gp: 10, ga: 12, sa: 100, toi: "600:00" };
   assert.ok(Math.abs(site.gsaaPer60("AHL", "stats_2026_27", stats).value - -0.2) < 1e-10);
+  assert.ok(Math.abs(site.gsaaPer60("AHL", "stats_2026_27", { gp: 10, ga: 12, sa: 100, toi_minutes: 600 }).value - -0.2) < 1e-10);
   assert.equal(site.gsaaPer60("AHL", "stats_2024_25", stats), null);
   assert.equal(site.gsaaPer60("AHL", "stats_2026_27", { ...stats, toi: "1:60" }), null);
   site.setPlayers([
