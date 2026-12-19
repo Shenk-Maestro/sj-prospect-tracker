@@ -7,12 +7,16 @@ const vm = require("node:vm");
 const html = fs.readFileSync(path.join(__dirname, "../site/index.html"), "utf8");
 const script = html.split("<script>")[1].split("const themeButton")[0];
 const profile = { innerHTML: "" };
+const search = { value: "" };
+const overview = { innerHTML: "" };
 const context = vm.createContext({
-  document: { querySelector: () => profile },
+  document: { querySelector: (selector) => selector === "#search" ? search : selector === "#overview-content" ? overview : profile },
 });
 vm.runInContext(`${script}
   globalThis.site = {
-    positionGroups, playerName, renderProfile, selectTrajectorySeason, selectTrajectoryLeague, previewTrajectorySeason, updateTrajectoryConnections, updateTrajectoryPointOrder, nhleForStats,
+    positionGroups, playerName, renderOverview, renderProfile, selectTrajectorySeason, selectTrajectoryLeague, previewTrajectorySeason, updateTrajectoryConnections, updateTrajectoryPointOrder, nhleForStats, gsaaPer60,
+    setLeagueSavePercentages(value) { leagueSavePercentages = value; },
+    setOverviewFilters(league, position, year) { leaderLeague = league; leaderPosition = position; leaderYear = year; },
     setPlayers(value) { players = value; currentSeason = "stats_2026_27"; }
   };`, context);
 const { site } = context;
@@ -32,6 +36,114 @@ test("position groups include both eligible positions without treating C/F as a 
   assert.deepEqual(groups("RHD"), ["D"]);
   assert.deepEqual(groups("LHD"), ["D"]);
   assert.deepEqual(groups("G"), ["G"]);
+});
+
+test("overview combines search, league, position and draft-year filters", () => {
+  site.setLeagueSavePercentages({});
+  site.setPlayers([
+    { name: "Wing", position: "LW", draft: { year: 2026 }, stats_2026_27: { team: "Shared", league: "AHL", gp: 10, pts: 5 } },
+    { name: "Center", position: "C", draft: { year: 2026 }, stats_2026_27: { team: "Shared", league: "AHL", gp: 10, pts: 2 } },
+    { name: "Defense", position: "D", draft: { year: 2026 }, stats_2026_27: { team: "Shared", league: "AHL", gp: 10, pts: 1 } },
+    { name: "Old wing", position: "RW", draft: { year: 2025 }, stats_2026_27: { team: "Shared", league: "AHL", gp: 10, pts: 1 } },
+    { name: "Other league", position: "C", draft: { year: 2026 }, stats_2026_27: { team: "Shared", league: "NHL", gp: 10, pts: 1 } },
+    { name: "Goalie", position: "G", stats_2026_27: { team: "Shared", league: "AHL", gp: 10 } },
+  ]);
+  search.value = "shared";
+  site.setOverviewFilters("AHL", "C", 2026);
+  site.renderOverview();
+  assert.match(overview.innerHTML, /Showing 1 of 6 prospects/);
+  assert.match(overview.innerHTML, />Center<\/a>/);
+  assert.doesNotMatch(overview.innerHTML, />Wing<\/a>|>Defense<\/a>|>Old wing<\/a>|>Other league<\/a>|>Goalie<\/a>/);
+  assert.match(overview.innerHTML, /data-position="C" aria-pressed="true"/);
+  assert.match(overview.innerHTML, /data-year="2026" aria-pressed="true"/);
+  search.value = "no matches";
+  site.renderOverview();
+  assert.match(overview.innerHTML, /No prospects match these filters/);
+  search.value = "";
+  site.setOverviewFilters("", "G", null);
+  site.renderOverview();
+  assert.match(overview.innerHTML, /— <span class="leader-unit">GSAA\/60<\/span>/);
+  assert.match(overview.innerHTML, /10 GP · — W · — GAA · — SV% · AHL/);
+  assert.doesNotMatch(overview.innerHTML, /goalie-heading separated/);
+  site.setOverviewFilters("", "", null);
+  site.renderOverview();
+  assert.match(overview.innerHTML, /goalie-heading separated/);
+  assert.ok(overview.innerHTML.indexOf(">Old wing</a>") < overview.innerHTML.indexOf('class="goalie-heading separated"'));
+  assert.ok(overview.innerHTML.indexOf('class="goalie-heading separated"') < overview.innerHTML.indexOf(">Goalie</a>"));
+});
+
+test("GSAA/60 uses exact counts and season-specific averages and ranks goalies separately", () => {
+  site.setLeagueSavePercentages({ "2026_27": { AHL: 0.9 }, "2025_26": { AHL: 0.91 } });
+  const stats = { gp: 10, ga: 12, sa: 100, toi: "600:00" };
+  assert.ok(Math.abs(site.gsaaPer60("AHL", "stats_2026_27", stats).value - -0.2) < 1e-10);
+  assert.equal(site.gsaaPer60("AHL", "stats_2024_25", stats), null);
+  assert.equal(site.gsaaPer60("AHL", "stats_2026_27", { ...stats, toi: "1:60" }), null);
+  site.setPlayers([
+    { name: "Goalie negative", position: "G", stats_2026_27: { ...stats, league: "AHL" } },
+    { name: "Goalie positive", position: "G", stats_2026_27: { ...stats, ga: 8, league: "AHL" } },
+    { name: "Skater unavailable", position: "C", stats_2026_27: { league: "AHL" } },
+    { name: "Goalie unavailable", position: "G", stats_2026_27: { league: "AHL" } },
+  ]);
+  site.setOverviewFilters("", "", null);
+  site.renderOverview();
+  assert.ok(overview.innerHTML.indexOf(">Skater unavailable</a>") < overview.innerHTML.indexOf('class="goalie-heading separated"'));
+  assert.ok(overview.innerHTML.indexOf(">Goalie positive</a>") < overview.innerHTML.indexOf(">Goalie negative</a>"));
+  assert.ok(overview.innerHTML.indexOf(">Goalie negative</a>") < overview.innerHTML.indexOf(">Goalie unavailable</a>"));
+  assert.match(overview.innerHTML, /0\.20 <span class="leader-unit">GSAA\/60/);
+  site.renderProfile({ name: "Test goalie", position: "G", stats_2025_26: { ...stats, league: "AHL" }, stats_2026_27: { ...stats, league: "AHL" } });
+  assert.match(profile.innerHTML, /GSAA\/60 trajectory/);
+  assert.match(profile.innerHTML, /2025–26: -0\.30 GSAA\/60, AHL/);
+  assert.match(profile.innerHTML, /2026–27: -0\.20 GSAA\/60, AHL/);
+  assert.equal((profile.innerHTML.match(/<line class="trajectory-line"/g) || []).length, 1);
+  site.renderProfile({ name: "Gap goalie", position: "G", stats_2024_25: { ...stats, league: "AHL" }, stats_2026_27: { ...stats, league: "AHL" } });
+  assert.doesNotMatch(profile.innerHTML, /<line class="trajectory-line"/);
+  site.setLeagueSavePercentages({});
+});
+
+test("goalie trajectory provides selectable leagues, stat rows and time-weighted averages", () => {
+  site.setLeagueSavePercentages({ "2025_26": { AHL: 0.9, NHL: 0.9 }, "2026_27": { AHL: 0.9 } });
+  const first = { league: "AHL", gp: 10, sa: 100, ga: 13, toi: "600:00" };
+  const second = { league: "AHL", gp: 10, sa: 100, ga: 8, toi: "1200:00" };
+  const player = {
+    name: "Goalie", position: "G", draft: { year: 2025 },
+    stats_2025_26: first, stats_2026_27: second,
+    stats_by_league_2025_26: { AHL: first, NHL: { gp: 2, sa: 40, ga: 5, toi: "120:00" } },
+  };
+  site.setPlayers([player]);
+  site.renderProfile(player);
+  assert.match(profile.innerHTML, /Time-weighted GSAA\/60 by league/);
+  assert.match(profile.innerHTML, /data-league="AHL" aria-pressed="false"/);
+  assert.match(profile.innerHTML, /<\/button><\/td><td>20<\/td><td>-0\.03<\/td>/);
+  assert.match(profile.innerHTML, /data-league="NHL" data-secondary="true"/);
+  assert.match(profile.innerHTML, /data-season="stats_2025_26" data-league="NHL" data-selectable="true"/);
+  assert.match(profile.innerHTML, />D1<\/text>/);
+  site.renderProfile(player, "NHL");
+  assert.match(profile.innerHTML, /data-league="NHL" aria-pressed="true"/);
+  assert.match(profile.innerHTML, /data-league="NHL" data-secondary="false"/);
+  site.setLeagueSavePercentages({});
+});
+
+test("trajectory omits unavailable edge years while retaining internal gaps for all positions", () => {
+  site.setLeagueSavePercentages({ "2023_24": { AHL: 0.9 }, "2025_26": { AHL: 0.9 } });
+  for (const goalie of [false, true]) {
+    const valid = goalie ? { league: "AHL", gp: 10, sa: 100, ga: 10, toi: "600:00" } : { league: "AHL", gp: 10, pts: 10 };
+    const missing = { league: "AHL", gp: 0 };
+    const player = { name: "Prospect", position: goalie ? "G" : "C",
+      stats_2022_23: missing, stats_2023_24: valid, stats_2024_25: missing,
+      stats_2025_26: valid, stats_2026_27: missing };
+    site.setPlayers([player]);
+    site.renderProfile(player);
+    const chart = profile.innerHTML.split("<svg")[1].split("</svg>")[0];
+    assert.doesNotMatch(chart, /2022–23|2026–27/);
+    assert.match(chart, /2023–24/);
+    assert.match(chart, /2024–25/);
+    assert.match(chart, /2025–26/);
+    assert.doesNotMatch(chart, /<line class="trajectory-line"/);
+    const stats = profile.innerHTML.split('<table class="stats-table">')[1];
+    assert.match(stats, /2022–23/);
+    assert.match(stats, /2026–27/);
+  }
+  site.setLeagueSavePercentages({});
 });
 
 test("profile links and skater tables show each available season and league", () => {
@@ -67,7 +179,7 @@ test("goalie profiles show goalie statistics and missing values", () => {
   assert.match(profile.innerHTML, /<td>\.919<\/td>/);
   assert.match(profile.innerHTML, /<td>—<\/td>/);
   assert.doesNotMatch(profile.innerHTML, /<th scope="col">NHLe<\/th>/);
-  assert.match(profile.innerHTML, /NHLe is not calculated for goalies/);
+  assert.match(profile.innerHTML, /No calculable GSAA\/60 is available/);
   assert.doesNotMatch(profile.innerHTML, /<svg/);
 });
 

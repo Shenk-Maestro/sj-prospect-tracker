@@ -225,6 +225,64 @@ class UpdaterTests(unittest.TestCase):
             "w": 8, "gaa": 1.9, "sv_pct": 0.934,
         })
 
+    @patch("scripts.update_stats.requests.get")
+    def test_ncaa_league_average_weights_team_goals_by_shots(self, get):
+        get.return_value.text = """
+          <title>2026-27 National Team Statistics</title>
+          <table><thead><tr><th>Team</th><th>GA</th><th>ShA</th></tr></thead>
+          <tbody><tr><td>One</td><td>5</td><td>50</td></tr>
+          <tr><td>Two</td><td>10</td><td>200</td></tr></tbody></table>
+        """
+        self.assertAlmostEqual(update_stats.fetch_ncaa_league_save_percentage(2027), 0.94)
+        with self.assertRaises(ValueError):
+            update_stats.fetch_ncaa_league_save_percentage(2026)
+
+    @patch("scripts.update_stats.hockeytech_api")
+    @patch("scripts.update_stats.hockey_teams")
+    @patch("scripts.update_stats.resolve_season_id", return_value=88)
+    def test_hockey_league_average_uses_team_totals_once(self, resolve, teams, api):
+        teams.return_value = [{"team_code": "ONE"}, {"team_code": "TWO"}]
+        api.return_value = [{"sections": [{"data": [
+            {"row": {"player_id": "1", "team_code": "ONE", "shots": "100", "goals_against": "9"},
+             "teams": [{"team_code": "ONE", "shots": "40", "goals_against": "4"},
+                       {"team_code": "TWO", "shots": "60", "goals_against": "5"}]},
+            {"row": {"player_id": "2", "team_code": "TWO", "shots": "100", "goals_against": "11"}},
+            {"row": {"player_id": "3", "team_code": "OTHER", "shots": "50", "goals_against": "20"}},
+        ]}]}]
+        self.assertAlmostEqual(update_stats.fetch_hockey_league_save_percentage("OHL", 2027), 0.9)
+        api.return_value[0]["sections"][0]["data"].append(api.return_value[0]["sections"][0]["data"][0])
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            update_stats.fetch_hockey_league_save_percentage("OHL", 2027)
+
+    @patch("scripts.update_stats.import_module")
+    @patch("scripts.update_stats.hockey_teams")
+    def test_live_goalie_stats_keep_exact_shots_goals_and_seconds(self, teams, module):
+        teams.return_value = [{"team_name": "Current", "team_id": 2}]
+        module.return_value.ohl_player_stats.return_value.to_dicts.return_value = [{
+            "season_name": "2026-27 Regular Season", "stat_type": "regular", "team_id": 2,
+            "games_played": "10", "goals_against": "20", "saves": "280",
+            "shots_against": "300", "seconds_played": "35000",
+        }]
+        stats = update_stats.fetch_hockey_stats(
+            {"name": "Goalie", "team": "Current"}, {"league": "OHL", "player_id": 123}, 2026
+        )
+        self.assertEqual(stats["ga"], 20)
+        self.assertEqual(stats["sa"], 300)
+        self.assertEqual(stats["toi_seconds"], 35000)
+
+    @patch("scripts.update_stats.time.sleep")
+    @patch("scripts.update_stats.requests.get")
+    def test_ncaa_goalie_live_totals_include_minutes_and_shots(self, get, sleep):
+        index, page = Mock(), Mock()
+        index.text = '<a href="/stats/team/und/">North Dakota</a>'
+        page.text = """
+          <table><tr><th>Name, Yr</th><th>GP</th><th>GA</th><th>MIN</th><th>SV</th><th>SV%</th></tr>
+          <tr><td>Goalie Example, Fr</td><td>12</td><td>20</td><td>700</td><td>300</td><td>.938</td></tr></table>
+        """
+        get.side_effect = [index, page]
+        stats = update_stats.NcaaStatsCache().get_player("north-dakota", "Goalie Example", "North Dakota", True)
+        self.assertEqual((stats["ga"], stats["sa"], stats["toi_minutes"]), (20, 320, 700))
+
 
 if __name__ == "__main__":
     unittest.main()

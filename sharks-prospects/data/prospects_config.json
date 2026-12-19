@@ -89,7 +89,7 @@
     {
       "id": "jake-gustafson",
       "name": "Jake Gustafson",
-      "position": "C/F",
+      "position": "C",
       "is_goalie": false,
       "age": 18,
       "draft": { "year": 2026, "round": 6, "overall": 174 },
@@ -605,7 +605,7 @@
     {
       "id": "david-klee",
       "name": "David Klee",
-      "position": "C/F",
+      "position": "C",
       "is_goalie": false,
       "age": 21,
       "draft": { "year": 2023, "round": 7, "overall": 196 },
@@ -904,16 +904,16 @@
         { "provider": "hockeytech", "league": "OHL", "player_id": null }
       ],
       "baseline_2024_25": [
-        { "league": "USHL", "team": "USNTDP Juniors", "gp": 13, "w": 1, "l": 7, "ot": 1, "gaa": 6.83, "sv_pct": 0.813, "so": 0 },
-        { "league": "NTDP", "team": "U.S. National U17 Team", "gp": 12, "w": 2, "l": 8, "ot": 0, "gaa": 6.22, "sv_pct": 0.829, "so": 0 }
+        { "league": "USHL", "team": "USNTDP Juniors", "gp": 13, "w": 1, "l": 7, "ot": 1, "ga": 65, "saves": 283, "sa": 348, "toi": "571:10", "gaa": 6.83, "sv_pct": 0.813, "so": 0 },
+        { "league": "NTDP", "team": "U.S. National U17 Team", "gp": 12, "w": 2, "l": 8, "ot": 0, "ga": 71, "saves": 343, "sa": 414, "toi": "684:31", "gaa": 6.22, "sv_pct": 0.829, "so": 0 }
       ],
       "baseline_2025_26": [
-        { "league": "NTDP", "team": "U.S. National U18 Team", "gp": 33, "w": 15, "l": 12, "ot": 0, "gaa": 3.56, "sv_pct": 0.880, "so": 0 },
-        { "league": "USHL", "team": "USNTDP Juniors", "gp": 15, "w": 8, "l": 5, "ot": 1, "gaa": 3.33, "sv_pct": 0.886, "so": 0 },
-        { "league": "NTDP U17", "team": "U.S. National U17 Team", "gp": 1, "gaa": 2.01, "sv_pct": 0.946 }
+        { "league": "NTDP", "team": "U.S. National U18 Team", "gp": 33, "w": 15, "l": 12, "ot": 0, "ga": 104, "saves": 762, "sa": 866, "toi": "1751:05", "gaa": 3.56, "sv_pct": 0.880, "so": 0 },
+        { "league": "USHL", "team": "USNTDP Juniors", "gp": 15, "w": 8, "l": 5, "ot": 1, "ga": 48, "saves": 374, "sa": 422, "toi": "865:14", "gaa": 3.33, "sv_pct": 0.886, "so": 0 },
+        { "league": "NTDP U17", "team": "U.S. National U17 Team", "gp": 1, "w": 0, "l": 1, "ot": 0, "ga": 2, "saves": 35, "sa": 37, "toi": "59:36", "gaa": 2.01, "sv_pct": 0.946, "so": 0 }
       ],
       "fallback_2026_27": [
-        { "league": "OHL", "team": "Saginaw Spirit", "gp": 21, "w": 10, "l": 7, "ot": 3, "gaa": 3.20, "sv_pct": 0.891, "so": 1 }
+        { "league": "OHL", "team": "Saginaw Spirit", "gp": 21, "w": 10, "l": 7, "ot": 3, "ga": 66, "saves": 538, "sa": 604, "toi": "1236:35", "gaa": 3.20, "sv_pct": 0.891, "so": 1 }
       ],
       "comparable": null,
       "expectation_status": "Trending Up / Recognized",
@@ -932,11 +932,11 @@
       "feeds": [
         { "provider": "ncaa", "league": "NCAA", "team_slug": "michigan-state", "player_id": null }
       ],
-      "baseline_2023_24": { "league": "WHL", "team": "Prince George Cougars", "gp": 38, "w": 26, "l": 4, "ot": 2, "gaa": 2.46, "sv_pct": 0.907, "so": 6 },
-      "baseline_2024_25": { "league": "WHL", "team": "Prince George Cougars", "gp": 51, "w": 33, "l": 13, "ot": 4, "gaa": 3, "sv_pct": 0.901, "so": 0 },
-      "baseline_2025_26": { "league": "WHL", "team": "Prince George Cougars", "gp": 46, "w": 32, "gaa": 2.51, "sv_pct": 0.919 },
+      "baseline_2023_24": { "league": "WHL", "team": "Prince George Cougars", "gp": 38, "w": 26, "l": 4, "ot": 2, "ga": 85, "saves": 832, "sa": 917, "toi": "2072:00", "gaa": 2.46, "sv_pct": 0.907, "so": 6 },
+      "baseline_2024_25": { "league": "WHL", "team": "Prince George Cougars", "gp": 51, "w": 33, "l": 13, "ot": 4, "ga": 148, "saves": 1352, "sa": 1500, "toi": "2964:00", "gaa": 3.00, "sv_pct": 0.901, "so": 0 },
+      "baseline_2025_26": { "league": "WHL", "team": "Prince George Cougars", "gp": 46, "w": 32, "l": 13, "ot": 0, "ga": 112, "saves": 1267, "sa": 1379, "toi": "2680:00", "gaa": 2.51, "sv_pct": 0.919, "so": 4 },
       "fallback_2026_27": [
-        { "league": "NCAA", "team": "Michigan State Univ.", "gp": 15, "w": 9, "l": 5, "ot": 1, "gaa": 2.25, "sv_pct": 0.930, "so": 2 }
+        { "league": "NCAA", "team": "Michigan State Univ.", "gp": 15, "w": 9, "l": 5, "ot": 1, "ga": 33, "saves": 437, "sa": 470, "toi": "879:00", "gaa": 2.25, "sv_pct": 0.930, "so": 2 }
       ],
       "comparable": "Jake Oettinger",
       "expectation_status": "Far Exceeding",
@@ -956,17 +956,17 @@
         { "provider": "ncaa", "league": "NCAA", "team_slug": "quinnipiac", "player_id": null }
       ],
       "baseline_2022_23": [
-        { "league": "U17-Elit", "team": "EV Zug U17", "gp": 22, "w": 14, "l": 7, "ot": 0, "gaa": 1.69, "sv_pct": null, "so": 6 },
-        { "league": "U20-Elit", "team": "EV Zug U20", "gp": 5, "w": 5, "l": 0, "ot": 0, "gaa": 1.80, "sv_pct": null, "so": 2 }
+        { "league": "U17-Elit", "team": "EV Zug U17", "gp": 22, "w": 14, "l": 7, "ot": 0, "ga": 35, "saves": null, "sa": null, "toi": "1246:05", "gaa": 1.69, "sv_pct": null, "so": 6 },
+        { "league": "U20-Elit", "team": "EV Zug U20", "gp": 5, "w": 5, "l": 0, "ot": 0, "ga": 9, "saves": null, "sa": null, "toi": "300:37", "gaa": 1.80, "sv_pct": null, "so": 2 }
       ],
-      "baseline_2023_24": { "league": "U20-Elit", "team": "EV Zug U20", "gp": 30, "w": 22, "l": 5, "ot": 1, "gaa": 2.32, "sv_pct": null, "so": 3 },
+      "baseline_2023_24": { "league": "U20-Elit", "team": "EV Zug U20", "gp": 30, "w": 22, "l": 5, "ot": 1, "ga": 70, "saves": null, "sa": null, "toi": "1811:36", "gaa": 2.32, "sv_pct": null, "so": 3 },
       "baseline_2024_25": [
-        { "league": "NAHL", "team": "Janesville Jets", "gp": 24, "w": 8, "l": 15, "ot": 0, "gaa": 3.16, "sv_pct": 0.912, "so": 0 },
-        { "league": "USHL", "team": "Green Bay Gamblers", "gp": 3, "w": 0, "l": 1, "ot": 1, "gaa": 5.09, "sv_pct": 0.842, "so": 0 }
+        { "league": "NAHL", "team": "Janesville Jets", "gp": 24, "w": 8, "l": 15, "ot": 0, "ga": 70, "saves": 729, "sa": 799, "toi": "1328:16", "gaa": 3.16, "sv_pct": 0.912, "so": 0 },
+        { "league": "USHL", "team": "Green Bay Gamblers", "gp": 3, "w": 0, "l": 1, "ot": 1, "ga": 12, "saves": 64, "sa": 76, "toi": "141:19", "gaa": 5.09, "sv_pct": 0.842, "so": 0 }
       ],
-      "baseline_2025_26": { "league": "OHL", "team": "Kitchener Rangers", "gp": 41, "w": 27, "l": 10, "ot": 3, "gaa": 2.42, "sv_pct": 0.899, "so": 4 },
+      "baseline_2025_26": { "league": "OHL", "team": "Kitchener Rangers", "gp": 41, "w": 27, "l": 10, "ot": 3, "ga": 96, "saves": 856, "sa": 952, "toi": "2382:04", "gaa": 2.42, "sv_pct": 0.899, "so": 4 },
       "fallback_2026_27": [
-        { "league": "NCAA", "team": "Quinnipiac Univ.", "gp": 14, "w": 10, "l": 3, "ot": 1, "gaa": 1.76, "sv_pct": 0.931, "so": 2 }
+        { "league": "NCAA", "team": "Quinnipiac Univ.", "gp": 14, "w": 10, "l": 3, "ot": 1, "ga": 24, "saves": 326, "sa": 350, "toi": "819:36", "gaa": 1.76, "sv_pct": 0.931, "so": 2 }
       ],
       "comparable": null,
       "expectation_status": "Far Exceeding",
@@ -985,15 +985,15 @@
       "feeds": [
         { "provider": "hockeytech", "league": "ECHL", "player_id": null }
       ],
-      "baseline_2022_23": { "league": "MHL", "team": "SKA-Varyagi St. Petersburg", "gp": 4, "w": 0, "l": 2, "ot": 1, "gaa": 4.12, "sv_pct": 0.890, "so": 0 },
-      "baseline_2023_24": { "league": "MHL", "team": "SKA-Yunior / SKA-1946", "gp": 22, "w": 12, "l": 8, "ot": 2, "gaa": 2.84, "sv_pct": 0.932, "so": 3 },
-      "baseline_2024_25": { "league": "MHL", "team": "SKA-1946 St. Petersburg", "gp": 27, "w": 20, "l": 3, "ot": 0, "gaa": 1.53, "sv_pct": 0.936, "so": 4 },
+      "baseline_2022_23": { "league": "MHL", "team": "SKA-Varyagi St. Petersburg", "gp": 4, "w": 0, "l": 2, "ot": 1, "ga": 15, "saves": 121, "sa": 136, "toi": "218:30", "gaa": 4.12, "sv_pct": 0.890, "so": 0 },
+      "baseline_2023_24": { "league": "MHL", "team": "SKA-Yunior / SKA-1946", "gp": 22, "w": 12, "l": 8, "ot": 2, "ga": 56, "saves": 764, "sa": 820, "toi": "1183:10", "gaa": 2.84, "sv_pct": 0.932, "so": 3 },
+      "baseline_2024_25": { "league": "MHL", "team": "SKA-1946 St. Petersburg", "gp": 27, "w": 20, "l": 3, "ot": 0, "ga": 36, "saves": 526, "sa": 562, "toi": "1416:09", "gaa": 1.53, "sv_pct": 0.936, "so": 4 },
       "baseline_2025_26": [
-        { "league": "MHL", "team": "SKA-1946 St. Petersburg", "gp": 20, "w": 14, "l": 5, "ot": 0, "gaa": 2.22, "sv_pct": 0.917, "so": 5 },
-        { "league": "VHL", "team": "SKA-VMF St. Petersburg", "gp": 1, "w": 0, "l": 1, "ot": 0, "gaa": 9.09, "sv_pct": 0.839, "so": 0 }
+        { "league": "MHL", "team": "SKA-1946 St. Petersburg", "gp": 20, "w": 14, "l": 5, "ot": 0, "ga": 39, "saves": 433, "sa": 472, "toi": "1054:56", "gaa": 2.22, "sv_pct": 0.917, "so": 5 },
+        { "league": "VHL", "team": "SKA-VMF St. Petersburg", "gp": 1, "w": 0, "l": 1, "ot": 0, "ga": 5, "saves": 26, "sa": 31, "toi": "33:00", "gaa": 9.09, "sv_pct": 0.839, "so": 0 }
       ],
       "fallback_2026_27": [
-        { "league": "ECHL", "team": "Wichita Thunder", "gp": 6, "w": 4, "l": 1, "ot": 0, "gaa": 3.60, "sv_pct": 0.897, "so": 0 }
+        { "league": "ECHL", "team": "Wichita Thunder", "gp": 6, "w": 4, "l": 1, "ot": 0, "ga": 18, "saves": 156, "sa": 174, "toi": "299:46", "gaa": 3.60, "sv_pct": 0.897, "so": 0 }
       ],
       "comparable": null,
       "expectation_status": "Cooling (Small Sample)",

@@ -11,6 +11,8 @@ from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
+from sportsdataverse.errors import SportsDataverseError
+from sportsdataverse.hockeytech import hockeytech_api, resolve_season_id
 
 NHL_API = "https://api-web.nhle.com/v1"
 CHN_STATS_INDEX = "https://www.collegehockeynews.com/stats/"
@@ -22,6 +24,9 @@ REQUEST_DELAY = 0.35
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 CONFIG_PATH = PROJECT_DIR / "data" / "prospects_config.json"
 OUTPUT_PATH = PROJECT_DIR / "site" / "latest.json"
+HISTORICAL_SAVE_PERCENTAGES = {
+    "2025_26": {"OHL": 0.8962, "QMJHL": 0.8946, "WHL": 0.8935, "NHL": 0.897},
+}
 
 NCAA_SLUG_ALIASES = {
     "north-dakota": ["north dakota"],
@@ -235,9 +240,14 @@ class NcaaStatsCache:
                         "gaa": parse_float(cells[columns["GAA"]]) if "GAA" in columns else 0.0,
                         "sv_pct": round(sv_pct, 3),
                     }
-                    for column, field in (("L", "l"), ("T", "ot"), ("OT", "ot"), ("SO", "so")):
+                    for column, field in (("L", "l"), ("T", "ot"), ("OT", "ot"), ("SH", "so"), ("SO", "so")):
                         if column in columns:
                             stats[field] = parse_int(cells[columns[column]])
+                    for column, field in (("GA", "ga"), ("SV", "saves"), ("MIN", "toi_minutes")):
+                        if column in columns and cells[columns[column]].strip().isdigit():
+                            stats[field] = int(cells[columns[column]])
+                    if "ga" in stats and "saves" in stats:
+                        stats["sa"] = stats["ga"] + stats["saves"]
                 else:
                     goals = parse_int(cells[columns["G"]]) if "G" in columns else 0
                     assists = parse_int(cells[columns["A"]]) if "A" in columns else 0
@@ -301,6 +311,8 @@ def fetch_hockey_stats(player: dict, feed: dict, start_year: int) -> dict:
         "gp": "games_played", "g": "goals", "a": "assists", "pts": "points",
         "plus_minus": "plus_minus", "pim": "penalty_minutes", "w": "wins",
         "gaa": "goals_against_average", "sv_pct": "savepct",
+        "ga": "goals_against", "sa": "shots_against", "saves": "saves",
+        "toi_seconds": "seconds_played", "l": "losses", "ot": "ot", "so": "shutouts",
     }
     stats = {}
     for target, source in fields.items():
@@ -324,6 +336,70 @@ def fetch_hockey_stats(player: dict, feed: dict, start_year: int) -> dict:
     if "gp" not in stats:
         raise ValueError("current season statistics have no games played")
     return stats
+
+
+def fetch_ncaa_league_save_percentage(end_year: int) -> float:
+    url = f"https://collegehockeyinc.com/conferences/national/natteam{end_year % 100:02}.php"
+    response = requests.get(url, headers=HTTP_HEADERS, timeout=20)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    if not re.search(rf"\b{end_year - 1}\s*[-–]\s*{end_year % 100:02}\b", soup.title.get_text() if soup.title else ""):
+        raise ValueError("NCAA team statistics page has the wrong season")
+    for table in soup.find_all("table"):
+        for header in table.find_all("tr"):
+            cells = [cell.get_text(" ", strip=True) for cell in header.find_all(["th", "td"])]
+            if "Team" not in cells or "GA" not in cells or "ShA" not in cells:
+                continue
+            ga_index, sa_index = cells.index("GA"), cells.index("ShA")
+            totals = []
+            for row in table.select("tbody tr"):
+                values = [cell.get_text(" ", strip=True) for cell in row.find_all(["th", "td"])]
+                if len(values) != len(cells):
+                    raise ValueError("Unexpected NCAA team statistics row")
+                ga, sa = int(values[ga_index]), int(values[sa_index])
+                if ga < 0 or sa < ga:
+                    raise ValueError("Invalid NCAA team goalie totals")
+                totals.append((ga, sa))
+            if not totals or sum(sa for _, sa in totals) <= 0:
+                raise ValueError("NCAA team statistics have no shots")
+            return 1 - sum(ga for ga, _ in totals) / sum(sa for _, sa in totals)
+    raise ValueError("NCAA team statistics table not found")
+
+
+def fetch_hockey_league_save_percentage(league: str, end_year: int) -> float:
+    code = league.lower()
+    season_id = resolve_season_id(code, season=end_year)
+    teams = {team["team_code"] for team in hockey_teams(code, end_year)}
+    if not teams:
+        raise ValueError(f"{league} has no season teams")
+    payload = hockeytech_api(code, "statviewfeed", "players", {
+        "season": season_id, "team": "all", "position": "goalies", "rookies": 0,
+        "statsType": "expanded", "first": 0, "limit": 1000, "sort": "gaa",
+        "league_id": 1, "division": -1, "qualified": "all",
+    })
+    entries = payload[0]["sections"][0]["data"]
+    if not entries or len(entries) >= 1000:
+        raise ValueError(f"{league} goalie statistics are empty or may be truncated")
+    seen = set()
+    goals = shots = 0
+    for entry in entries:
+        row = entry["row"]
+        player_id = row["player_id"]
+        if player_id in seen:
+            raise ValueError(f"{league} goalie statistics contain duplicate players")
+        seen.add(player_id)
+        lines = entry.get("teams") or [row]
+        for line in lines:
+            if line.get("team_code") not in teams:
+                continue
+            ga, sa = int(line["goals_against"]), int(line["shots"])
+            if ga < 0 or sa < ga:
+                raise ValueError(f"{league} goalie statistics contain invalid totals")
+            goals += ga
+            shots += sa
+    if shots <= 0:
+        raise ValueError(f"{league} goalie statistics have no shots")
+    return 1 - goals / shots
 
 
 def fetch_nhl_player_stats(nhl_id: int) -> tuple[str, dict]:
@@ -495,8 +571,22 @@ def main():
         build_player(player, config.get("as_of"), ncaa_cache, nhl_ids)
         for player in prospects
     ]
+    now = datetime.now(timezone.utc)
+    start_year = now.year if now.month >= 7 else now.year - 1
+    season = f"{start_year}_{str(start_year + 1)[-2:]}"
+    league_save_percentages = {
+        key: dict(values) for key, values in HISTORICAL_SAVE_PERCENTAGES.items()
+    }
+    for league in ("NCAA", "OHL", "ECHL"):
+        try:
+            average = (fetch_ncaa_league_save_percentage(start_year + 1) if league == "NCAA"
+                       else fetch_hockey_league_save_percentage(league, start_year + 1))
+            league_save_percentages.setdefault(season, {})[league] = average
+        except (requests.RequestException, SportsDataverseError, ValueError, KeyError, TypeError, IndexError) as exc:
+            logging.warning("%s league save percentage unavailable for %s: %s", league, season, exc)
     payload = {
-        "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "updated_at_utc": now.isoformat(),
+        "league_save_percentages": league_save_percentages,
         "prospects": results,
     }
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)

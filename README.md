@@ -19,12 +19,18 @@ retains separate league totals in `stats_by_league_2026_27` and selects the
 league with the most games for `stats_2026_27`, preferring the configured league
 in a tie. Stats from multiple teams in the same league are combined.
 
+The pool overview searches names and teams and combines league, position, and
+draft-year filters. Select a position or draft year again to clear it. Goalies
+are separated from skaters and ranked by GSAA/60; unavailable values are unranked.
+
 Select a player's name to open a shareable profile with available player details
-and season-by-season league statistics, oldest first. Skater profiles graph NHLe
-for every available season using its primary league. If that league has no
-calculable NHLe, the calculable league with the most games becomes that season's
-main trajectory point (ties use the first listed league). Seasons without any
-calculable NHLe leave gaps in the line. Each league has a consistent color across
+and season-by-season league statistics, oldest first. Profiles graph NHLe for
+skaters and GSAA/60 for goalies, using each season's primary league. If that
+league has no calculable value, the calculable league with the most games becomes
+that season's main trajectory point (ties use the first listed league). Missing
+seasons between plotted points leave gaps; unavailable years before the first or
+after the last point are omitted from the chart, but remain in season statistics.
+Each league has a consistent color across
 profiles, shared by its primary and secondary dots and its color tag in the
 NHLe by league table. Main connections blend the endpoint colors when leagues change.
 Select a league name in that table to make it the only primary league across
@@ -63,13 +69,16 @@ following season, and D-1 is the preceding season. Click a chart point (or focus
 it and press Enter or Space) to highlight only that season and league's stat row.
 Number labels are not clickable.
 Select a stat row, or its season button, to highlight the matching chart point.
-Rows without calculable NHLe are not selectable.
+Rows without a calculable trajectory value are not selectable.
 Beside the graph, the league table shows this player's games-weighted NHLe across
 all available seasons: `(total points / total games) × league factor × 84`.
 It includes both primary and secondary league lines with calculable NHLe and
 stacks below the graph on narrow screens.
+For goalies, the equivalent league table shows time-weighted GSAA/60:
+total goals saved above the respective season averages divided by total time played,
+scaled to 60 minutes. League and point selection work the same way as for skaters.
 When the draft year is missing,
-the chart shows calendar seasons instead. Goalies do not have an NHLe. Profiles show only
+the chart shows calendar seasons instead. Profiles show only
 seasons and statistics present in the JSON; missing values are marked with a dash.
 Add historical seasons to a prospect's configuration as `baseline_YYYY_YY`
 objects or lists of league records (for example, `baseline_2024_25`). The updater
@@ -91,6 +100,19 @@ league and shows other leagues' NHLe below it. League filters and YoY comparison
 also use the primary league for each season.
 Goalies, zero-game lines and leagues without a listed factor have no NHLe;
 they still appear in the full prospect list.
+
+Goalie GSAA/60 is `(shots against × (1 − league SV%) − goals against) × 3600 /
+seconds played`. The updater calculates current NCAA D-I league SV% from
+[College Hockey Inc. team totals](https://collegehockeyinc.com/conferences/national/)
+and OHL/ECHL league SV% from HockeyTech goalie totals, counting traded goalies'
+team lines once and excluding teams outside the league. NCAA team totals include
+empty-net goals; NCAA goalie minutes from College Hockey News are rounded to
+whole minutes. HockeyTech seconds and configured snapshot times retain their
+available precision. The 2025–26 reference averages are OHL .8962, QMJHL .8946,
+WHL .8935 and NHL .897. Other historical leagues or seasons remain unavailable
+unless a matching league average is provided; a failed live league fetch also
+leaves the value unavailable and logs a warning. A snapshot goalie line may be
+compared with a newer live league average, so check the data update date.
 
 The factors are NHL 1.00, AHL 0.47, OHL 0.30, WHL 0.29, KHL 0.73, MHL 0.31,
 SHL 0.67 and Liiga 0.60 from [Tulloch's 2017 discussion](https://theleafsnation.com/news/re-approaching-the-methodology-of-nhle);
