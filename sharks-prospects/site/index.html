@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Sharks Prospect Tracker</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=2">
   <style>
     :root {
       color-scheme: light;
@@ -32,12 +34,13 @@
     button { cursor: pointer; }
     a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #e6a749; outline-offset: 3px; }
     .topbar { background: #102e33; color: #fff; }
-    .topbar-inner { max-width: 1280px; margin: auto; padding: 18px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .topbar-inner { max-width: 1280px; margin: auto; padding: 18px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid #65bbb5; border-radius: 12px; color: #92e3d6; font-weight: 900; font-size: 15px; letter-spacing: -.08em; }
     .brand-name { font-weight: 800; letter-spacing: -.025em; }
     .brand-sub { color: #a7c6c5; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
-    .theme-toggle { border: 1px solid #4b6c6d; border-radius: 9px; color: #e6f4f2; background: transparent; padding: 8px 12px; font-size: 13px; font-weight: 650; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .theme-toggle { border: 1px solid #4b6c6d; border-radius: 9px; color: #e6f4f2; background: transparent; padding: 8px 12px; font-size: 13px; font-weight: 650; white-space: nowrap; }
     main { max-width: 1280px; margin: auto; padding: 42px 28px 64px; }
     .eyebrow { color: var(--teal); font-weight: 800; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; }
     .hero { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 27px; }
@@ -203,7 +206,10 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand"><div class="brand-mark" aria-hidden="true">SJ</div><div><div class="brand-name">Prospect Tracker</div><div class="brand-sub">San Jose Sharks</div></div></div>
-      <button class="theme-toggle" id="theme-toggle" type="button"></button>
+      <div class="topbar-actions">
+        <button class="theme-toggle" id="refresh" type="button">Refresh</button>
+        <button class="theme-toggle" id="theme-toggle" type="button"></button>
+      </div>
     </div>
   </header>
   <main>
@@ -726,12 +732,15 @@
     ["pointerover", "pointerout"].forEach((type) => $("#profile").addEventListener(type, previewTrajectorySeason));
     window.addEventListener("hashchange", () => { if (players.length) showRoute(true); });
 
+    let loadRequest = 0;
     async function load() {
+      const request = ++loadRequest;
       try {
-        const response = await fetch("./latest.json", { cache: "no-cache" });
+        const response = await fetch(`./latest.json?v=${Date.now()}-${request}`, { cache: "no-store" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         if (!data || !Array.isArray(data.prospects) || data.prospects.some((p) => !p || typeof p !== "object" || Array.isArray(p))) throw new Error("Expected a prospects array");
+        if (request !== loadRequest) return;
         players = data.prospects;
         leagueSavePercentages = data.league_save_percentages ?? {};
         currentSeason = [...new Set(players.flatMap(seasons))].sort().reverse()[0] ?? null;
@@ -739,13 +748,20 @@
         $("#updated").textContent = data.updated_at_utc && !Number.isNaN(updated.getTime()) ? `Updated ${updated.toLocaleString()}` : "Update time unavailable";
         renderMovers(); renderOverview(); renderProgress();
         $("#status").hidden = true;
+        $("#status").classList.remove("error");
         showRoute();
       } catch (error) {
+        if (request !== loadRequest) return;
         console.error("Could not load prospect data:", error);
         $("#status").classList.add("error");
         $("#status").textContent = `Could not load prospect data (${error.message}). Make sure latest.json contains valid data and serve this site over HTTP.`;
+        $("#status").hidden = false;
       }
     }
+    $("#refresh").addEventListener("click", load);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") load();
+    });
     load();
   </script>
 </body>

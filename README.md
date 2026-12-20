@@ -9,6 +9,12 @@ to generate the local JSON, then run `python3 -m http.server 8000 --directory sh
 `http://localhost:8000/` in VS Code's browser or a web browser. The dashboard fetches
 `site/latest.json`, so opening the HTML directly as a file will not work reliably.
 
+The dashboard refreshes its data when the app becomes visible again. Use the
+header's Refresh button to retry manually; a failed refresh leaves the previous
+data visible and reports the error. To install on iOS, open the deployed page in
+Safari and choose Add to Home Screen. If an existing shortcut shows the wrong
+icon or an old version, delete it, reload the page in Safari, and add it again.
+
 The JSON must contain a `prospects` array and may include `updated_at_utc`. Prospect
 records use `name`, `team`, `league`, `position`, and season objects such as
 `stats_2026_27`. Skater statistics use `gp`, `g`, `a`, and `pts`; goalies can use
