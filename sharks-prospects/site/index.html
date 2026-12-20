@@ -196,6 +196,7 @@
       .overview-title { margin-bottom: 10px; }
       .overview-title h2 { flex: 1; }
       .overview-league-select { display: block; width: auto; max-width: 48%; padding: 6px 8px; font-size: 12px; }
+      .filter-group.years { width: 100%; justify-content: flex-start; margin-left: 0; }
       .overview-leagues { display: none; }
       .trajectory-panel { margin-left: -18px; margin-right: -18px; padding: 0 .125rem; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
       .trajectory-chart { min-width: 0; }
@@ -361,7 +362,7 @@
       $("#movers").innerHTML = panel("Top risers", risers, "var(--chart-gain)", "No NHLe gains available.") + panel("Top regressors", regressors, "var(--chart-decline)", "No NHLe declines available.");
     }
 
-    function renderOverview() {
+    function renderOverview(preserveControls = false) {
       const query = $("#search").value.trim().toLowerCase();
       const leaders = players.filter((p) =>
         [p.name, p.team, currentStats(p, currentSeason).team].some((value) => String(value ?? "").toLowerCase().includes(query))
@@ -382,11 +383,19 @@
           : `${display(stats.pts)} PTS · ${display(stats.gp)} GP`;
         return `<div class="leader"><span class="rank">${metric ? String(index + 1).padStart(2, "0") : "—"}</span><span class="badge">${escapeHtml(player.position || "—")}</span><div class="leader-main"><div class="player-name">${playerName(player)}</div><div class="player-meta">${details} · ${escapeHtml(statsLeague(player, currentSeason) || "Unknown")}</div></div><div class="leader-value">${metric ? metric.value.toFixed(goalie ? 2 : 1) : "—"} <span class="leader-unit">${goalie ? "GSAA/60" : "NHLe"}</span>${secondaryNhle(player)}</div></div>`;
       };
+      const results = `<p class="results-count" aria-live="polite">Showing ${leaders.length} of ${players.length} prospects</p><div class="leader-list">${leaders.length ? `${skaters.map(leaderRow).join("")}${goalies.length ? `<h3 class="goalie-heading${skaters.length ? " separated" : ""}">Goalies</h3>${goalies.map(leaderRow).join("")}` : ""}` : empty("No prospects match these filters.")}</div><p class="panel-intro">Estimated NHL points per 84 games${leaderLeague ? ` · ${escapeHtml(leaderLeague)}` : ""}. Skaters without a supported factor or games played appear without an NHLe. Some statistics may be out of date${currentSeason ? ` · ${escapeHtml(seasonLabel(currentSeason))}` : ""}.</p><p class="panel-intro">NHLe uses historical league factors. Goalies are ranked separately by GSAA/60 against their season's league average; unavailable values are unranked. See the project README for methodology.</p>`;
+      if (preserveControls) {
+        $("#overview-results").innerHTML = results;
+        $("#overview-content").querySelectorAll(".overview-leagues .league-row").forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.league === leaderLeague));
+        });
+        return;
+      }
       const leagues = new Map();
       players.forEach((p) => { const league = String(statsLeague(p, currentSeason) || "Unknown"); leagues.set(league, (leagues.get(league) || 0) + 1); });
       const sortedLeagues = [...leagues.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
       const years = [...new Set(players.map(draftYear).filter((year) => Number.isInteger(year) && year > 0))].sort((a, b) => b - a);
-      $("#overview-content").innerHTML = `<div class="overview-grid"><article class="panel"><div class="overview-header"><div class="overview-title"><h2>Pool overview</h2><select class="overview-league-select" aria-label="Filter by league"><option value="">All leagues</option>${sortedLeagues.map(([league, count]) => `<option value="${escapeHtml(league)}"${leaderLeague === league ? " selected" : ""}>${escapeHtml(league)} (${count})</option>`).join("")}</select></div><div class="overview-filters"><div class="filter-group" role="group" aria-label="Filter by position">${["LW/RW", "C", "D", "G"].map((position) => `<button type="button" class="badge filter-tag" data-position="${position}" aria-pressed="${leaderPosition === position}">${position}</button>`).join("")}</div><div class="filter-group years" role="group" aria-label="Filter by draft year">${years.map((year) => `<button type="button" class="badge filter-tag" data-year="${year}" aria-pressed="${leaderYear === year}">${year}</button>`).join("")}</div></div></div><p class="results-count" aria-live="polite">Showing ${leaders.length} of ${players.length} prospects</p><div class="leader-list">${leaders.length ? `${skaters.map(leaderRow).join("")}${goalies.length ? `<h3 class="goalie-heading${skaters.length ? " separated" : ""}">Goalies</h3>${goalies.map(leaderRow).join("")}` : ""}` : empty("No prospects match these filters.")}</div><p class="panel-intro">Estimated NHL points per 84 games${leaderLeague ? ` · ${escapeHtml(leaderLeague)}` : ""}. Skaters without a supported factor or games played appear without an NHLe. Some statistics may be out of date${currentSeason ? ` · ${escapeHtml(seasonLabel(currentSeason))}` : ""}.</p><p class="panel-intro">NHLe uses historical league factors. Goalies are ranked separately by GSAA/60 against their season's league average; unavailable values are unranked. See the project README for methodology.</p></article>
+      $("#overview-content").innerHTML = `<div class="overview-grid"><article class="panel"><div class="overview-header"><div class="overview-title"><h2>Pool overview</h2><select class="overview-league-select" aria-label="Filter by league"><option value="">All leagues</option>${sortedLeagues.map(([league, count]) => `<option value="${escapeHtml(league)}"${leaderLeague === league ? " selected" : ""}>${escapeHtml(league)} (${count})</option>`).join("")}</select></div><div class="overview-filters"><div class="filter-group" role="group" aria-label="Filter by position">${["LW/RW", "C", "D", "G"].map((position) => `<button type="button" class="badge filter-tag" data-position="${position}" aria-pressed="${leaderPosition === position}">${position}</button>`).join("")}</div><div class="filter-group years" role="group" aria-label="Filter by draft year">${years.map((year) => `<button type="button" class="badge filter-tag" data-year="${year}" aria-pressed="${leaderYear === year}">${year}</button>`).join("")}</div></div></div><div id="overview-results">${results}</div></article>
         <article class="panel overview-leagues"><h3>Across the leagues</h3><p class="panel-intro">Select a league to filter the leaders</p><div class="leader-list"><button type="button" class="league-row" data-league="" aria-pressed="${leaderLeague === ""}"><span class="badge">All leagues</span><strong>${players.length}</strong></button>${sortedLeagues.map(([league, count]) => `<button type="button" class="league-row" data-league="${escapeHtml(league)}" aria-pressed="${leaderLeague === league}"><span class="badge">${escapeHtml(league)}</span><strong>${count}</strong></button>`).join("")}</div></article></div>`;
     }
 
@@ -722,10 +731,9 @@
     $("#overview").addEventListener("change", (event) => {
       if (!event.target.matches(".overview-league-select")) return;
       leaderLeague = event.target.value;
-      renderOverview();
-      $("#overview .overview-league-select").focus({preventScroll: true});
+      renderOverview(true);
     });
-    $("#search").addEventListener("input", renderOverview);
+    $("#search").addEventListener("input", () => renderOverview());
     $("#profile").addEventListener("click", selectTrajectorySeason);
     $("#profile").addEventListener("keydown", selectTrajectorySeason);
     $("#profile").addEventListener("click", selectTrajectoryLeague);

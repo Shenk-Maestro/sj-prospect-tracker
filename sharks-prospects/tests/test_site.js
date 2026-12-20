@@ -9,8 +9,9 @@ const script = html.split("<script>")[1].split("const themeButton")[0];
 const profile = { innerHTML: "" };
 const search = { value: "" };
 const overview = { innerHTML: "" };
+const overviewResults = { innerHTML: "" };
 const context = vm.createContext({
-  document: { querySelector: (selector) => selector === "#search" ? search : selector === "#overview-content" ? overview : profile },
+  document: { querySelector: (selector) => selector === "#search" ? search : selector === "#overview-content" ? overview : selector === "#overview-results" ? overviewResults : profile },
 });
 vm.runInContext(`${script}
   globalThis.site = {
@@ -78,6 +79,29 @@ test("overview combines search, league, position and draft-year filters", () => 
   assert.match(overview.innerHTML, /Showing 1 of 7 prospects/);
   assert.match(overview.innerHTML, />Undrafted 2022<\/a>/);
   assert.match(overview.innerHTML, /data-year="2022" aria-pressed="true"/);
+});
+
+test("league changes update results and desktop selection without replacing controls", () => {
+  const buttons = ["", "AHL", "NHL"].map((league) => ({
+    dataset: { league },
+    setAttribute(name, value) { this[name] = value; },
+  }));
+  overview.querySelectorAll = () => buttons;
+  site.setPlayers([
+    { name: "AHL player", position: "C", stats_2026_27: { league: "AHL", gp: 10, pts: 5 } },
+    { name: "NHL player", position: "C", stats_2026_27: { league: "NHL", gp: 10, pts: 5 } },
+  ]);
+  search.value = "";
+  site.setOverviewFilters("", "", null);
+  site.renderOverview();
+  const controls = overview.innerHTML;
+  site.setOverviewFilters("AHL", "", null);
+  site.renderOverview(true);
+  assert.equal(overview.innerHTML, controls);
+  assert.match(overviewResults.innerHTML, /Showing 1 of 2 prospects/);
+  assert.match(overviewResults.innerHTML, />AHL player<\/a>/);
+  assert.doesNotMatch(overviewResults.innerHTML, />NHL player<\/a>/);
+  assert.deepEqual(buttons.map((button) => button["aria-pressed"]), ["false", "true", "false"]);
 });
 
 test("GSAA/60 uses exact counts and season-specific averages and ranks goalies separately", () => {

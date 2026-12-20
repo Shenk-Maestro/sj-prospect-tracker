@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-19T18:10:12.259921+00:00",
+  "updated_at_utc": "2026-12-20T20:00:15.099706+00:00",
   "league_save_percentages": {
     "2025_26": {
       "OHL": 0.8962,
@@ -8,9 +8,9 @@
       "NHL": 0.897
     },
     "2026_27": {
-      "NCAA": 0.8994581577363034,
-      "OHL": 0.8909802367625935,
-      "ECHL": 0.906687053109682
+      "NCAA": 0.8993161692874925,
+      "OHL": 0.8916723087339201,
+      "ECHL": 0.9063467829880043
     }
   },
   "prospects": [
@@ -199,11 +199,11 @@
       "stats_by_league_2026_27": {
         "NHL": {
           "team": "San Jose Sharks",
-          "gp": 38,
-          "g": 14,
+          "gp": 39,
+          "g": 15,
           "a": 17,
-          "pts": 31,
-          "plus_minus": -11,
+          "pts": 32,
+          "plus_minus": -10,
           "pim": 12,
           "league": "NHL"
         }
@@ -221,11 +221,11 @@
       },
       "stats_2026_27": {
         "team": "San Jose Sharks",
-        "gp": 38,
-        "g": 14,
+        "gp": 39,
+        "g": 15,
         "a": 17,
-        "pts": 31,
-        "plus_minus": -11,
+        "pts": 32,
+        "plus_minus": -10,
         "pim": 12,
         "league": "NHL"
       }
@@ -931,11 +931,11 @@
       "stats_by_league_2026_27": {
         "NHL": {
           "team": "San Jose Sharks",
-          "gp": 38,
+          "gp": 39,
           "g": 7,
           "a": 11,
           "pts": 18,
-          "plus_minus": -9,
+          "plus_minus": -10,
           "pim": 10,
           "league": "NHL"
         }
@@ -949,11 +949,11 @@
       },
       "stats_2026_27": {
         "team": "San Jose Sharks",
-        "gp": 38,
+        "gp": 39,
         "g": 7,
         "a": 11,
         "pts": 18,
-        "plus_minus": -9,
+        "plus_minus": -10,
         "pim": 10,
         "league": "NHL"
       }
@@ -4056,7 +4056,7 @@
       "stats_by_league_2026_27": {
         "NHL": {
           "team": "San Jose Sharks",
-          "gp": 20,
+          "gp": 21,
           "g": 2,
           "a": 4,
           "pts": 6,
@@ -4088,7 +4088,7 @@
       },
       "stats_2026_27": {
         "team": "San Jose Sharks",
-        "gp": 20,
+        "gp": 21,
         "g": 2,
         "a": 4,
         "pts": 6,
@@ -4720,12 +4720,12 @@
       "stats_by_league_2026_27": {
         "AHL": {
           "team": "San Jose Barracuda",
-          "gp": 17,
+          "gp": 18,
           "g": 1,
-          "a": 10,
-          "pts": 11,
-          "plus_minus": -2,
-          "pim": 4,
+          "a": 13,
+          "pts": 14,
+          "plus_minus": -1,
+          "pim": 6,
           "league": "AHL"
         },
         "NHL": {
@@ -4751,12 +4751,12 @@
       },
       "stats_2026_27": {
         "team": "San Jose Barracuda",
-        "gp": 17,
+        "gp": 18,
         "g": 1,
-        "a": 10,
-        "pts": 11,
-        "plus_minus": -2,
-        "pim": 4,
+        "a": 13,
+        "pts": 14,
+        "plus_minus": -1,
+        "pim": 6,
         "league": "AHL"
       }
     },
@@ -5622,11 +5622,11 @@
       "stats_by_league_2026_27": {
         "AHL": {
           "team": "San Jose Barracuda",
-          "gp": 17,
+          "gp": 18,
           "g": 8,
           "a": 6,
           "pts": 14,
-          "plus_minus": -17,
+          "plus_minus": -18,
           "pim": 8,
           "league": "AHL"
         },
@@ -5687,11 +5687,11 @@
       },
       "stats_2026_27": {
         "team": "San Jose Barracuda",
-        "gp": 17,
+        "gp": 18,
         "g": 8,
         "a": 6,
         "pts": 14,
-        "plus_minus": -17,
+        "plus_minus": -18,
         "pim": 8,
         "league": "AHL"
       }
@@ -6043,11 +6043,11 @@
       "stats_by_league_2026_27": {
         "NHL": {
           "team": "San Jose Sharks",
-          "gp": 7,
-          "g": 0,
+          "gp": 8,
+          "g": 1,
           "a": 1,
-          "pts": 1,
-          "plus_minus": -2,
+          "pts": 2,
+          "plus_minus": -1,
           "pim": 0,
           "league": "NHL"
         },
@@ -6442,11 +6442,11 @@
       "stats_by_league_2026_27": {
         "AHL": {
           "team": "San Jose Barracuda",
-          "gp": 29,
+          "gp": 30,
           "g": 1,
           "a": 5,
           "pts": 6,
-          "plus_minus": -12,
+          "plus_minus": -11,
           "pim": 2,
           "league": "AHL"
         }
@@ -6486,11 +6486,11 @@
       },
       "stats_2026_27": {
         "team": "San Jose Barracuda",
-        "gp": 29,
+        "gp": 30,
         "g": 1,
         "a": 5,
         "pts": 6,
-        "plus_minus": -12,
+        "plus_minus": -11,
         "pim": 2,
         "league": "AHL"
       }
@@ -8286,7 +8286,7 @@
       "stats_by_league_2026_27": {
         "AHL": {
           "team": "San Jose Barracuda",
-          "gp": 29,
+          "gp": 30,
           "g": 9,
           "a": 19,
           "pts": 28,
@@ -8328,7 +8328,7 @@
       },
       "stats_2026_27": {
         "team": "San Jose Barracuda",
-        "gp": 29,
+        "gp": 30,
         "g": 9,
         "a": 19,
         "pts": 28,
@@ -8697,7 +8697,7 @@
       "stats_by_league_2026_27": {
         "AHL": {
           "team": "San Jose Barracuda",
-          "gp": 17,
+          "gp": 18,
           "g": 6,
           "a": 3,
           "pts": 9,
@@ -8729,7 +8729,7 @@
       },
       "stats_2026_27": {
         "team": "San Jose Barracuda",
-        "gp": 17,
+        "gp": 18,
         "g": 6,
         "a": 3,
         "pts": 9,
