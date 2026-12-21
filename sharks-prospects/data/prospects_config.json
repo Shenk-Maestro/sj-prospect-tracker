@@ -1,8 +1,51 @@
 {
-  "as_of": "2026-12-17",
+  "weekly_baseline": {
+    "week_start": "2026-12-21",
+    "season": "2026_27",
+    "illustrative": true,
+    "values": {
+      "ivar-stenberg": 67.9231,
+      "keaton-verhoeff": 19.6263,
+      "ryan-lin": 16.9420,
+      "jake-gustafson": 13.0560,
+      "alexander-karmanov": 3.3826,
+      "michael-misa": 40.2692,
+      "haoxi-wang": 15.2200,
+      "cole-mckinney": 32.8882,
+      "teddy-mutryn": 9.1294,
+      "ilyas-magomedsultanov": 14.5200,
+      "max-heise": 3.7400,
+      "richard-gallant": 11.1100,
+      "igor-chernyshov": 29.5455,
+      "leo-sahlin-wallenius": 20.3817,
+      "carson-wetsch": 10.2524,
+      "colton-roberts": 19.7200,
+      "nate-misskey": 13.1812,
+      "luca-cagnoni": 22.0000,
+      "axel-landen": 18.7581,
+      "eric-pohlkamp": 29.7067,
+      "david-klee": 1.5000,
+      "yegor-rimashevsky": 51.1440,
+      "filip-bystedt": 33.2067,
+      "cameron-lund": 23.2954,
+      "mattias-havelid": 9.3960,
+      "michael-fisher": 9.4800,
+      "joey-muldowney": 38.8533,
+      "reese-laubach": 11.6294,
+      "nolan-allan": 17.7647,
+      "ethan-cardwell": 39.3480,
+      "andre-gasseau": 18.7400,
+      "phillip-sinn": 12.4667,
+      "brady-knowling": -0.2277,
+      "joshua-ravensbergen": 1.1776,
+      "christian-kirsch": 0.6224,
+      "yaroslav-korostelyov": -0.1411
+    }
+  },
+  "as_of": "2026-12-21",
   "criteria": {
     "min_draft_year": 2021,
-    "max_career_nhl_gp_entering_season": 82
+    "max_career_nhl_gp_entering_season": 84
   },
   "excluded_draftees": [
     { "name": "Macklin Celebrini", "reason": "Graduated (>84 NHL GP entering 2026-27)" },
@@ -562,6 +605,7 @@
       ],
       "baseline_2021_22": [
         { "league": "J18 Region", "team": "HV71 J18", "gp": 20, "g": 4, "a": 15, "pts": 19, "p_gp": 0.95, "plus_minus": 19, "pim": 40 },
+        { "league": "J18 Nationell", "team": "HV71 J18", "gp": 18, "g": 4, "a": 7, "pts": 11, "p_gp": 0.61, "plus_minus": 14, "pim": 22 },
         { "league": "J20 Nationell", "team": "HV71 J20", "gp": 3, "g": 0, "a": 0, "pts": 0, "p_gp": 0.00, "plus_minus": 1, "pim": 2 }
       ],
       "baseline_2022_23": [
@@ -581,7 +625,7 @@
         { "league": "Liiga", "team": "TPS", "gp": 57, "g": 2, "a": 6, "pts": 8, "p_gp": 0.14, "plus_minus": 6, "pim": 34 }
       ],
       "fallback_2026_27": [
-        { "league": "Liiga", "team": "TPS", "gp": 31, "g": 2, "a": 8, "pts": 10, "plus_minus": 10, "pim": 37 }
+        { "league": "Liiga", "team": "TPS", "gp": 32, "g": 2, "a": 8, "pts": 10, "plus_minus": 10, "pim": 39 }
       ],
       "comparable": null,
       "expectation_status": "Meeting",
@@ -655,7 +699,11 @@
       "feeds": [
         { "provider": "khl", "league": "KHL", "player_id": null }
       ],
-      "baseline_2021_22": null,
+      "baseline_2021_22": [
+        { "league": "MHL", "team": "MHK Dynamo Moskva", "gp": 24, "g": 8, "a": 5, "pts": 13, "p_gp": 0.54, "plus_minus": 12, "pim": 6 },
+        { "league": "Russia U17", "team": "Dynamo Moskva U17", "gp": 13, "g": 6, "a": 11, "pts": 17, "p_gp": 1.31, "pim": 10 },
+        { "league": "Russia U18", "team": "Dynamo Moskva U18", "gp": 2, "g": 2, "a": 4, "pts": 6, "p_gp": 3.00, "pim": 0 }
+      ],
       "baseline_2022_23": { "league": "MHL", "team": "MHK Dynamo Moskva", "gp": 29, "g": 13, "a": 13, "pts": 26, "p_gp": 0.9, "plus_minus": 5, "pim": 8 },
       "baseline_2023_24": [
         { "league": "KHL", "team": "Dynamo Moskva", "gp": 45, "g": 5, "a": 9, "pts": 14, "p_gp": 0.31, "plus_minus": 7, "pim": 4 },
@@ -1154,7 +1202,7 @@
       "team": "Wichita Thunder",
       "league": "ECHL",
       "feeds": [
-        { "provider": "hockeytech", "league": "ECHL", "player_id": null }
+        { "provider": "hockeytech", "league": "ECHL", "player_id": 11455 }
       ],
       "baseline_2022_23": { "league": "MHL", "team": "SKA-Varyagi St. Petersburg", "gp": 4, "w": 0, "l": 2, "ot": 1, "ga": 15, "saves": 121, "sa": 136, "toi": "218:30", "gaa": 4.12, "sv_pct": 0.890, "so": 0 },
       "baseline_2023_24": { "league": "MHL", "team": "SKA-Yunior / SKA-1946", "gp": 22, "w": 12, "l": 8, "ot": 2, "ga": 56, "saves": 764, "sa": 820, "toi": "1183:10", "gaa": 2.84, "sv_pct": 0.932, "so": 3 },

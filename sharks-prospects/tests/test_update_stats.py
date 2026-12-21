@@ -1,5 +1,7 @@
 import unittest
 from datetime import datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
 import requests
@@ -12,6 +14,61 @@ class UpdaterTests(unittest.TestCase):
         clock = patch("scripts.update_stats.datetime")
         self.addCleanup(clock.stop)
         clock.start().now.return_value = datetime(2026, 12, 15, tzinfo=timezone.utc)
+
+    def test_weekly_baseline_rolls_over_once_and_uses_current_metrics(self):
+        skater = {"id": "skater", "position": "C", "stats_by_league_2026_27": {"WHL": {"league": "WHL", "gp": 20, "pts": 10}}}
+        goalie = {"id": "goalie", "position": "G", "stats_by_league_2026_27": {"OHL": {"league": "OHL", "sa": 100, "ga": 12, "toi_minutes": 600}}}
+        missing = {"id": "missing", "position": "G", "stats_by_league_2026_27": {"OHL": {"league": "OHL", "sa": 100}}}
+        config = {"weekly_baseline": {"week_start": "2026-12-21", "season": "2026_27", "values": {"old": 1}}}
+        averages = {"2026_27": {"OHL": 0.9}}
+        now = datetime(2026, 12, 29, tzinfo=timezone.utc)
+        self.assertTrue(update_stats.update_weekly_baseline(config, [skater, goalie, missing], "2026_27", averages, now))
+        baseline = config["weekly_baseline"]
+        self.assertEqual(baseline["week_start"], "2026-12-28")
+        self.assertEqual(baseline["captured_at_utc"], "2026-12-29T00:00:00+00:00")
+        self.assertEqual(set(baseline["values"]), {"skater", "goalie"})
+        self.assertAlmostEqual(baseline["values"]["skater"], 12.18)
+        self.assertAlmostEqual(baseline["values"]["goalie"], -0.2)
+        skater["stats_by_league_2026_27"]["WHL"]["pts"] = 20
+        self.assertFalse(update_stats.update_weekly_baseline(config, [skater], "2026_27", averages, now))
+        self.assertAlmostEqual(config["weekly_baseline"]["values"]["skater"], 12.18)
+        with self.assertRaises(ValueError):
+            update_stats.update_weekly_baseline(config, [], "2026_27", averages, datetime(2026, 12, 21, tzinfo=timezone.utc))
+
+    def test_writing_weekly_baseline_preserves_other_config_formatting(self):
+        original = '{\n  "weekly_baseline": {"week_start": "old", "values": {}},\n  "prospects": [ { "id": "x" } ]\n}\n'
+        baseline = {"week_start": "2026-12-28", "season": "2026_27", "values": {"x": 1.5}}
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "config.json"
+            with patch.object(update_stats, "CONFIG_PATH", path):
+                update_stats.write_weekly_baseline(original, baseline)
+            text = path.read_text(encoding="utf-8")
+        self.assertIn('  "prospects": [ { "id": "x" } ]', text)
+        self.assertEqual(update_stats.json.loads(text)["weekly_baseline"], baseline)
+
+    @patch("scripts.update_stats.fetch_hockey_league_save_percentage", return_value=0.9)
+    @patch("scripts.update_stats.fetch_ncaa_league_save_percentage", return_value=0.9)
+    def test_main_persists_and_publishes_the_same_weekly_baseline(self, ncaa, hockey):
+        config = {
+            "weekly_baseline": {"week_start": "2026-12-07", "season": "2026_27", "values": {}},
+            "prospects": [{
+                "id": "skater", "name": "Skater", "position": "C", "league": "NHL",
+                "fallback_2026_27": {"league": "NHL", "gp": 20, "pts": 10},
+            }],
+        }
+        with TemporaryDirectory() as directory:
+            config_path, output_path = Path(directory) / "config.json", Path(directory) / "latest.json"
+            config_path.write_text(update_stats.json.dumps(config, indent=2), encoding="utf-8")
+            with patch.object(update_stats, "CONFIG_PATH", config_path), patch.object(update_stats, "OUTPUT_PATH", output_path):
+                update_stats.main()
+                saved = config_path.read_text(encoding="utf-8")
+                update_stats.main()
+            self.assertEqual(config_path.read_text(encoding="utf-8"), saved)
+            baseline = update_stats.json.loads(saved)["weekly_baseline"]
+            payload = update_stats.json.loads(output_path.read_text(encoding="utf-8"))
+        self.assertEqual(baseline["week_start"], "2026-12-14")
+        self.assertEqual(baseline["values"], {"skater": 42.0})
+        self.assertEqual(payload["weekly_baseline"], baseline)
 
     @patch("scripts.update_stats.import_module")
     @patch("scripts.update_stats.hockey_roster")
@@ -39,11 +96,15 @@ class UpdaterTests(unittest.TestCase):
             "baseline_2025_26": {"gp": 10, "pts": 5},
         }
         result = update_stats.build_player(player, "2026-12-13")
-        self.assertEqual(result["stats_2026_27"], {"league": "OHL", "gp": 15, "pts": 11})
-        self.assertEqual(result["stats_2025_26"]["pts"], 5)
-        self.assertEqual(result["stats_sources"]["2026_27"], {
+        self.assertEqual(update_stats.primary_stats(result, "2026_27"), {"league": "OHL", "gp": 15, "pts": 11})
+        self.assertEqual(update_stats.primary_stats(result, "2025_26")["pts"], 5)
+        self.assertEqual(result["stats_sources_by_league"]["2026_27"]["OHL"], {
             "type": "snapshot", "as_of": "2026-12-13"
         })
+        self.assertNotIn("fallback_2026_27", result)
+        self.assertNotIn("baseline_2025_26", result)
+        self.assertNotIn("stats_2026_27", result)
+        self.assertNotIn("stats_sources", result)
 
     @patch("scripts.update_stats.requests.get")
     def test_live_nhl_response_replaces_matching_snapshot(self, get):
@@ -59,10 +120,10 @@ class UpdaterTests(unittest.TestCase):
             "fallback_2026_27": [{"league": "NHL", "team": "Sharks", "pts": 5}],
         }
         result = update_stats.build_player(player, "2026-12-13")
-        self.assertEqual(result["stats_2026_27"], {
+        self.assertEqual(update_stats.primary_stats(result, "2026_27"), {
             "league": "NHL", "team": "Sharks", "gp": 10, "pts": 12
         })
-        self.assertEqual(result["stats_sources"]["2026_27"], {"type": "nhl"})
+        self.assertEqual(result["stats_sources_by_league"]["2026_27"]["NHL"], {"type": "nhl"})
 
     @patch("scripts.update_stats.requests.get", side_effect=requests.Timeout("offline"))
     def test_failed_live_request_retains_labeled_snapshot(self, get):
@@ -73,8 +134,8 @@ class UpdaterTests(unittest.TestCase):
         }
         with self.assertLogs(level="WARNING"):
             result = update_stats.build_player(player, "2026-12-13")
-        self.assertEqual(result["stats_2026_27"]["pts"], 5)
-        self.assertEqual(result["stats_sources"]["2026_27"]["type"], "snapshot")
+        self.assertEqual(update_stats.primary_stats(result, "2026_27")["pts"], 5)
+        self.assertEqual(result["stats_sources_by_league"]["2026_27"]["NHL"]["type"], "snapshot")
 
     def test_invalid_snapshot_time_is_not_reported_as_minutes(self):
         player = {
@@ -83,8 +144,8 @@ class UpdaterTests(unittest.TestCase):
         }
         with self.assertLogs(level="WARNING"):
             result = update_stats.build_player(player, "2026-12-13")
-        self.assertNotIn("toi_minutes", result["stats_2025_26"])
-        self.assertNotIn("toi", result["stats_2025_26"])
+        self.assertNotIn("toi_minutes", update_stats.primary_stats(result, "2025_26"))
+        self.assertNotIn("toi", update_stats.primary_stats(result, "2025_26"))
 
     def test_primary_league_uses_games_and_current_league_breaks_ties(self):
         player = {
@@ -95,11 +156,11 @@ class UpdaterTests(unittest.TestCase):
             ],
         }
         result = update_stats.build_player(player, "2026-12-13")
-        self.assertEqual(result["stats_2026_27"]["league"], "AHL")
+        self.assertEqual(update_stats.primary_stats(result, "2026_27")["league"], "AHL")
         self.assertEqual(result["stats_by_league_2026_27"]["NHL"]["pts"], 1)
         player["fallback_2026_27"][0]["gp"] = 12
         result = update_stats.build_player(player, "2026-12-13")
-        self.assertEqual(result["stats_2026_27"]["league"], "NHL")
+        self.assertEqual(update_stats.primary_stats(result, "2026_27")["league"], "NHL")
 
     @patch("scripts.update_stats.fetch_hockey_stats")
     @patch("scripts.update_stats.fetch_nhl_player_stats")
@@ -119,8 +180,8 @@ class UpdaterTests(unittest.TestCase):
         }
         result = update_stats.build_player(player, "2026-12-13")
         self.assertEqual(hockey.call_args.args[0]["team"], "Barracuda")
-        self.assertEqual(result["stats_2026_27"]["league"], "AHL")
-        self.assertEqual(result["stats_2026_27"]["gp"], 15)
+        self.assertEqual(update_stats.primary_stats(result, "2026_27")["league"], "AHL")
+        self.assertEqual(update_stats.primary_stats(result, "2026_27")["gp"], 15)
         self.assertEqual(result["stats_by_league_2026_27"]["NHL"]["pts"], 2)
         self.assertEqual(result["stats_sources_by_league"]["2026_27"]["AHL"], {"type": "hockeytech"})
 
@@ -136,9 +197,9 @@ class UpdaterTests(unittest.TestCase):
         }
         with self.assertLogs(level="WARNING"):
             result = update_stats.build_player(player, "2026-12-13")
-        self.assertEqual(result["stats_2026_27"]["league"], "AHL")
+        self.assertEqual(update_stats.primary_stats(result, "2026_27")["league"], "AHL")
         self.assertEqual(result["stats_by_league_2026_27"]["AHL"]["pts"], 8)
-        self.assertEqual(result["stats_sources"]["2026_27"], {"type": "snapshot", "as_of": "2026-12-13"})
+        self.assertEqual(result["stats_sources_by_league"]["2026_27"]["AHL"], {"type": "snapshot", "as_of": "2026-12-13"})
 
     @patch("scripts.update_stats.fetch_nhl_player_stats", return_value=("2025_26", {"gp": 20, "pts": 10}))
     def test_old_nhl_response_does_not_replace_baseline(self, nhl):
@@ -149,7 +210,7 @@ class UpdaterTests(unittest.TestCase):
         }
         with self.assertLogs(level="WARNING"):
             result = update_stats.build_player(player, "2026-12-13")
-        self.assertEqual(result["stats_2025_26"]["league"], "OHL")
+        self.assertEqual(update_stats.primary_stats(result, "2025_26")["league"], "OHL")
 
     @patch("scripts.update_stats.import_module")
     @patch("scripts.update_stats.hockey_teams")
@@ -189,7 +250,7 @@ class UpdaterTests(unittest.TestCase):
         fetch_stats.return_value = ("2026_27", {"gp": 5, "pts": 4})
         result = update_stats.build_player(player, "2026-12-13", nhl_ids=ids)
         fetch_stats.assert_called_once_with(123)
-        self.assertEqual(result["stats_2026_27"]["pts"], 4)
+        self.assertEqual(update_stats.primary_stats(result, "2026_27")["pts"], 4)
 
     @patch("scripts.update_stats.time.sleep")
     @patch("scripts.update_stats.requests.get")
@@ -303,8 +364,8 @@ class UpdaterTests(unittest.TestCase):
         }
         with self.assertLogs(level="WARNING"):
             result = update_stats.build_player(player, "2026-12-13")
-        self.assertEqual(result["stats_2026_27"]["gp"], 5)
-        self.assertEqual(result["stats_sources"]["2026_27"]["type"], "snapshot")
+        self.assertEqual(update_stats.primary_stats(result, "2026_27")["gp"], 5)
+        self.assertEqual(result["stats_sources_by_league"]["2026_27"]["OHL"]["type"], "snapshot")
 
     @patch("scripts.update_stats.time.sleep")
     @patch("scripts.update_stats.requests.get")
@@ -337,10 +398,10 @@ class UpdaterTests(unittest.TestCase):
             "fallback_2026_27": [{"league": "OHL", "team": "Current", "gp": 5, "toi": "100:00"}],
         }
         result = update_stats.build_player(player, "2026-12-13")
-        self.assertEqual(result["stats_2024_25"]["toi_minutes"], 819.6)
+        self.assertEqual(update_stats.primary_stats(result, "2024_25")["toi_minutes"], 819.6)
         self.assertEqual(result["stats_by_league_2025_26"]["OHL"]["toi_minutes"], 60.5)
-        self.assertAlmostEqual(result["stats_2026_27"]["toi_minutes"], 35000 / 60)
-        for stats in (result["stats_2024_25"], result["stats_2025_26"], result["stats_2026_27"]):
+        self.assertAlmostEqual(update_stats.primary_stats(result, "2026_27")["toi_minutes"], 35000 / 60)
+        for stats in (update_stats.primary_stats(result, season) for season in ("2024_25", "2025_26", "2026_27")):
             self.assertNotIn("toi", stats)
             self.assertNotIn("toi_seconds", stats)
         self.assertEqual(player["baseline_2024_25"]["toi"], "819:36")

@@ -16,13 +16,13 @@ Safari and choose Add to Home Screen. If an existing shortcut shows the wrong
 icon or an old version, delete it, reload the page in Safari, and add it again.
 
 The JSON must contain a `prospects` array and may include `updated_at_utc`. Prospect
-records use `name`, `team`, `league`, `position`, and season objects such as
-`stats_2026_27`. Skater statistics use `gp`, `g`, `a`, and `pts`; goalies can use
+records use `name`, `team`, `league`, `position`, and season league maps such as
+`stats_by_league_2026_27`. Skater statistics use `gp`, `g`, `a`, and `pts`; goalies can use
 `gp`, `w`, `gaa`, and `sv_pct` (a decimal or percentage). Year-over-year comparisons
-use the two most recent season objects: NHLe per 84 games for skaters and GSAA/60
+use the two most recent seasons: NHLe per 84 games for skaters and GSAA/60
 for goalies. Missing statistics are shown as unavailable. The updater
-retains separate league totals in `stats_by_league_2026_27` and selects the
-league with the most games for `stats_2026_27`, preferring the configured league
+publishes each season's league totals only once, selecting the league with the
+most games whenever a primary line is needed and preferring the configured league
 in a tie. Stats from multiple teams in the same league are combined.
 
 The pool overview searches names and teams and combines league, position, and
@@ -117,7 +117,9 @@ team lines once and excluding teams outside the league. NCAA team totals include
 empty-net goals. Goalie season statistics use `toi_minutes` as a float, preserving
 the precision supplied by College Hockey News, HockeyTech, or configured snapshot
 times. Original `baseline_` and `fallback_` configuration records remain unchanged
-in the JSON. The 2025–26 reference averages are OHL .8962, QMJHL .8946,
+in the configuration and are not duplicated in the published JSON. Edit those
+configuration records, not `site/latest.json`, to update snapshot statistics;
+the updater replaces snapshots with live data when available. The 2025–26 reference averages are OHL .8962, QMJHL .8946,
 WHL .8935 and NHL .897. Other historical leagues or seasons remain unavailable
 unless a matching league average is provided; a failed live league fetch also
 leaves the value unavailable and logs a warning. A snapshot goalie line may be
@@ -131,16 +133,35 @@ These sources use different methodologies and older factors may not reflect
 current league strength. USports and ambiguous league combinations cannot be
 assigned an NHLe until an appropriate factor and unambiguous stat line are available.
 
-The year-over-year view and top risers/regressors compare each season's NHLe,
-using the league factor for that season. Goalies are compared separately using
-GSAA/60. Only players with calculable values in both seasons are included.
-Desktop charts and mobile lists rank each group by change.
+The year-over-year view compares each season's NHLe, using the league factor for
+that season. Goalies are compared separately using GSAA/60. Only players with
+calculable values in both seasons are included. Desktop charts and mobile lists
+rank each group by change.
+
+Trending up/down compares current NHLe or GSAA/60 with one weekly baseline,
+ranking skaters and goalies together. For ranking only, GSAA/60 changes are
+multiplied by 25, so a change of 0.10 GSAA/60 ranks alongside 2.5 NHLe.
+This is a heuristic weighting, not a proven equivalence; displayed changes retain
+their original units. On desktop, Overview shows the three biggest gains and
+declines; the Weekly tab lists every prospect on desktop and mobile, including
+unchanged and unavailable values. The updater replaces `weekly_baseline` in
+the prospect config on its first run each UTC week, using that run's current
+statistics and league averages; it retains no older weekly snapshots. If Monday's
+run is missed, the first later run sets the baseline instead, and the dashboard
+shows when it was captured. A player's primary league can change during the week,
+and snapshots may be stale. Players without a calculable value at either point
+show a dash in the Weekly tab and are omitted from the trending cards. The
+December 21, 2026 baseline is illustrative, not actual historical data, and will
+be replaced the following week.
 
 ## Daily deployment
 
 The workflow in `.github/workflows/deploy.yml` runs daily at 14:00 UTC, on pushes
 to `main`, or manually from the Actions tab. It runs the updater from
 `sharks-prospects` and deploys `sharks-prospects/site` as a GitHub Pages artifact.
+The workflow commits changes to the weekly baseline back to `main`, so Actions
+needs permission to write repository contents and branch protection must allow
+that push. A rejected push fails the deployment rather than losing the baseline.
 In repository Settings > Pages, select **GitHub Actions** as the source, then
 commit and push the workflow, updater, site, and populated prospect configuration.
 The updater fetches NHL statistics for players with an NHL `player_id` in their

@@ -4,7 +4,7 @@ import math
 import re
 import time
 import unicodedata
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from importlib import import_module
 from pathlib import Path
@@ -27,6 +27,10 @@ CONFIG_PATH = PROJECT_DIR / "data" / "prospects_config.json"
 OUTPUT_PATH = PROJECT_DIR / "site" / "latest.json"
 HISTORICAL_SAVE_PERCENTAGES = {
     "2025_26": {"OHL": 0.8962, "QMJHL": 0.8946, "WHL": 0.8935, "NHL": 0.897},
+}
+NHLE_FACTORS = {
+    "NHL": 1, "AHL": 0.47, "OHL": 0.30, "WHL": 0.29, "KHL": 0.73,
+    "MHL": 0.31, "SHL": 0.67, "LIIGA": 0.60, "NCAA": 0.41, "ECHL": 0.32,
 }
 
 NCAA_SLUG_ALIASES = {
@@ -508,25 +512,26 @@ def build_player(
     ncaa_cache: NcaaStatsCache | None = None,
     nhl_ids: dict[str, set[int]] | None = None,
 ) -> dict:
-    entry = dict(player)
+    entry = {
+        key: value for key, value in player.items()
+        if not re.fullmatch(r"(baseline|fallback)_\d{4}_\d{2}", key)
+    }
     for key, value in player.items():
         match = re.fullmatch(r"(baseline|fallback)_(\d{4}_\d{2})", key)
         if not match or not value:
             continue
+        season = match.group(2)
         if isinstance(value, list):
-            season = match.group(2)
             leagues = snapshot_leagues(player, value)
+            if not leagues:
+                stats = snapshot_for_player(player, value)
+                leagues = {stats.get("league") or "": dict(stats)} if stats else {}
+        else:
+            leagues = {value.get("league") or "": dict(value)}
+        if leagues:
             entry[f"stats_by_league_{season}"] = leagues
             entry.setdefault("stats_sources_by_league", {})[season] = {
                 league: {"type": "snapshot", "as_of": as_of} for league in leagues
-            }
-            if leagues:
-                continue
-        stats = snapshot_for_player(player, value) if isinstance(value, list) else value
-        if stats:
-            entry[f"stats_{match.group(2)}"] = stats
-            entry.setdefault("stats_sources", {})[match.group(2)] = {
-                "type": "snapshot", "as_of": as_of
             }
 
     today = datetime.now(timezone.utc)
@@ -587,31 +592,88 @@ def build_player(
         entry.setdefault("stats_sources_by_league", {}).setdefault(season, {})[league] = {"type": provider}
 
     for key, stats in list(entry.items()):
-        if re.fullmatch(r"stats_\d{4}_\d{2}", key) and isinstance(stats, dict):
-            entry[key] = normalize_stat_time(stats, player["name"])
-        elif re.fullmatch(r"stats_by_league_\d{4}_\d{2}", key):
+        if re.fullmatch(r"stats_by_league_\d{4}_\d{2}", key):
             entry[key] = {
                 league: normalize_stat_time(line, player["name"])
                 for league, line in stats.items()
             }
-
-    for key, leagues in list(entry.items()):
-        if not key.startswith("stats_by_league_") or not leagues:
-            continue
-        season = key.removeprefix("stats_by_league_")
-        def rank(item):
-            league, stats = item
-            games = stats.get("gp")
-            return (-(games if isinstance(games, (int, float)) and not isinstance(games, bool) else -1),
-                    league != player.get("league"), league)
-        league, stats = min(leagues.items(), key=rank)
-        entry[f"stats_{season}"] = stats
-        entry.setdefault("stats_sources", {})[season] = entry["stats_sources_by_league"][season][league]
     return entry
 
 
+def primary_stats(player: dict, season: str) -> dict | None:
+    leagues = player.get(f"stats_by_league_{season}", {})
+    if not leagues:
+        return None
+
+    def rank(item):
+        league, stats = item
+        games = stats.get("gp")
+        return (-(games if isinstance(games, (int, float)) and not isinstance(games, bool) else -1),
+                league != player.get("league"), league)
+
+    return min(leagues.items(), key=rank)[1]
+
+
+def weekly_metric(player: dict, season: str, league_save_percentages: dict) -> float | None:
+    stats = primary_stats(player, season)
+    if not isinstance(stats, dict):
+        return None
+    league = stats.get("league") or player.get("league")
+
+    def valid_number(value):
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+    if player.get("is_goalie") is True or str(player.get("position", "")).strip().upper() in ("G", "GOALIE", "GOALTENDER"):
+        average = league_save_percentages.get(season, {}).get(league)
+        shots, goals, minutes = stats.get("sa"), stats.get("ga"), stats.get("toi_minutes")
+        if not all(valid_number(value) for value in (average, shots, goals, minutes)):
+            return None
+        if not (0 <= average <= 1 and shots > 0 and 0 <= goals <= shots and minutes > 0):
+            return None
+        return (shots * (1 - average) - goals) * 60 / minutes
+    factor = NHLE_FACTORS.get(str(league or "").strip().upper())
+    points, games = stats.get("pts"), stats.get("gp")
+    if factor is None or not valid_number(points) or not valid_number(games) or points < 0 or games <= 0:
+        return None
+    return points / games * factor * 84
+
+
+def update_weekly_baseline(config: dict, results: list[dict], season: str,
+                           league_save_percentages: dict, now: datetime) -> bool:
+    week_start = (now.date() - timedelta(days=now.weekday())).isoformat()
+    baseline = config.get("weekly_baseline")
+    if baseline:
+        previous_week = baseline["week_start"]
+        if previous_week > week_start:
+            raise ValueError(f"Weekly baseline {previous_week} is in the future")
+        if previous_week == week_start:
+            return False
+    values = {}
+    for player in results:
+        metric = weekly_metric(player, season, league_save_percentages)
+        if metric is not None:
+            values[player["id"]] = metric
+    if len(values) < len(results):
+        logging.warning("Weekly baseline unavailable for %d prospects", len(results) - len(values))
+    config["weekly_baseline"] = {
+        "week_start": week_start, "captured_at_utc": now.isoformat(),
+        "season": season, "values": values,
+    }
+    return True
+
+
+def write_weekly_baseline(config_text: str, baseline: dict) -> None:
+    match = re.search(r'^  "weekly_baseline":\s*', config_text, flags=re.MULTILINE)
+    if not match:
+        raise ValueError("prospects_config.json must contain a root-level weekly_baseline")
+    _, end = json.JSONDecoder().raw_decode(config_text, match.end())
+    formatted = json.dumps(baseline, indent=2, ensure_ascii=False).replace("\n", "\n  ")
+    CONFIG_PATH.write_text(config_text[:match.end()] + formatted + config_text[end:], encoding="utf-8")
+
+
 def main():
-    config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    config_text = CONFIG_PATH.read_text(encoding="utf-8")
+    config = json.loads(config_text)
     if not isinstance(config.get("prospects"), list) or not config["prospects"]:
         raise ValueError("prospects_config.json must contain a non-empty prospects array")
     prospects = config["prospects"]
@@ -638,9 +700,12 @@ def main():
             league_save_percentages.setdefault(season, {})[league] = average
         except (requests.RequestException, SportsDataverseError, ValueError, KeyError, TypeError, IndexError) as exc:
             logging.warning("%s league save percentage unavailable for %s: %s", league, season, exc)
+    if update_weekly_baseline(config, results, season, league_save_percentages, now):
+        write_weekly_baseline(config_text, config["weekly_baseline"])
     payload = {
         "updated_at_utc": now.isoformat(),
         "league_save_percentages": league_save_percentages,
+        "weekly_baseline": config["weekly_baseline"],
         "prospects": results,
     }
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)

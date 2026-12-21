@@ -11,15 +11,22 @@ const search = { value: "" };
 const overview = { innerHTML: "" };
 const overviewResults = { innerHTML: "" };
 const progress = { innerHTML: "" };
+const movers = { innerHTML: "" };
+const weekly = { innerHTML: "" };
+const dashboard = {};
+const homeHeading = {};
+const location = { hash: "" };
 const context = vm.createContext({
-  document: { querySelector: (selector) => selector === "#search" ? search : selector === "#overview-content" ? overview : selector === "#overview-results" ? overviewResults : selector === "#progress" ? progress : profile },
+  location, URLSearchParams,
+  document: { querySelector: (selector) => selector === "#search" ? search : selector === "#overview-content" ? overview : selector === "#overview-results" ? overviewResults : selector === "#progress" ? progress : selector === "#movers" ? movers : selector === "#weekly" ? weekly : selector === "#dashboard" ? dashboard : selector === "#home-heading" ? homeHeading : profile },
 });
 vm.runInContext(`${script}
   globalThis.site = {
-    positionGroups, playerName, renderOverview, renderProgress, renderProfile, selectTrajectorySeason, selectTrajectoryLeague, selectMobileSeason, highlightTrajectorySeason, previewTrajectorySeason, updateTrajectoryConnections, updateTrajectoryPointOrder, nhleForStats, gsaaPer60,
+    positionGroups, playerName, renderOverview, renderProgress, renderMovers, renderWeekly, weeklyComparisons, renderProfile, showRoute, selectTrajectorySeason, selectTrajectoryLeague, selectMobileSeason, highlightTrajectorySeason, previewTrajectorySeason, updateTrajectoryConnections, updateTrajectoryPointOrder, nhleForStats, gsaaPer60,
     setLeagueSavePercentages(value) { leagueSavePercentages = value; },
+    setWeeklyBaseline(value) { weeklyBaseline = value; },
     setOverviewFilters(league, position, year) { leaderLeague = league; leaderPosition = position; leaderYear = year; },
-    setPlayers(value) { players = value; currentSeason = "stats_2026_27"; }
+    setPlayers(value, season = "stats_2026_27") { players = value; currentSeason = season; }
   };`, context);
 const { site } = context;
 
@@ -28,6 +35,100 @@ test("NHLe projects scoring rates over 84 NHL games", () => {
   assert.equal(site.nhleForStats(player, "NHL", { gp: 20, pts: 20 }).value, 84);
   assert.ok(Math.abs(site.nhleForStats(player, "WHL", { gp: 20, pts: 10 }).value - 12.18) < 1e-10);
   assert.equal(site.nhleForStats(player, "NHL", { gp: 20, pts: 0 }).value, 0);
+});
+
+test("canonical league totals drive the overview, comparisons and profile", () => {
+  const player = {
+    id: "canonical", name: "Canonical", position: "C", league: "NHL",
+    stats_by_league_2025_26: { NHL: { league: "NHL", gp: 10, pts: 5 } },
+    stats_by_league_2026_27: {
+      NHL: { league: "NHL", gp: 10, pts: 5 },
+      AHL: { league: "AHL", gp: 10, pts: 2 },
+    },
+  };
+  site.setPlayers([player]);
+  site.setWeeklyBaseline({ season: "2026_27", values: { canonical: 42 } });
+  site.setOverviewFilters("", "", null);
+  search.value = "";
+  site.renderOverview();
+  site.renderWeekly(site.weeklyComparisons());
+  site.renderProgress();
+  site.renderProfile(player);
+  assert.match(overview.innerHTML, /42\.0 <span class="leader-unit">NHLe/);
+  assert.match(weekly.innerHTML, /0\.0 <span class="leader-unit">NHLe/);
+  assert.match(profile.innerHTML, /2026–27 · NHL: 42\.0 NHLe/);
+  player.stats_by_league_2026_27.NHL.pts = 10;
+  site.renderOverview();
+  site.renderWeekly(site.weeklyComparisons());
+  site.renderProgress();
+  site.renderProfile(player);
+  assert.match(overview.innerHTML, /84\.0 <span class="leader-unit">NHLe/);
+  assert.match(weekly.innerHTML, /\+42\.0 <span class="leader-unit">NHLe/);
+  assert.match(progress.innerHTML, /84\.0/);
+  assert.match(profile.innerHTML, /2026–27 · NHL: 84\.0 NHLe/);
+  player.stats_by_league_2026_27.AHL.gp = 11;
+  site.renderOverview();
+  assert.match(overview.innerHTML, /AHL:|· AHL/);
+  assert.match(overview.innerHTML, /7\.2 <span class="leader-unit">NHLe/);
+  site.setWeeklyBaseline(null);
+});
+
+test("home heading is hidden on player routes and restored on the dashboard", () => {
+  site.setPlayers([{ id: "player", name: "Player", position: "C" }]);
+  location.hash = "#player=player";
+  site.showRoute();
+  assert.equal(homeHeading.hidden, true);
+  assert.equal(dashboard.hidden, true);
+  assert.equal(profile.hidden, false);
+  assert.match(profile.innerHTML, /Prospect profile/);
+  location.hash = "#player=unknown";
+  site.showRoute();
+  assert.equal(homeHeading.hidden, true);
+  assert.match(profile.innerHTML, /Player not found/);
+  location.hash = "";
+  site.showRoute();
+  assert.equal(homeHeading.hidden, false);
+  assert.equal(dashboard.hidden, false);
+  assert.equal(profile.hidden, true);
+});
+
+test("weekly trends rank skaters and goalies together using weighted goalie changes", () => {
+  site.setLeagueSavePercentages({ "2026_27": { OHL: 0.9 } });
+  site.setWeeklyBaseline({ week_start: "2026-12-21", season: "2026_27", illustrative: true,
+    values: { "up-high": 39.4, "up-low": 39.6, "up-cut": 40, "down-high": 44.6, "down-low": 44.4,
+      "up-goalie": -0.3, "down-goalie": -0.1, unchanged: 42, missing: 20 } });
+  site.setPlayers([
+    ...["up-high", "up-low", "up-cut", "down-high", "down-low", "unchanged"].map((id) => ({ id, name: id, position: "C", stats_2026_27: { league: "NHL", gp: 20, pts: 10 } })),
+    ...["up-goalie", "down-goalie"].map((id) => ({ id, name: id, position: "G", stats_2026_27: { league: "OHL", sa: 100, ga: 12, toi_minutes: 600 } })),
+    { id: "missing", name: "missing", position: "C", stats_2026_27: { league: "NHL", gp: 0, pts: 0 } },
+    { id: "no-baseline", name: "no-baseline", position: "C", stats_2026_27: { league: "NHL", gp: 20, pts: 10 } },
+  ]);
+  site.renderMovers(site.weeklyComparisons());
+  site.renderWeekly(site.weeklyComparisons());
+  const [up, down] = movers.innerHTML.split("<h3>Trending down</h3>");
+  assert.match(up, /Trending up/);
+  assert.match(up, /2026-12-21 · Illustrative baseline/);
+  assert.equal((movers.innerHTML.match(/class="trending-leader"/g) || []).length, 6);
+  assert.doesNotMatch(movers.innerHTML, /class="leader"/);
+  assert.equal((weekly.innerHTML.match(/class="leader"/g) || []).length, 10);
+  assert.doesNotMatch(weekly.innerHTML, /class="trending-leader"/);
+  assert.doesNotMatch(movers.innerHTML, /weighted 25×/);
+  assert.match(up, />up-high<\/a>.*\+2\.6 <span class="leader-unit">NHLe<\/span>.*>up-goalie<\/a>.*\+0\.10 <span class="leader-unit">GSAA\/60<\/span>.*>up-low<\/a>/);
+  assert.match(down, />down-high<\/a>.*−2\.6 <span class="leader-unit">NHLe<\/span>.*>down-goalie<\/a>.*−0\.10 <span class="leader-unit">GSAA\/60<\/span>.*>down-low<\/a>/);
+  assert.doesNotMatch(movers.innerHTML, />up-cut<\/a>|>unchanged<\/a>|>missing<\/a>|>no-baseline<\/a>/);
+  assert.match(weekly.innerHTML, /weighted 25×/);
+  assert.match(weekly.innerHTML, />up-high<\/a>.*>up-goalie<\/a>.*>up-low<\/a>.*>up-cut<\/a>.*>unchanged<\/a>.*0\.0 <span class="leader-unit">NHLe<\/span>.*>down-low<\/a>.*>down-goalie<\/a>.*>down-high<\/a>/);
+  assert.match(weekly.innerHTML, />missing<\/a>.*— <span class="leader-unit">NHLe<\/span>.*>no-baseline<\/a>.*— <span class="leader-unit">NHLe<\/span>/);
+  site.setWeeklyBaseline({ week_start: "2026-12-21", season: "2025_26", values: { "up-high": 1 } });
+  site.renderMovers(site.weeklyComparisons());
+  site.renderWeekly(site.weeklyComparisons());
+  assert.doesNotMatch(movers.innerHTML, />up-high<\/a>/);
+  assert.match(weekly.innerHTML, />up-high<\/a>.*— <span class="leader-unit">NHLe<\/span>/);
+  site.setWeeklyBaseline(null);
+  site.setPlayers([{ name: "No stats" }], null);
+  assert.doesNotThrow(() => site.renderWeekly(site.weeklyComparisons()));
+  assert.match(weekly.innerHTML, />No stats<\/a>.*—/);
+  site.setLeagueSavePercentages({});
 });
 
 test("position groups include both eligible positions without treating C/F as a wing", () => {

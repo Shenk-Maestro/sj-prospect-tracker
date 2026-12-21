@@ -47,8 +47,10 @@
     h1 { margin: 7px 0 5px; font-size: clamp(30px, 4vw, 43px); letter-spacing: -.055em; line-height: 1.1; }
     .subtitle, .updated { margin: 0; color: var(--muted); }
     .updated { font-size: 12px; white-space: nowrap; }
+    .hero .updated { margin-left: auto; }
     .status { padding: 14px 16px; margin: 0 0 24px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--muted); }
     .status.error { border-color: #d99b76; color: var(--text); }
+    .overview-movers { margin-bottom: 24px; }
     .movers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .panel { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); }
     .tabs { display: flex; gap: 24px; overflow-x: auto; border-bottom: 1px solid var(--border); margin: 30px 0 24px; }
@@ -68,10 +70,11 @@
     .filter-tag { border: 1px solid transparent; cursor: pointer; }
     .filter-tag[aria-pressed="true"] { background: var(--teal); color: var(--surface); }
     .filter-tag:hover { border-color: var(--teal); }
-    .panel { padding: 22px; border-radius: 12px; }
+    .panel { padding: 9px 22px; border-radius: 12px; }
     .panel h3 { margin: 0; font-size: 15px; }
-    .leader-list { margin-top: 16px; }
-    .leader { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+    .leader-list { }
+    .leader { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .trending-leader { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
     .goalie-heading { padding-top: 12px; }
     .goalie-heading.separated { margin-top: 4px; border-top: 3px solid var(--text); }
     .rank { color: var(--teal); font-weight: 800; font-size: 12px; width: 22px; }
@@ -192,7 +195,7 @@
       .hero { display: block; }
       .updated { margin-top: 12px; }
       .tabs { gap: 20px; }
-      .movers { grid-template-columns: 1fr; }
+      .overview-movers { display: none; }
       .overview-header { display: block; }
       .overview-title { margin-bottom: 10px; }
       .overview-title h2 { flex: 1; }
@@ -232,21 +235,26 @@
   </header>
   <main>
     <div class="hero">
-      <div><div class="eyebrow">The future is teal</div><h1>Prospect Tracker</h1></div>
+      <div id="home-heading"><div class="eyebrow">The future is teal</div><h1>Prospect Tracker</h1></div>
       <p class="updated" id="updated"></p>
     </div>
     <div id="status" class="status" role="status">Loading prospect data...</div>
     <div id="dashboard" hidden>
-      <section class="movers" aria-label="Top NHLe risers and regressors" id="movers"></section>
       <nav class="tabs" aria-label="Dashboard sections">
         <button class="tab" type="button" aria-pressed="true" aria-controls="overview" data-tab="overview">Overview &amp; Leaders</button>
         <button class="tab" type="button" aria-pressed="false" aria-controls="progress" data-tab="progress">YoY Progress</button>
+        <button class="tab" type="button" aria-pressed="false" aria-controls="weekly" data-tab="weekly">Weekly</button>
       </nav>
       <section id="overview" aria-label="Overview and leaders">
+        <div class="overview-movers">
+          <section class="movers" aria-label="Weekly trends" id="movers"></section>
+          <p class="panel-intro">For ranking, goalie GSAA/60 change is weighted 25×; values are shown in their original units.</p>
+        </div>
         <div class="overview-search"><input id="search" type="search" placeholder="Search by name or team" aria-label="Search by name or team"></div>
         <div id="overview-content"></div>
       </section>
       <section id="progress" aria-label="Year over year progress" hidden></section>
+      <section id="weekly" aria-label="Weekly prospect changes" hidden></section>
     </div>
     <section id="profile" aria-label="Player profile" hidden></section>
   </main>
@@ -261,7 +269,7 @@
       return Number.isFinite(parsed) ? parsed : null;
     };
     const display = (value) => number(value) === null ? "—" : escapeHtml(value);
-    const isGoalie = (player) => ["G", "GOALIE", "GOALTENDER"].includes(String(player.position ?? "").trim().toUpperCase());
+    const isGoalie = (player) => player.is_goalie === true || ["G", "GOALIE", "GOALTENDER"].includes(String(player.position ?? "").trim().toUpperCase());
     const positionGroups = (player) => {
       const positions = String(player.position ?? "").trim().toUpperCase().split(/[\/,\s]+/);
       if (isGoalie(player)) return ["G"];
@@ -277,8 +285,18 @@
       return value > 1 ? value / 100 : value;
     };
     const formatSave = (value) => value === null ? "—" : value.toFixed(3).replace(/^0/, "");
-    const seasons = (player) => Object.keys(player).filter((key) => /^stats_\d{4}_\d{2,4}$/.test(key) && player[key] && typeof player[key] === "object").sort().reverse();
-    const currentStats = (player, season) => player[season] ?? {};
+    const seasons = (player) => [...new Set(Object.keys(player)
+      .filter((key) => /^stats_(?:by_league_)?\d{4}_\d{2,4}$/.test(key) && player[key] && typeof player[key] === "object")
+      .map((key) => key.replace("stats_by_league_", "stats_")))].sort().reverse();
+    const currentStats = (player, season) => {
+      if (!season) return {};
+      if (player[season]) return player[season];
+      const leagues = player[season.replace("stats_", "stats_by_league_")] || {};
+      const rankGames = (stats) => typeof stats.gp === "number" && Number.isFinite(stats.gp) ? stats.gp : -1;
+      const lines = Object.entries(leagues).sort(([a, x], [b, y]) =>
+        rankGames(y) - rankGames(x) || (a !== player.league) - (b !== player.league) || (a < b ? -1 : a > b ? 1 : 0));
+      return lines[0]?.[1] ?? {};
+    };
     const meta = (player) => {
       const league = statsLeague(player, currentSeason) || player.league;
       const team = currentStats(player, currentSeason).team || (league === player.league ? player.team : null);
@@ -312,7 +330,7 @@
       NCAA: "var(--trajectory-slate)", ECHL: "var(--trajectory-cyan)"
     };
     const statsLeague = (player, season) => {
-      const league = player[season]?.league;
+      const league = currentStats(player, season).league;
       return league || (season === currentSeason ? player.league : null);
     };
     function nhleForStats(player, league, stats) {
@@ -348,6 +366,7 @@
     }
     let players = [];
     let currentSeason = null;
+    let weeklyBaseline = null;
     const wjcFilter = "@wjc-roster";
     let leaderLeague = "";
     let leaderYear = null;
@@ -356,8 +375,8 @@
     function seasonComparisons() {
       const [current, previous] = [...new Set(players.flatMap(seasons))].sort().reverse();
       const comparisons = current && previous ? players.map((player) => {
-        const now = player[current], before = player[previous];
-        if (!now || !before) return null;
+        if (!seasons(player).includes(current) || !seasons(player).includes(previous)) return null;
+        const now = currentStats(player, current), before = currentStats(player, previous);
         if (isGoalie(player)) {
           const a = gsaaPer60(statsLeague(player, current), current, now);
           const b = gsaaPer60(statsLeague(player, previous), previous, before);
@@ -373,12 +392,39 @@
       const rounded = Number(delta.toFixed(precision));
       return `${rounded > 0 ? "+" : rounded < 0 ? "−" : ""}${Math.abs(rounded).toFixed(precision)}`;
     };
-    function renderMovers() {
-      const { skaters, current, previous } = seasonComparisons();
-      const panel = (title, items, color, message) => `<article class="panel"><h3>${title}</h3><p class="panel-intro">NHLe per 84 games${previous && current ? ` · ${escapeHtml(seasonLabel(previous))} to ${escapeHtml(seasonLabel(current))}` : ""}</p><div class="leader-list">${items.length ? items.map(({player, delta}) => `<div class="leader"><div class="leader-main"><div class="player-name">${playerName(player)}</div><div class="player-meta">${meta(player)}</div></div><div class="leader-value" style="color:${color}">${formatChange(delta)}</div></div>`).join("") : empty(message)}</div></article>`;
-      const risers = skaters.filter((item) => Number(item.delta.toFixed(1)) > 0).sort((a, b) => b.delta - a.delta).slice(0, 3);
-      const regressors = skaters.filter((item) => Number(item.delta.toFixed(1)) < 0).sort((a, b) => a.delta - b.delta).slice(0, 3);
-      $("#movers").innerHTML = panel("Top risers", risers, "var(--chart-gain)", "No NHLe gains available.") + panel("Top regressors", regressors, "var(--chart-decline)", "No NHLe declines available.");
+    function weeklyComparisons() {
+      const comparableSeason = weeklyBaseline && currentSeason && weeklyBaseline.season === currentSeason.replace("stats_", "");
+      return players.map((player) => {
+        const goalie = isGoalie(player);
+        const before = comparableSeason ? number(weeklyBaseline.values?.[player.id]) : null;
+        const current = !currentSeason ? null : goalie
+          ? gsaaPer60(statsLeague(player, currentSeason), currentSeason, currentStats(player, currentSeason))
+          : nhle(player);
+        return {player, goalie, delta: before !== null && current ? current.value - before : null};
+      });
+    }
+    const weeklyWeight = ({delta, goalie}) => delta * (goalie ? 25 : 1);
+    const weeklyPeriod = () => `Week of Monday${weeklyBaseline?.week_start ? ` · ${escapeHtml(weeklyBaseline.week_start)}` : ""}${weeklyBaseline?.captured_at_utc ? ` · Baseline captured ${escapeHtml(weeklyBaseline.captured_at_utc)}` : ""}${weeklyBaseline?.illustrative ? " · Illustrative baseline" : ""}`;
+    function weeklyRow({player, delta, goalie}, trending = false) {
+      const rounded = delta === null ? 0 : Number(delta.toFixed(goalie ? 2 : 1));
+      const color = rounded > 0 ? "var(--chart-gain)" : rounded < 0 ? "var(--chart-decline)" : "var(--text)";
+      return `<div class="${trending ? "trending-leader" : "leader"}"><div class="leader-main"><div class="player-name">${playerName(player)}</div><div class="player-meta">${meta(player)}</div></div><div class="leader-value" style="color:${color}">${delta === null ? "—" : formatChange(delta, goalie ? 2 : 1)} <span class="leader-unit">${goalie ? "GSAA/60" : "NHLe"}</span></div></div>`;
+    }
+    function renderMovers(comparisons) {
+      const panel = (title, direction) => {
+        const items = comparisons.filter(({delta, goalie}) => delta !== null && direction * Number(delta.toFixed(goalie ? 2 : 1)) > 0)
+          .sort((a, b) => direction * (weeklyWeight(b) - weeklyWeight(a)))
+          .slice(0, 3);
+        return `<article class="panel"><h3>${title}</h3><p class="panel-intro">${weeklyPeriod()}</p><div class="leader-list">${items.length ? items.map((item) => weeklyRow(item, true)).join("") : empty("No changes available.")}</div></article>`;
+      };
+      $("#movers").innerHTML = panel("Trending up", 1) + panel("Trending down", -1);
+    }
+    function renderWeekly(comparisons) {
+      const sorted = [...comparisons].sort((a, b) => {
+        if (a.delta === null || b.delta === null) return (a.delta === null) - (b.delta === null) || String(a.player.name).localeCompare(String(b.player.name));
+        return weeklyWeight(b) - weeklyWeight(a) || String(a.player.name).localeCompare(String(b.player.name));
+      });
+      $("#weekly").innerHTML = `<div class="section-heading"><div><h2>Weekly changes</h2><p>${weeklyPeriod()}</p></div></div><article class="panel"><div class="leader-list">${sorted.length ? sorted.map((item) => weeklyRow(item)).join("") : empty("No prospects are available.")}</div><p class="panel-intro">For ranking, goalie GSAA/60 change is weighted 25×; values are shown in their original units. A dash means the change is unavailable.</p></article>`;
     }
 
     function renderOverview(preserveControls = false) {
@@ -641,6 +687,7 @@
     function showRoute(focus = false, primaryLeague = null) {
       const params = new URLSearchParams(location.hash.slice(1));
       const id = params.get("player");
+      $("#home-heading").hidden = id !== null;
       $("#dashboard").hidden = id !== null;
       $("#profile").hidden = id === null;
       if (id === null) return;
@@ -815,10 +862,12 @@
         if (request !== loadRequest) return;
         players = data.prospects;
         leagueSavePercentages = data.league_save_percentages ?? {};
+        weeklyBaseline = data.weekly_baseline ?? null;
         currentSeason = [...new Set(players.flatMap(seasons))].sort().reverse()[0] ?? null;
         const updated = new Date(data.updated_at_utc);
         $("#updated").textContent = data.updated_at_utc && !Number.isNaN(updated.getTime()) ? `Updated ${updated.toLocaleString()}` : "Update time unavailable";
-        renderMovers(); renderOverview(); renderProgress();
+        const weekly = weeklyComparisons();
+        renderMovers(weekly); renderWeekly(weekly); renderOverview(); renderProgress();
         $("#status").hidden = true;
         $("#status").classList.remove("error");
         showRoute();
