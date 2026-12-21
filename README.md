@@ -19,14 +19,14 @@ The JSON must contain a `prospects` array and may include `updated_at_utc`. Pros
 records use `name`, `team`, `league`, `position`, and season objects such as
 `stats_2026_27`. Skater statistics use `gp`, `g`, `a`, and `pts`; goalies can use
 `gp`, `w`, `gaa`, and `sv_pct` (a decimal or percentage). Year-over-year comparisons
-use the two most recent season objects: NHLe per 84 games for skaters and save
-percentage for goalies. Missing statistics are shown as unavailable. The updater
+use the two most recent season objects: NHLe per 84 games for skaters and GSAA/60
+for goalies. Missing statistics are shown as unavailable. The updater
 retains separate league totals in `stats_by_league_2026_27` and selects the
 league with the most games for `stats_2026_27`, preferring the configured league
 in a tie. Stats from multiple teams in the same league are combined.
 
 The pool overview searches names and teams and combines league, position, and
-draft-year filters. Select a position or draft year again to clear it. Goalies
+draft-year filters, including a WJC roster option. Select a position or draft year again to clear it. Goalies
 are separated from skaters and ranked by GSAA/60; unavailable values are unranked.
 
 Select a player's name to open a shareable profile with available player details
@@ -75,7 +75,9 @@ following season, and D-1 is the preceding season. Click a chart point (or focus
 it and press Enter or Space) to highlight only that season and league's stat row.
 Number labels are not clickable.
 Select a stat row, or its season button, to highlight the matching chart point.
-Rows without a calculable trajectory value are not selectable.
+On mobile, season rows expand to show their remaining statistics, including rows
+without a calculable trajectory value. Multiple rows can stay open; selecting
+a chart point or league opens its matching rows and closes the others.
 Beside the graph, the league table shows this player's games-weighted NHLe across
 all available seasons: `(total points / total games) × league factor × 84`.
 It includes both primary and secondary league lines with calculable NHLe and
@@ -129,9 +131,10 @@ These sources use different methodologies and older factors may not reflect
 current league strength. USports and ambiguous league combinations cannot be
 assigned an NHLe until an appropriate factor and unambiguous stat line are available.
 
-The year-over-year chart and top risers/regressors compare each season's NHLe,
-using the league factor for that season. Only skaters with a calculable NHLe in
-both seasons are included. Goalie save-percentage comparisons remain separate.
+The year-over-year view and top risers/regressors compare each season's NHLe,
+using the league factor for that season. Goalies are compared separately using
+GSAA/60. Only players with calculable values in both seasons are included.
+Desktop charts and mobile lists rank each group by change.
 
 ## Daily deployment
 
@@ -154,4 +157,6 @@ The roster is manually maintained. The config's existing eligibility criteria
 and exclusions do not automatically enforce the age-or-games-played rule.
 Injury status is also maintained in the config: set a player's `status` to
 `IR`, `LTIR`, or `Injured` to show the injury tag, and update it when they return.
+Set `wjc_roster` to `true` for confirmed World Junior Championship roster members;
+remove or update it when the roster changes.
 Regenerate `latest.json` after changing the config.

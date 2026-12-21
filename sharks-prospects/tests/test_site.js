@@ -10,12 +10,13 @@ const profile = { innerHTML: "" };
 const search = { value: "" };
 const overview = { innerHTML: "" };
 const overviewResults = { innerHTML: "" };
+const progress = { innerHTML: "" };
 const context = vm.createContext({
-  document: { querySelector: (selector) => selector === "#search" ? search : selector === "#overview-content" ? overview : selector === "#overview-results" ? overviewResults : profile },
+  document: { querySelector: (selector) => selector === "#search" ? search : selector === "#overview-content" ? overview : selector === "#overview-results" ? overviewResults : selector === "#progress" ? progress : profile },
 });
 vm.runInContext(`${script}
   globalThis.site = {
-    positionGroups, playerName, renderOverview, renderProfile, selectTrajectorySeason, selectTrajectoryLeague, previewTrajectorySeason, updateTrajectoryConnections, updateTrajectoryPointOrder, nhleForStats, gsaaPer60,
+    positionGroups, playerName, renderOverview, renderProgress, renderProfile, selectTrajectorySeason, selectTrajectoryLeague, selectMobileSeason, highlightTrajectorySeason, previewTrajectorySeason, updateTrajectoryConnections, updateTrajectoryPointOrder, nhleForStats, gsaaPer60,
     setLeagueSavePercentages(value) { leagueSavePercentages = value; },
     setOverviewFilters(league, position, year) { leaderLeague = league; leaderPosition = position; leaderYear = year; },
     setPlayers(value) { players = value; currentSeason = "stats_2026_27"; }
@@ -37,6 +38,13 @@ test("position groups include both eligible positions without treating C/F as a 
   assert.deepEqual(groups("RHD"), ["D"]);
   assert.deepEqual(groups("LHD"), ["D"]);
   assert.deepEqual(groups("G"), ["G"]);
+});
+
+test("WJC tags require an explicit roster flag", () => {
+  assert.match(site.playerName({ name: "Roster", wjc_roster: true }), /class="wjc-tag">WJC/);
+  assert.doesNotMatch(site.playerName({ name: "Camp", notes: "WJC camp" }), /class="wjc-tag"/);
+  site.renderProfile({ name: "Roster", position: "C", wjc_roster: true });
+  assert.match(profile.innerHTML, /Roster <span class="wjc-tag">WJC<\/span>/);
 });
 
 test("overview combines search, league, position and draft-year filters", () => {
@@ -102,6 +110,72 @@ test("league changes update results and desktop selection without replacing cont
   assert.match(overviewResults.innerHTML, />AHL player<\/a>/);
   assert.doesNotMatch(overviewResults.innerHTML, />NHL player<\/a>/);
   assert.deepEqual(buttons.map((button) => button["aria-pressed"]), ["false", "true", "false"]);
+});
+
+test("WJC roster filter combines with existing filters without matching camp invitees", () => {
+  site.setPlayers([
+    { name: "Roster center", position: "C", wjc_roster: true, draft: { year: 2026 }, stats_2026_27: { league: "NCAA", gp: 10, pts: 5 } },
+    { name: "Roster defense", position: "D", wjc_roster: true, draft: { year: 2026 }, stats_2026_27: { league: "WHL", gp: 10, pts: 5 } },
+    { name: "Camp center", position: "C", notes: "WJC camp", draft: { year: 2026 }, stats_2026_27: { league: "NCAA", gp: 10, pts: 5 } },
+  ]);
+  search.value = "";
+  site.setOverviewFilters("@wjc-roster", "C", 2026);
+  site.renderOverview();
+  assert.match(overview.innerHTML, /<option value="@wjc-roster" selected>WJC roster \(2\)<\/option>/);
+  assert.match(overview.innerHTML, /data-league="@wjc-roster" aria-pressed="true"/);
+  assert.match(overview.innerHTML, /Showing 1 of 3 prospects/);
+  assert.match(overview.innerHTML, />Roster center<\/a>/);
+  assert.doesNotMatch(overview.innerHTML, />Roster defense<\/a>|>Camp center<\/a>/);
+});
+
+test("progress ranks skaters and goalies by change and uses comparable GSAA/60 values", () => {
+  const goalie = (name, oldGoals, newGoals, league = "AHL") => ({
+    name, position: "G",
+    stats_2025_26: { league, gp: 10, sa: 100, ga: oldGoals, toi: "600:00" },
+    stats_2026_27: { league, gp: 10, sa: 100, ga: newGoals, toi: "600:00" },
+  });
+  const skater = (name, oldPoints, newPoints) => ({
+    name, position: "C",
+    stats_2025_26: { league: "NHL", gp: 20, pts: oldPoints },
+    stats_2026_27: { league: "NHL", gp: 20, pts: newPoints },
+  });
+  site.setLeagueSavePercentages({ "2025_26": { AHL: 0.9 }, "2026_27": { AHL: 0.9 } });
+  site.setPlayers([goalie("Declining goalie", 8, 13), skater("Declining skater", 10, 5),
+    goalie("Improving goalie", 13, 8), skater("Improving skater", 5, 10), goalie("Missing average", 8, 13, "NHL")]);
+  site.renderProgress();
+  const [skaterSection, goalieSection] = progress.innerHTML.split('<div class="goalie-progress">');
+  const skaterList = skaterSection.split('class="progress-list"')[1];
+  const goalieList = goalieSection.split('class="progress-list"')[1];
+  assert.match(skaterSection, /Skater progress chart/);
+  assert.match(skaterList, /aria-label="Skaters ranked by change"/);
+  assert.ok(skaterList.indexOf(">Improving skater</a>") < skaterList.indexOf(">Declining skater</a>"));
+  assert.match(skaterList, /NHL → NHL/);
+  assert.match(skaterList, />21\.0<\/span><span class="stat-label">2025–26/);
+  assert.match(skaterList, />42\.0<\/span><span class="stat-label">2026–27/);
+  assert.match(skaterList, />\+21\.0<\/span><span class="stat-label">Change/);
+  assert.match(goalieSection, /Goalie progress chart/);
+  assert.match(goalieSection, /2025–26 -0\.30, 2026–27 0\.20 GSAA\/60, change \+0\.50/);
+  assert.match(goalieSection, /2025–26 0\.20, 2026–27 -0\.30 GSAA\/60, change −0\.50/);
+  assert.match(goalieSection, /class="chart-tick"[^>]*>-\d/);
+  for (const [, position] of goalieSection.matchAll(/class="plot-dot(?: previous)?" style="left:([\d.]+)%"/g)) {
+    assert.ok(Number(position) >= 0 && Number(position) <= 100);
+  }
+  assert.match(goalieList, /aria-label="Goalies ranked by change"/);
+  assert.ok(goalieList.indexOf(">Improving goalie</a>") < goalieList.indexOf(">Declining goalie</a>"));
+  assert.match(goalieList, /AHL → AHL/);
+  assert.match(goalieList, />-0\.30<\/span><span class="stat-label">2025–26/);
+  assert.match(goalieList, />0\.20<\/span><span class="stat-label">2026–27/);
+  assert.match(goalieList, />\+0\.50<\/span><span class="stat-label">Change/);
+  assert.doesNotMatch(goalieSection, /Missing average|save percentage|SV%|NaN|Infinity/);
+  site.setPlayers([goalie("Zero goalie", 10, 10)]);
+  site.renderProgress();
+  assert.match(progress.innerHTML, /0\.00 GSAA\/60, change 0\.00/);
+  assert.doesNotMatch(progress.innerHTML, /NaN|Infinity|-0\.00/);
+  site.setPlayers([goalie("Negative goalie", 15, 13)]);
+  site.renderProgress();
+  assert.match(progress.innerHTML, /-0\.50, 2026–27 -0\.30 GSAA\/60/);
+  assert.doesNotMatch(progress.innerHTML, /NaN|Infinity/);
+  site.setLeagueSavePercentages({});
 });
 
 test("GSAA/60 uses exact counts and season-specific averages and ranks goalies separately", () => {
@@ -507,6 +581,28 @@ test("point selection highlights only the selected season and league", () => {
   point.dataset = rows[0].dataset;
   site.selectTrajectorySeason({ type: "keydown", key: "Enter", target: { closest: () => point }, preventDefault: () => {} });
   assert.deepEqual(rows.map((row) => row.selected), [true, false, false]);
+});
+
+test("mobile seasons can stay open together and plot selection closes unrelated rows", () => {
+  const rows = [
+    { dataset: { season: "stats_2024_25", league: "AHL", selectable: "true" }, open: false },
+    { dataset: { season: "stats_2025_26", league: "Unknown", selectable: "false" }, open: false },
+    { dataset: { season: "stats_2026_27", league: "NHL", selectable: "true" }, open: false },
+  ];
+  const points = [rows[0], rows[2]].map((row) => ({
+    dataset: row.dataset, setAttribute(_, value) { this.pressed = value; }, getAttribute() { return this.pressed; },
+  }));
+  profile.querySelectorAll = (selector) => selector === ".trajectory-season" ? points : selector === ".mobile-season" ? rows : [];
+  const open = (row) => site.selectMobileSeason({ target: { closest: () => ({ parentElement: row }) }, preventDefault() {} });
+  open(rows[0]);
+  open(rows[1]);
+  open(rows[2]);
+  assert.deepEqual(rows.map((row) => row.open), [true, true, true]);
+  assert.deepEqual(points.map((point) => point.pressed), ["false", "true"]);
+  site.highlightTrajectorySeason("stats_2024_25", "AHL");
+  assert.deepEqual(rows.map((row) => row.open), [true, false, false]);
+  site.highlightTrajectorySeason(null, "NHL");
+  assert.deepEqual(rows.map((row) => row.open), [false, false, true]);
 });
 
 test("clicking a point label or group does not select a season", () => {
