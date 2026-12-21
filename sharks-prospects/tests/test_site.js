@@ -256,7 +256,7 @@ test("trajectory omits unavailable edge years while retaining internal gaps for 
 test("profile links and skater tables show each available season and league", () => {
   const player = {
     id: "test-player", name: "Test <Player>", position: "C",
-    stats_2025_26: { league: "WHL", team: "Old team", gp: 20, g: 4, a: 6, pts: 10 },
+    stats_2025_26: { league: "WHL", team: "Old team", gp: 20, g: 4, a: 6, pts: 10, pim: 8, plus_minus: -3 },
     stats_2026_27: { league: "AHL", team: "Primary", gp: 10, g: 2, a: 3, pts: 5 },
     stats_by_league_2026_27: {
       AHL: { team: "Primary", gp: 10, g: 2, a: 3, pts: 5 },
@@ -274,6 +274,10 @@ test("profile links and skater tables show each available season and league", ()
   assert.match(profile.innerHTML, /Primary/);
   assert.match(profile.innerHTML, /Other/);
   assert.match(profile.innerHTML, /<td>—<\/td>/);
+  const mobile = profile.innerHTML.split('<div class="mobile-season-stats">')[1].split("</div>")[0];
+  assert.deepEqual([...mobile.matchAll(/<strong>([^<]+)<\/strong>([^<]+)/g)].map((match) => [match[1], match[2]]),
+    [["Team", "Old team"], ["GP", "20"], ["+/−", "-3"], ["PTS", "10"], ["G", "4"], ["A", "6"], ["PIM", "8"]]);
+  assert.match(statsTable, /<td>20<\/td><td>4<\/td><td>6<\/td><td>10<\/td><td>8<\/td><td>-3<\/td>/);
 });
 
 test("undrafted prospects show their draft-eligible year beside their name", () => {
@@ -298,6 +302,9 @@ test("goalie profiles show goalie statistics and missing values", () => {
   assert.match(profile.innerHTML, /<td>\.919<\/td>/);
   assert.match(profile.innerHTML, /<td>—<\/td>/);
   assert.doesNotMatch(profile.innerHTML, /<th scope="col">NHLe<\/th>/);
+  const mobile = profile.innerHTML.split('<div class="mobile-season-stats">')[1].split("</div>")[0];
+  assert.deepEqual([...mobile.matchAll(/<strong>([^<]+)<\/strong>/g)].map((match) => match[1]),
+    ["Team", "GP", "W", "L", "OT", "GAA", "SV%", "SO"]);
   assert.match(profile.innerHTML, /No calculable GSAA\/60 is available/);
   assert.doesNotMatch(profile.innerHTML, /<svg/);
 });

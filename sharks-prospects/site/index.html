@@ -206,13 +206,15 @@
       .stats-table-wrap { display: none; }
       .mobile-season-list { display: block; margin-top: 16px; }
       .mobile-season { border-bottom: 1px solid var(--border); }
-      .mobile-season summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 10px 0; cursor: pointer; list-style: none; font-size: 13px; }
+      .mobile-season[open] { background: var(--teal-soft); }
+      .mobile-season summary { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 10px 8px; cursor: pointer; list-style: none; font-size: 13px; }
+      .mobile-season summary > span:nth-child(2) { overflow-wrap: anywhere; }
       .mobile-season summary::-webkit-details-marker { display: none; }
       .mobile-season summary::after { content: "+"; color: var(--teal); font-weight: 700; }
       .mobile-season[open] summary::after { content: "-"; }
       .mobile-season summary:focus-visible { outline: 3px solid #e6a749; outline-offset: 3px; }
       .mobile-season[open] summary { color: var(--teal); font-weight: 700; }
-      .mobile-season-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 8px; padding: 0 0 12px; }
+      .mobile-season-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 8px; padding: 0 8px 12px; }
       .mobile-season-stat { min-width: 0; overflow-wrap: anywhere; font-size: 12px; }
       .mobile-season-stat strong { display: block; color: var(--muted); font-size: 11px; }
     }
@@ -613,7 +615,8 @@
           const leagueName = league || stats.league || "";
           const desktop = `<tr data-season="${escapeHtml(season)}" data-league="${escapeHtml(leagueName)}"${metric ? ' data-selectable="true"' : ""}><td>${metric ? `<button type="button" class="season-select" aria-pressed="false" aria-label="${escapeHtml(`Highlight ${seasonLabel(season)} ${league} ${goalie ? "GSAA/60" : "NHLe"} point`)}">${escapeHtml(seasonLabel(season))}</button>` : escapeHtml(seasonLabel(season))}</td><td>${escapeHtml(stats.team || "—")}</td><td>${escapeHtml(league || stats.league || "—")}</td>${values.map((value) => `<td>${value}</td>`).join("")}</tr>`;
           const labels = goalie ? ["GP", "W", "L", "OT", "GAA", "SV%", "SO"] : ["GP", "G", "A", "PTS", "PIM", "+/−"];
-          const mobile = `<details class="mobile-season" data-season="${escapeHtml(season)}" data-league="${escapeHtml(leagueName)}" data-selectable="${Boolean(metric)}"><summary><span>${escapeHtml(seasonLabel(season))}</span><span>${escapeHtml(leagueName || "—")}</span><span>${values.at(-1)} ${goalie ? "GSAA/60" : "NHLe"}</span></summary><div class="mobile-season-stats"><span class="mobile-season-stat"><strong>Team</strong>${escapeHtml(stats.team || "—")}</span>${labels.map((label, index) => `<span class="mobile-season-stat"><strong>${label}</strong>${values[index]}</span>`).join("")}</div></details>`;
+          const mobileOrder = goalie ? [0, 1, 2, 3, 4, 5, 6] : [0, 5, 3, 1, 2, 4];
+          const mobile = `<details class="mobile-season" data-season="${escapeHtml(season)}" data-league="${escapeHtml(leagueName)}" data-selectable="${Boolean(metric)}"><summary><span>${escapeHtml(seasonLabel(season))}</span><span>${escapeHtml(leagueName || "—")}</span><span>${values.at(-1)} ${goalie ? "GSAA/60" : "NHLe"}</span></summary><div class="mobile-season-stats"><span class="mobile-season-stat"><strong>Team</strong>${escapeHtml(stats.team || "—")}</span>${mobileOrder.map((index) => `<span class="mobile-season-stat"><strong>${labels[index]}</strong>${values[index]}</span>`).join("")}</div></details>`;
           return {desktop, mobile};
         });
       });
