@@ -17,7 +17,9 @@ icon or an old version, delete it, reload the page in Safari, and add it again.
 
 The JSON must contain a `prospects` array and may include `updated_at_utc`. Prospect
 records use `name`, `team`, `league`, `position`, and season league maps such as
-`stats_by_league_2026_27`. Skater statistics use `gp`, `g`, `a`, and `pts`; goalies can use
+`stats_by_league_2026_27`. Playoff and tournament totals are stored separately as
+`playoff_stats_by_league_2026_27`, with provenance in
+`playoff_stats_sources_by_league`. Skater statistics use `gp`, `g`, `a`, and `pts`; goalies can use
 `gp`, `w`, `gaa`, and `sv_pct` (a decimal or percentage). Year-over-year comparisons
 use the two most recent seasons: NHLe per 84 games for skaters and GSAA/60
 for goalies. Missing statistics are shown as unavailable. The updater
@@ -30,12 +32,34 @@ draft-year filters, including a WJC roster option. Select a position or draft ye
 are separated from skaters and ranked by GSAA/60; unavailable values are unranked.
 
 Select a player's name to open a shareable profile with available player details
-and season-by-season league statistics, oldest first. Profiles graph NHLe for
+and season-by-season league statistics, oldest first. The profile's slider switches
+between regular-season and playoff/tournament statistics, including historical
+seasons. For drafted players, playoff history starts at D-1, the season ending
+one year before their draft: a 2026 draftee keeps 2024–25 onward. Earlier youth
+playoff seasons are excluded from every source, without trimming regular-season
+history. Players without a known draft year retain all available playoff seasons.
+Playoff view replaces the stat rows, NHLe trajectory and games-weighted
+league averages together, using the same NHLe factors and 84-game calculation.
+WJC-20 appears as a separate tournament row in playoff view; it has no supported
+NHLe factor and is not plotted. The selected view is shareable through
+`#player=PLAYER_ID&view=playoffs` and is retained during chart interactions.
+No regular-season stats are substituted when postseason data is missing.
+Goalie playoff GSAA/60, trajectories and time-weighted league averages use
+playoff shots/goals against and ice time, compared with that league's
+regular-season average SV% for the same season. Missing matching averages or
+required counts/time leave GSAA/60 unavailable; averages from other leagues or
+seasons are not substituted.
+The dashboard, weekly changes and year-over-year comparison remain regular-season only.
+Profiles graph NHLe for
 skaters and GSAA/60 for goalies, using each season's primary league. If that
 league has no calculable value, the calculable league with the most games becomes
 that season's main trajectory point (ties use the first listed league). Missing
-seasons between plotted points leave gaps; unavailable years before the first or
-after the last point are omitted from the chart, but remain in season statistics.
+seasons between plotted points leave gaps. In regular-season view, unavailable
+years before the first or after the last point are omitted from the chart, but
+remain in season statistics. Playoff view retains that regular-season year range,
+even with fewer or no calculable playoff points, and expands it only for calculable
+playoff points outside those bounds. Regular-season points and averages are never
+included in the playoff chart.
 Each league has a consistent color across
 profiles, shared by its primary and secondary dots and its color tag in the
 NHLe by league table. Main connections blend the endpoint colors when leagues change.
@@ -90,8 +114,15 @@ the chart shows calendar seasons instead. Profiles show only
 seasons and statistics present in the JSON; missing values are marked with a dash.
 Add historical seasons to a prospect's configuration as `baseline_YYYY_YY`
 objects or lists of league records (for example, `baseline_2024_25`). The updater
-includes all configured seasons in the site JSON but does not automatically fetch
-historical data. The separate year-over-year dashboard continues to compare only
+includes all configured regular seasons in the site JSON; historical regular
+seasons continue to use configuration. Historical playoffs and WJC-20 are fetched
+automatically where the player feeds provide them. To supply a missing postseason
+line, add a league map such as `playoff_stats_by_league_2025_26` to the player's
+configuration, and label it in `playoff_stats_sources_by_league` with the season,
+league, and `{"type": "snapshot", "as_of": "YYYY-MM-DD"}`. These snapshots survive
+refreshes when the feed omits that season/league; a matching live line replaces
+the snapshot in the published data when available.
+The separate year-over-year dashboard continues to compare only
 the two most recent seasons in the dataset. The prospect-pool
 position filter groups centers, wings, defensemen, and goalies; players listed
 at multiple positions appear in each applicable group.
@@ -110,7 +141,10 @@ Goalies, zero-game lines and leagues without a listed factor have no NHLe;
 they still appear in the full prospect list.
 
 Goalie GSAA/60 is `(shots against × (1 − league SV%) − goals against) × 3600 /
-seconds played`. The updater calculates current NCAA D-I league SV% from
+seconds played`. Both regular-season and playoff views use the same season's
+regular-season league SV% as the benchmark, with the goalie counts and time from
+the selected view. Exact shots and goals against are used rather than the
+rounded displayed player SV%. The updater calculates current NCAA D-I league SV% from
 [College Hockey Inc. team totals](https://collegehockeyinc.com/conferences/national/)
 and OHL/ECHL league SV% from HockeyTech goalie totals, counting traded goalies'
 team lines once and excluding teams outside the league. NCAA team totals include
@@ -165,12 +199,33 @@ that push. A rejected push fails the deployment rather than losing the baseline.
 In repository Settings > Pages, select **GitHub Actions** as the source, then
 commit and push the workflow, updater, site, and populated prospect configuration.
 The updater fetches NHL statistics for players with an NHL `player_id` in their
-`feeds`, and AHL, OHL, WHL and ECHL statistics through SportsDataverse. Secondary
+`feeds`, and AHL, OHL, WHL and ECHL statistics through SportsDataverse.
+SportsDataverse player payloads supply both current regular-season and all
+available historical/current playoff lines, including Calder Cup, CHL and Kelly
+Cup playoffs. Single-year playoff names such as `2026 Calder Cup Playoffs` belong
+to the `2025_26` season. NHL landing payloads provide playoff `seasonTotals`
+(`gameTypeId == 3`) and WJC-20 tournament totals without a separate stats request.
+When both APIs supply the same league's playoff totals, SportsDataverse takes
+precedence; the lines are not added twice.
+Secondary
 league feeds use the team in the configured fallback record; when a player ID is
-absent, the updater matches the player on that team's roster. If a feed cannot
+absent, the updater matches the player on that team's roster. A known
+SportsDataverse player ID can still supply stats without a secondary-team snapshot.
+If a feed cannot
 be matched or is unavailable, the updater logs a warning and uses the dated
 snapshot, which can be stale. When an NHL player ID is missing, the updater
-attempts to resolve it from Sharks draft picks and the current roster. NCAA
+attempts to resolve it from Sharks draft picks, the current roster and the NHL
+prospects roster, then falls back to NHL player search for unresolved names.
+Search requires a unique full-name match associated with the Sharks; it does not
+accept the first search result or a surname-only match. Matching accommodates
+nicknames, accents, punctuation, and the Egor/Yegor and -sky/-skiy variants.
+This includes non-NHL prospects so their WJC-20 and playoff totals can be collected,
+even when the draft endpoint omits `playerId`. Supplemental NHL lookups do not
+replace those players' configured regular-season feeds.
+Unavailable or unresolvable feeds leave postseason data unavailable, not zero.
+An NHL ID or WJC roster flag does not guarantee a WJC-20 stat row; missing
+tournament rows are not synthesized from roster membership or WJC-18 appearances.
+NCAA
 statistics are fetched from College Hockey News team tables using each feed's
 `team_slug`; unmatched players and unavailable pages keep their configured
 snapshots. KHL, Liiga, MHL, and USports continue to use configured snapshots.

@@ -16,6 +16,7 @@ from sportsdataverse.errors import SportsDataverseError
 from sportsdataverse.hockeytech import hockeytech_api, resolve_season_id
 
 NHL_API = "https://api-web.nhle.com/v1"
+NHL_PLAYER_SEARCH = "https://search.d3.nhle.com/api/v1/search/player"
 CHN_STATS_INDEX = "https://www.collegehockeynews.com/stats/"
 HTTP_HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; SharksProspectTracker/1.0)",
@@ -74,6 +75,37 @@ def name_keys(value: str) -> set[str]:
     return {key for variant in variants if (key := normalized(variant))}
 
 
+def nhl_name_keys(value: str) -> set[str]:
+    return {
+        re.sub(r"skiy$", "sky", re.sub(r"^(?:ye|e)gor", "egor", key))
+        for key in name_keys(value)
+    }
+
+
+def search_nhl_id(player: dict) -> int | None:
+    response = requests.get(
+        NHL_PLAYER_SEARCH,
+        params={"culture": "en-us", "limit": 100, "q": player["name"].split()[-1]},
+        timeout=15,
+    )
+    response.raise_for_status()
+    rows = response.json()
+    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+        raise ValueError("NHL player search returned an invalid player list")
+    keys = nhl_name_keys(player["name"])
+    candidates = {
+        int(row["playerId"]) for row in rows
+        if row.get("playerId")
+        and (row.get("teamAbbrev") or row.get("lastTeamAbbrev")) == "SJS"
+        and keys.intersection(nhl_name_keys(row.get("name") or ""))
+    }
+    if len(candidates) == 1:
+        return candidates.pop()
+    logging.warning("%s: NHL player search %s", player["name"],
+                    "was ambiguous" if candidates else "found no matching Sharks player")
+    return None
+
+
 def parse_int(value, default=0):
     try:
         return int(float(value)) if value not in (None, "") else default
@@ -130,8 +162,8 @@ def normalize_stat_time(stats, player_name):
 def build_nhl_id_lookup(prospects: list[dict]) -> dict[str, set[int]]:
     missing = [
         player for player in prospects
-        if any(feed.get("provider") == "nhl" and not feed.get("player_id")
-               for feed in player.get("feeds", []))
+        if not any(feed.get("provider") == "nhl" and feed.get("player_id")
+                   for feed in player.get("feeds", []))
     ]
     years = sorted({
         int(player["draft"]["year"]) for player in missing
@@ -142,7 +174,7 @@ def build_nhl_id_lookup(prospects: list[dict]) -> dict[str, set[int]]:
     def add(first: str, last: str, player_id) -> None:
         if not player_id or not (first or last):
             return
-        for key in name_keys(f"{first} {last}"):
+        for key in nhl_name_keys(f"{first} {last}"):
             lookup.setdefault(key, set()).add(int(player_id))
 
     for year in years:
@@ -160,25 +192,39 @@ def build_nhl_id_lookup(prospects: list[dict]) -> dict[str, set[int]]:
             logging.warning("NHL draft ID lookup failed for %s: %s", year, exc)
         time.sleep(REQUEST_DELAY)
 
-    try:
-        response = requests.get(f"{NHL_API}/roster/SJS/current", timeout=15)
-        response.raise_for_status()
-        roster = response.json()
-        for group in ("forwards", "defensemen", "goalies"):
-            for player in roster.get(group, []):
-                add(
-                    player.get("firstName", {}).get("default", ""),
-                    player.get("lastName", {}).get("default", ""),
-                    player.get("id"),
-                )
-    except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
-        logging.warning("NHL roster ID lookup failed: %s", exc)
+    for endpoint in ("roster/SJS/current", "prospects/SJS"):
+        try:
+            response = requests.get(f"{NHL_API}/{endpoint}", timeout=15)
+            response.raise_for_status()
+            roster = response.json()
+            for group in ("forwards", "defensemen", "goalies"):
+                for player in roster.get(group, []):
+                    add(
+                        player.get("firstName", {}).get("default", ""),
+                        player.get("lastName", {}).get("default", ""),
+                        player.get("id"),
+                    )
+        except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+            logging.warning("NHL %s ID lookup failed: %s", endpoint, exc)
+        time.sleep(REQUEST_DELAY)
+    for player in missing:
+        if resolve_nhl_id(player, lookup) is not None:
+            continue
+        try:
+            player_id = search_nhl_id(player)
+            if player_id is not None:
+                for key in nhl_name_keys(player["name"]):
+                    lookup.setdefault(key, set()).add(player_id)
+                logging.info("%s: resolved NHL player ID %s using player search", player["name"], player_id)
+        except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+            logging.warning("%s: NHL player search failed: %s", player["name"], exc)
+        time.sleep(REQUEST_DELAY)
     return lookup
 
 
 def resolve_nhl_id(player: dict, lookup: dict[str, set[int]]) -> int | None:
     candidates = set()
-    for key in name_keys(player["name"]):
+    for key in nhl_name_keys(player["name"]):
         candidates.update(lookup.get(key, set()))
     if len(candidates) == 1:
         return candidates.pop()
@@ -330,14 +376,39 @@ def hockey_roster(league: str, team_id: int, end_year: int) -> list:
     ).to_dicts()
 
 
-def fetch_hockey_stats(player: dict, feed: dict, start_year: int) -> dict:
+def combine_live_stats(lines: list[dict]) -> dict:
+    if len(lines) == 1:
+        return dict(lines[0])
+    stats = {}
+    for field in ("gp", "g", "a", "pts", "plus_minus", "pim", "w", "l", "ot",
+                  "so", "ga", "sa", "saves", "toi_minutes"):
+        values = [line.get(field) for line in lines]
+        if all(isinstance(value, (int, float)) and not isinstance(value, bool) for value in values):
+            stats[field] = sum(values)
+    if stats.get("toi_minutes", 0) > 0 and "ga" in stats:
+        stats["gaa"] = stats["ga"] * 60 / stats["toi_minutes"]
+    if stats.get("sa", 0) > 0:
+        saves = stats.get("saves")
+        if saves is None and "ga" in stats:
+            saves = stats["sa"] - stats["ga"]
+        if saves is not None:
+            stats["sv_pct"] = saves / stats["sa"]
+    teams = list(dict.fromkeys(line["team"] for line in lines if line.get("team")))
+    if teams:
+        stats["team"] = " / ".join(teams)
+    return stats
+
+
+def fetch_hockey_stats(player: dict, feed: dict, start_year: int) -> tuple[dict, dict]:
     league = feed["league"].lower()
-    teams = [team for team in hockey_teams(league, start_year + 1)
-             if normalized(team.get("team_name") or "") == normalized(player["team"])]
-    if len(teams) != 1:
-        raise ValueError(f"could not uniquely match team {player['team']!r} in {league.upper()}")
-    team_id = teams[0]["team_id"]
     player_id = feed.get("player_id")
+    team_id = None
+    if player.get("team") or not player_id:
+        teams = [team for team in hockey_teams(league, start_year + 1)
+                 if normalized(team.get("team_name") or "") == normalized(player.get("team") or "")]
+        if len(teams) != 1:
+            raise ValueError(f"could not uniquely match team {player.get('team')!r} in {league.upper()}")
+        team_id = teams[0]["team_id"]
     if not player_id:
         player_keys = name_keys(player["name"])
         matches = [row for row in hockey_roster(league, team_id, start_year + 1)
@@ -350,12 +421,20 @@ def fetch_hockey_stats(player: dict, feed: dict, start_year: int) -> dict:
     module = import_module(f"sportsdataverse.hockey.{league}")
     rows = getattr(module, f"{league}_player_stats")(player_id=player_id).to_dicts()
     season_pattern = rf"^{start_year}\s*-\s*{str(start_year + 1)[-2:]}\b"
-    matches = [row for row in rows if re.match(season_pattern, str(row.get("season_name", "")))
-               and row.get("stat_type") == "regular" and row.get("team_id") is not None]
-    if not matches or not any(row.get("team_id") == team_id for row in matches):
-        raise ValueError("could not match current team and regular season stats")
-    if len({row["team_id"] for row in matches}) != len(matches):
-        raise ValueError("duplicate team lines in regular season stats")
+    groups = {}
+    for row in rows:
+        if row.get("team_id") is None:
+            continue
+        name = str(row.get("season_name", ""))
+        if row.get("stat_type") == "regular" and re.match(season_pattern, name):
+            groups.setdefault(("regular", start_year), []).append(row)
+        elif row.get("stat_type") == "playoff":
+            match = re.match(r"^(\d{4})(?:\s*-\s*(\d{2}|\d{4})\b)?", name)
+            if not match:
+                logging.warning("%s: unrecognized playoff season %r", player["name"], name)
+                continue
+            year = int(match.group(1)) - (0 if match.group(2) else 1)
+            groups.setdefault(("playoff", year), []).append(row)
     fields = {
         "gp": "games_played", "g": "goals", "a": "assists", "pts": "points",
         "plus_minus": "plus_minus", "pim": "penalty_minutes", "w": "wins",
@@ -363,28 +442,38 @@ def fetch_hockey_stats(player: dict, feed: dict, start_year: int) -> dict:
         "ga": "goals_against", "sa": "shots_against", "saves": "saves",
         "toi_seconds": "seconds_played", "l": "losses", "ot": "ot", "so": "shutouts",
     }
-    stats = {}
-    for target, source in fields.items():
-        values = [row.get(source) for row in matches]
-        if all(value is not None and value != "" for value in values):
-            if target not in ("gaa", "sv_pct"):
-                stats[target] = sum(int(value) for value in values)
-            elif len(matches) == 1:
-                stats[target] = float(values[0])
-    if len(matches) > 1:
-        for target, numerator, denominator, scale in (
-            ("gaa", "goals_against", "seconds_played", 3600),
-            ("sv_pct", "saves", "shots_against", 1),
-        ):
-            numerators = [row.get(numerator) for row in matches]
-            denominators = [row.get(denominator) for row in matches]
-            if all(value is not None and value != "" for value in numerators + denominators):
-                total = sum(float(value) for value in denominators)
-                if total > 0:
-                    stats[target] = sum(float(value) for value in numerators) / total * scale
-    if "gp" not in stats:
-        raise ValueError("current season statistics have no games played")
-    return stats
+    regular, playoffs = {}, {}
+    for (kind, year), matches in groups.items():
+        if len({row["team_id"] for row in matches}) != len(matches):
+            logging.warning("%s: duplicate team lines in %s %s stats", player["name"], year, kind)
+            continue
+        if kind == "regular" and team_id is not None and not any(row["team_id"] == team_id for row in matches):
+            logging.warning("%s: could not match current team in regular season stats", player["name"])
+            continue
+        lines = []
+        try:
+            for row in matches:
+                line = {
+                    target: float(row[source]) if target in ("gaa", "sv_pct") else int(row[source])
+                    for target, source in fields.items() if row.get(source) not in (None, "")
+                }
+                if (kind == "playoff" or team_id is None) and row.get("team_name"):
+                    line["team"] = row["team_name"]
+                lines.append(normalize_stat_time(line, player["name"]))
+        except (ValueError, TypeError) as exc:
+            logging.warning("%s: invalid %s %s stats: %s", player["name"], year, kind, exc)
+            continue
+        stats = combine_live_stats(lines)
+        if "gp" not in stats:
+            logging.warning("%s: %s %s stats have no games played", player["name"], year, kind)
+            continue
+        if kind == "regular":
+            regular = stats
+        else:
+            playoffs[f"{year}_{str(year + 1)[-2:]}"] = {feed["league"]: stats}
+    if not regular and not playoffs:
+        raise ValueError("could not match regular season or playoff stats")
+    return regular, playoffs
 
 
 def fetch_ncaa_league_save_percentage(end_year: int) -> float:
@@ -451,22 +540,63 @@ def fetch_hockey_league_save_percentage(league: str, end_year: int) -> float:
     return 1 - goals / shots
 
 
-def fetch_nhl_player_stats(nhl_id: int) -> tuple[str, dict]:
+def fetch_nhl_player_stats(nhl_id: int) -> tuple[str | None, dict, dict]:
     response = requests.get(f"{NHL_API}/player/{nhl_id}/landing", timeout=15)
     response.raise_for_status()
-    featured = response.json()["featuredStats"]
-    season = str(featured["season"])
-    if not re.fullmatch(r"\d{8}", season):
-        raise ValueError(f"Invalid NHL season: {season}")
-    stats = featured["regularSeason"]["subSeason"]
+    payload = response.json()
     fields = {
         "gp": "gamesPlayed", "g": "goals", "a": "assists", "pts": "points",
         "plus_minus": "plusMinus", "pim": "pim", "w": "wins",
         "gaa": "goalsAgainstAvg", "sv_pct": "savePctg",
+        "ga": "goalsAgainst", "sa": "shotsAgainst", "saves": "saves",
+        "l": "losses", "ot": "otLosses", "so": "shutouts",
     }
-    return f"{season[:4]}_{season[6:]}", {
-        target: stats[source] for target, source in fields.items() if source in stats
+    postseason = {}
+    regular = {}
+    seen = set()
+    for row in payload.get("seasonTotals", []):
+        league = row.get("leagueAbbrev")
+        game_type = row.get("gameTypeId")
+        if not league or game_type not in (2, 3):
+            continue
+        if league != "WJC-20" and game_type != 3 and league != "NHL":
+            continue
+        season = str(row["season"])
+        if not re.fullmatch(r"\d{8}", season) or int(season[4:]) != int(season[:4]) + 1:
+            raise ValueError(f"Invalid NHL season: {season}")
+        key = f"{season[:4]}_{season[6:]}"
+        stats = {target: row[source] for target, source in fields.items() if source in row}
+        team = row.get("teamName", {}).get("default")
+        if team:
+            stats["team"] = team
+        if row.get("timeOnIce") not in (None, ""):
+            stats["toi"] = row["timeOnIce"]
+        stats = normalize_stat_time(stats, str(nhl_id))
+        # NHL history can repeat a junior team under both its J20 and U20 names.
+        team_key = normalized(re.sub(r"\b[JU](\d{2})\b", r"U\1", team or "", flags=re.IGNORECASE))
+        signature = (key, league, game_type, team_key,
+                     json.dumps({key: value for key, value in stats.items() if key != "team"}, sort_keys=True))
+        if signature in seen:
+            logging.info("%s: ignoring duplicate %s %s NHL season line", nhl_id, key, league)
+            continue
+        seen.add(signature)
+        target = postseason if game_type == 3 or league == "WJC-20" else regular
+        target.setdefault(key, {}).setdefault(league, []).append(stats)
+    playoffs = {
+        season: {league: combine_live_stats(lines) for league, lines in leagues.items()}
+        for season, leagues in postseason.items()
     }
+    featured = payload.get("featuredStats", {})
+    if featured.get("regularSeason", {}).get("subSeason"):
+        season = str(featured["season"])
+        if not re.fullmatch(r"\d{8}", season):
+            raise ValueError(f"Invalid NHL season: {season}")
+        stats = featured["regularSeason"]["subSeason"]
+        return f"{season[:4]}_{season[6:]}", {
+            target: stats[source] for target, source in fields.items() if source in stats
+        }, playoffs
+    season = max(regular, default=None)
+    return season, combine_live_stats(regular[season]["NHL"]) if season else {}, playoffs
 
 
 def snapshot_for_player(player: dict, rows: list) -> dict | None:
@@ -537,7 +667,24 @@ def build_player(
     today = datetime.now(timezone.utc)
     start_year = today.year if today.month >= 7 else today.year - 1
     current_season = f"{start_year}_{str(start_year + 1)[-2:]}"
-    for feed in player.get("feeds", []):
+    feeds = list(player.get("feeds", []))
+    has_nhl_feed = any(feed.get("provider") == "nhl" for feed in feeds)
+    if not has_nhl_feed:
+        player_id = resolve_nhl_id(player, nhl_ids or {})
+        if player_id:
+            feeds.append({"provider": "nhl", "league": "NHL", "player_id": player_id})
+
+    def publish_playoffs(playoffs, provider):
+        for season, leagues in playoffs.items():
+            by_league = entry.setdefault(f"playoff_stats_by_league_{season}", {})
+            sources = entry.setdefault("playoff_stats_sources_by_league", {}).setdefault(season, {})
+            for league, stats in leagues.items():
+                if provider == "nhl" and sources.get(league, {}).get("type") == "hockeytech":
+                    continue
+                by_league[league] = {**stats, "league": league}
+                sources[league] = {"type": provider}
+
+    for feed in feeds:
         provider, league = feed.get("provider"), feed.get("league")
         if provider == "nhl" and league == "NHL":
             player_id = feed.get("player_id") or resolve_nhl_id(player, nhl_ids or {})
@@ -545,7 +692,10 @@ def build_player(
                 logging.warning("%s: NHL player ID could not be resolved; using configured snapshot if available", player["name"])
                 continue
             try:
-                season, stats = fetch_nhl_player_stats(player_id)
+                season, stats, playoffs = fetch_nhl_player_stats(player_id)
+                publish_playoffs(playoffs, provider)
+                if not has_nhl_feed:
+                    continue
                 if not stats:
                     raise ValueError("NHL response contains no season statistics")
                 if season != current_season:
@@ -572,13 +722,18 @@ def build_player(
         elif provider == "hockeytech" and league in ("AHL", "OHL", "WHL", "ECHL"):
             season = current_season
             lines = player.get(f"fallback_{season}", [])
+            if isinstance(lines, dict):
+                lines = [lines]
             candidates = [line for line in lines if line.get("league") == league and line.get("team")]
             team = player.get("team") if league == player.get("league") else (candidates[-1]["team"] if candidates else None)
-            if not team:
+            if not team and not feed.get("player_id"):
                 logging.warning("%s: %s team missing; using configured snapshot if available", player["name"], league)
                 continue
             try:
-                stats = fetch_hockey_stats({**player, "team": team}, feed, start_year)
+                stats, playoffs = fetch_hockey_stats({**player, "team": team or ""}, feed, start_year)
+                publish_playoffs(playoffs, provider)
+                if not stats:
+                    raise ValueError("current regular season stats unavailable")
             except (requests.RequestException, SportsDataverseError, ValueError, KeyError, TypeError) as exc:
                 logging.warning("%s: %s update failed; using configured snapshot if available: %s",
                                 player["name"], league, exc)
@@ -591,12 +746,22 @@ def build_player(
         by_league[league] = {**({"team": team} if team else {}), **stats, "league": league}
         entry.setdefault("stats_sources_by_league", {}).setdefault(season, {})[league] = {"type": provider}
 
+    draft_year = player.get("draft", {}).get("year")
     for key, stats in list(entry.items()):
-        if re.fullmatch(r"stats_by_league_\d{4}_\d{2}", key):
+        playoff_season = re.fullmatch(r"playoff_stats_by_league_(\d{4})_\d{2}", key)
+        if playoff_season and draft_year is not None and int(playoff_season.group(1)) < int(draft_year) - 2:
+            del entry[key]
+            continue
+        if re.fullmatch(r"(?:playoff_)?stats_by_league_\d{4}_\d{2}", key):
             entry[key] = {
                 league: normalize_stat_time(line, player["name"])
                 for league, line in stats.items()
             }
+    if "playoff_stats_sources_by_league" in entry:
+        entry["playoff_stats_sources_by_league"] = {
+            season: sources for season, sources in entry["playoff_stats_sources_by_league"].items()
+            if f"playoff_stats_by_league_{season}" in entry
+        }
     return entry
 
 
@@ -678,8 +843,11 @@ def main():
         raise ValueError("prospects_config.json must contain a non-empty prospects array")
     prospects = config["prospects"]
     missing_nhl_ids = any(
-        feed.get("provider") == "nhl" and not feed.get("player_id")
-        for player in prospects for feed in player.get("feeds", [])
+        not any(feed.get("provider") == "nhl" and feed.get("player_id")
+                for feed in player.get("feeds", []))
+        and (player.get("draft", {}).get("year")
+             or any(feed.get("provider") == "nhl" for feed in player.get("feeds", [])))
+        for player in prospects
     )
     nhl_ids = build_nhl_id_lookup(prospects) if missing_nhl_ids else {}
     ncaa_cache = NcaaStatsCache()

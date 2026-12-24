@@ -56,7 +56,7 @@
     { "name": "Zack Sharp", "reason": "Traded to EDM (Jul 2026)" },
     { "name": "Jake Furlong", "reason": "Traded to CHI (Jan 2026)" },
     { "name": "Mason Beaupit", "reason": "Draft rights released" },
-    { "name": "William Eklund", "reason": "Graduated (>82 NHL GP) & traded to OTT (Jun 2026)" },
+    { "name": "William Eklund", "reason": "Graduated (>84 NHL GP) & traded to OTT (Jun 2026)" },
     { "name": "Benjamin Gaudreau", "reason": "Draft rights expired (Jun 2023)" },
     { "name": "Gannon Laroque", "reason": "Traded to MTL (Sep 2025); retired Jul 2026" },
     { "name": "Artem Guryev", "reason": "Traded to PHI (Oct 2025)" },
@@ -64,8 +64,8 @@
     { "name": "Liam Gilmartin", "reason": "Draft rights expired (Jun 2023)" },
     { "name": "Theo Jacobsson", "reason": "Draft rights expired (Jun 2025)" },
     { "name": "Evgenii Kashnikov", "reason": "Draft rights expired (Jun 2025)" },
-    { "name": "Zack Ostapchuk", "reason": "Graduated (>82 NHL GP)" },
-    { "name": "Collin Graf", "reason": "Graduated (>82 NHL GP)" }
+    { "name": "Zack Ostapchuk", "reason": "Graduated (>84 NHL GP)" },
+    { "name": "Collin Graf", "reason": "Graduated (>84 NHL GP)" }
   ],
   "prospects": [
     {
@@ -269,8 +269,15 @@
       "fallback_2026_27": [
         { "league": "NCAA", "team": "Univ. of Michigan", "gp": 17, "g": 7, "a": 8, "pts": 15, "plus_minus": 8, "pim": 20 }
       ],
+      "playoff_stats_by_league_2025_26": {
+        "WJC-20": { "gp": 5, "g": 0, "a": 1, "pts": 1, "plus_minus": -1, "pim": 2, "team": "USA U20", "league": "WJC-20" }
+      },
+      "playoff_stats_sources_by_league": {
+        "2025_26": { "WJC-20": { "type": "snapshot", "as_of": "2026-12-23" } }
+      },
       "comparable": "Shane Pinto / Josh Norris",
       "expectation_status": "Far Exceeding",
+      "wjc_roster": true,
       "notes": "Already at 75% of last year's point total; at Team USA 2027 WJC camp (Dec 15–17) as returning forward."
     },
     {
@@ -303,6 +310,7 @@
       ],
       "comparable": null,
       "expectation_status": "Adjusting / Recognized",
+      "wjc_roster": true,
       "notes": "Modest freshman offense; competing for final roster spot at Team USA 2027 WJC camp (Dec 15–17)."
     },
     {
@@ -1136,6 +1144,7 @@
       ],
       "comparable": null,
       "expectation_status": "Trending Up / Recognized",
+      "wjc_roster": true,
       "notes": "At Team USA 2027 WJC camp (Dec 15–17) as sole returning goalie and projected starter."
     },
     {

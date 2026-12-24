@@ -6,7 +6,7 @@ const vm = require("node:vm");
 
 const html = fs.readFileSync(path.join(__dirname, "../site/index.html"), "utf8");
 const script = html.split("<script>")[1].split("const themeButton")[0];
-const profile = { innerHTML: "" };
+const profile = { innerHTML: "", focus() {} };
 const search = { value: "" };
 const overview = { innerHTML: "" };
 const overviewResults = { innerHTML: "" };
@@ -14,21 +14,50 @@ const progress = { innerHTML: "" };
 const movers = { innerHTML: "" };
 const weekly = { innerHTML: "" };
 const dashboard = {};
-const homeHeading = {};
 const location = { hash: "" };
 const context = vm.createContext({
   location, URLSearchParams,
-  document: { querySelector: (selector) => selector === "#search" ? search : selector === "#overview-content" ? overview : selector === "#overview-results" ? overviewResults : selector === "#progress" ? progress : selector === "#movers" ? movers : selector === "#weekly" ? weekly : selector === "#dashboard" ? dashboard : selector === "#home-heading" ? homeHeading : profile },
+  history: { replaceState: (_, __, hash) => { location.hash = hash; } },
+  document: { querySelector: (selector) => selector === "#search" ? search : selector === "#overview-content" ? overview : selector === "#overview-results" ? overviewResults : selector === "#progress" ? progress : selector === "#movers" ? movers : selector === "#weekly" ? weekly : selector === "#dashboard" ? dashboard : selector === "#home-heading" ? null : profile },
 });
 vm.runInContext(`${script}
   globalThis.site = {
-    positionGroups, playerName, renderOverview, renderProgress, renderMovers, renderWeekly, weeklyComparisons, renderProfile, showRoute, selectTrajectorySeason, selectTrajectoryLeague, selectMobileSeason, highlightTrajectorySeason, previewTrajectorySeason, updateTrajectoryConnections, updateTrajectoryPointOrder, nhleForStats, gsaaPer60,
+    positionGroups, playerName, renderOverview, renderProgress, renderMovers, renderWeekly, weeklyComparisons, renderProfile, showRoute, toggleProfileStats, selectTrajectorySeason, selectTrajectoryLeague, selectMobileSeason, highlightTrajectorySeason, previewTrajectorySeason, updateTrajectoryConnections, updateTrajectoryPointOrder, nhleForStats, gsaaPer60,
     setLeagueSavePercentages(value) { leagueSavePercentages = value; },
     setWeeklyBaseline(value) { weeklyBaseline = value; },
     setOverviewFilters(league, position, year) { leaderLeague = league; leaderPosition = position; leaderYear = year; },
     setPlayers(value, season = "stats_2026_27") { players = value; currentSeason = season; }
   };`, context);
 const { site } = context;
+
+test("theme toggle preserves its icon and saves the selected mode", () => {
+  const attributes = {};
+  const button = {
+    textContent: "icon",
+    setAttribute(name, value) { attributes[name] = value; },
+    addEventListener(name, callback) { this[name] = callback; },
+  };
+  const root = { dataset: {} };
+  let savedTheme = "dark";
+  const themeContext = vm.createContext({
+    $: () => button,
+    document: { documentElement: root },
+    localStorage: {
+      getItem: () => savedTheme,
+      setItem: (key, value) => { savedTheme = value; },
+    },
+    matchMedia: () => ({ matches: false }),
+  });
+  const themeScript = html.split("const themeButton")[1].split('document.querySelectorAll(".tab")')[0];
+  vm.runInContext(`const themeButton${themeScript}`, themeContext);
+  assert.equal(root.dataset.theme, "dark");
+  assert.equal(attributes["aria-label"], "Switch to light mode");
+  button.click();
+  assert.equal(root.dataset.theme, "light");
+  assert.equal(attributes["aria-label"], "Switch to dark mode");
+  assert.equal(savedTheme, "light");
+  assert.equal(button.textContent, "icon");
+});
 
 test("NHLe projects scoring rates over 84 NHL games", () => {
   const player = { position: "C" };
@@ -73,21 +102,180 @@ test("canonical league totals drive the overview, comparisons and profile", () =
   site.setWeeklyBaseline(null);
 });
 
-test("home heading is hidden on player routes and restored on the dashboard", () => {
+test("profile switch replaces all stats and weighted NHLe without altering regular data", () => {
+  const player = {
+    id: "postseason", name: "Postseason", position: "C", league: "NHL", team: "Current Team",
+    stats_by_league_2026_27: { NHL: { league: "NHL", gp: 20, pts: 20, team: "Regular Team" } },
+    stats_2024_25: { league: "NHL", gp: 20, pts: 20, team: "Old Regular Team" },
+    playoff_stats_by_league_2025_26: { AHL: { gp: 2, pts: 2, team: "Playoff Team" } },
+    playoff_stats_by_league_2026_27: {
+      AHL: { gp: 6, pts: 0, team: "Playoff Team" },
+      NHL: { gp: 4, pts: 1, team: "NHL Playoff Team" },
+      "WJC-20": { gp: 7, pts: 10, team: "Canada" },
+    },
+  };
+  const original = JSON.stringify(player);
+  site.setPlayers([player]);
+  location.hash = "#player=postseason";
+  site.showRoute();
+  assert.match(profile.innerHTML, /role="switch" aria-checked="false"/);
+  assert.match(profile.innerHTML, /2026–27 · NHL: 84\.0 NHLe/);
+  assert.doesNotMatch(profile.innerHTML, /<td>Canada<\/td>|<td>Playoff Team<\/td>/);
+  site.toggleProfileStats({ target: { closest: () => true } });
+  assert.equal(location.hash, "#player=postseason&view=playoffs");
+  assert.match(profile.innerHTML, /role="switch" aria-checked="true"/);
+  assert.match(profile.innerHTML, /2025–26 · AHL: 39\.5 NHLe/);
+  assert.match(profile.innerHTML, /2026–27 · NHL: 21\.0 NHLe/);
+  assert.doesNotMatch(profile.innerHTML, /84\.0|Old Regular Team|<td>Regular Team<\/td>/);
+  assert.match(profile.innerHTML, /<td>Canada<\/td><td>WJC-20<\/td>/);
+  assert.match(profile.innerHTML, /AHL<\/button><\/td><td>8<\/td><td>9\.9<\/td>/);
+  assert.doesNotMatch(profile.innerHTML, /class="trajectory-season"[^>]*data-league="WJC-20"/);
+  assert.match(profile.innerHTML, /class="trajectory-season"[^>]*data-league="NHL"[^>]*data-secondary="true"/);
+  site.showRoute(false, "NHL");
+  assert.match(profile.innerHTML, /class="trajectory-season"[^>]*data-league="NHL"[^>]*data-secondary="false"/);
+  assert.equal(location.hash, "#player=postseason&view=playoffs");
+  site.toggleProfileStats({ target: { closest: () => true } });
+  assert.equal(location.hash, "#player=postseason");
+  assert.match(profile.innerHTML, /2026–27 · NHL: 84\.0 NHLe/);
+  assert.equal(JSON.stringify(player), original);
+  location.hash = "";
+});
+
+const trajectoryYearLabels = (markup) => [...markup.matchAll(/<text\b[^>]* y="190"[^>]*>([^<]+)<\/text>/g)].map((match) => match[1]);
+
+test("postseason trajectory preserves the regular year range for skaters and goalies", () => {
+  site.setLeagueSavePercentages(Object.fromEntries(["2023_24", "2024_25", "2025_26", "2030_31"].map((season) => [season, { AHL: .9 }])));
+  for (const goalie of [false, true]) {
+    const stats = goalie ? { league: "AHL", gp: 10, sa: 100, ga: 8, toi_minutes: 600 }
+      : { league: "AHL", gp: 10, pts: 5 };
+    const player = {
+      name: "Stable timeline", position: goalie ? "G" : "C", draft: { year: 2025 },
+      stats_2022_23: { league: "Unknown", gp: 10 },
+      stats_2023_24: { league: "Unknown", gp: 20 },
+      stats_by_league_2023_24: { AHL: stats },
+      stats_2024_25: stats, stats_2025_26: stats, stats_2030_31: stats,
+      stats_2031_32: { league: "Unknown", gp: 10 },
+      playoff_stats_by_league_2025_26: { AHL: stats },
+    };
+    site.renderProfile(player);
+    const labels = trajectoryYearLabels(profile.innerHTML);
+    const viewBox = profile.innerHTML.match(/viewBox="([^"]+)"/)[1];
+    const pointX = profile.innerHTML.match(/data-season="stats_2025_26"[^]*?<circle class="trajectory-point" cx="([^"]+)"/)[1];
+    assert.deepEqual(labels, ["D-1", "D0", "D1", "D2", "D3", "D4", "D5", "D6"]);
+    assert.ok(Number(viewBox.split(" ")[2]) > 480);
+    site.renderProfile(player, null, true);
+    assert.deepEqual(trajectoryYearLabels(profile.innerHTML), labels);
+    assert.equal(profile.innerHTML.match(/viewBox="([^"]+)"/)[1], viewBox);
+    assert.equal(profile.innerHTML.match(/data-season="stats_2025_26"[^]*?<circle class="trajectory-point" cx="([^"]+)"/)[1], pointX);
+    assert.equal((profile.innerHTML.match(/class="trajectory-season"/g) || []).length, 1);
+    assert.match(profile.innerHTML, /class="trajectory-season" data-season="stats_2025_26"/);
+    assert.doesNotMatch(profile.innerHTML, /<tr data-season="stats_2023_24"|<line class="trajectory-line"/);
+  }
+  site.setLeagueSavePercentages({});
+});
+
+test("postseason trajectory extends the regular range only for calculable playoff points", () => {
+  const player = {
+    name: "Extended timeline", position: "C", draft: { year: 2025 },
+    stats_2024_25: { league: "AHL", gp: 10, pts: 5 },
+    stats_2026_27: { league: "AHL", gp: 10, pts: 5 },
+    playoff_stats_by_league_2022_23: { "WJC-20": { gp: 7, pts: 10 } },
+    playoff_stats_by_league_2023_24: { AHL: { gp: 5, pts: 2 } },
+    playoff_stats_by_league_2027_28: { NHL: { gp: 5, pts: 2 } },
+    playoff_stats_by_league_2028_29: { AHL: { gp: 0, pts: 0 } },
+  };
+  site.renderProfile(player);
+  assert.deepEqual(trajectoryYearLabels(profile.innerHTML), ["D0", "D1", "D2"]);
+  site.renderProfile(player, null, true);
+  const labels = ["D-1", "D0", "D1", "D2", "D3"];
+  assert.deepEqual(trajectoryYearLabels(profile.innerHTML), labels);
+  site.renderProfile(player, "AHL", true);
+  assert.deepEqual(trajectoryYearLabels(profile.innerHTML), labels);
+  assert.match(profile.innerHTML, /data-league="NHL" data-secondary="true"/);
+  for (const [season, expected] of [
+    ["2027_28", ["D-1", "D0", "D1", "D2"]],
+    ["2023_24", ["D0", "D1", "D2", "D3"]],
+  ]) {
+    site.renderProfile({ ...player, [`playoff_stats_by_league_${season}`]: {} }, null, true);
+    assert.deepEqual(trajectoryYearLabels(profile.innerHTML), expected);
+  }
+
+  site.renderProfile({ name: "Playoffs only", position: "C",
+    playoff_stats_by_league_2024_25: player.playoff_stats_by_league_2023_24,
+    playoff_stats_by_league_2025_26: player.playoff_stats_by_league_2027_28 }, null, true);
+  assert.deepEqual(trajectoryYearLabels(profile.innerHTML), ["2024–25", "2025–26"]);
+});
+
+test("empty postseason view preserves the regular year range without regular stats or points", () => {
+  const player = { name: "No playoffs", position: "C", stats_2026_27: { league: "NHL", gp: 10, pts: 10 } };
+  site.renderProfile(player);
+  const labels = trajectoryYearLabels(profile.innerHTML);
+  site.renderProfile(player, null, true);
+  assert.match(profile.innerHTML, /No playoff or tournament statistics are available/);
+  assert.deepEqual(trajectoryYearLabels(profile.innerHTML), labels);
+  assert.match(profile.innerHTML, /No calculable NHLe is available/);
+  assert.doesNotMatch(profile.innerHTML, /class="trajectory-season"|class="stats-table"|84\.0/);
+});
+
+test("postseason goalie GSAA uses each season's regular league average and playoff-only totals", () => {
+  const player = {
+    name: "Playoff goalie", position: "G",
+    stats_by_league_2026_27: { OHL: { league: "OHL", gp: 30, w: 25, sa: 900, ga: 100, toi_minutes: 1800 } },
+    playoff_stats_by_league_2025_26: { OHL: { gp: 4, w: 3, gaa: 2, sv_pct: .92, so: 1, sa: 100, ga: 8, toi_minutes: 240 } },
+    playoff_stats_by_league_2026_27: { OHL: { gp: 2, w: 1, gaa: 4.5, sv_pct: .91, so: 0, sa: 100, ga: 9, toi_minutes: 120 } },
+  };
+  const original = JSON.stringify(player);
+  site.setLeagueSavePercentages({ "2025_26": { OHL: .9 }, "2026_27": { OHL: .88, WHL: .95 } });
+  site.renderProfile(player, null, true);
+  assert.match(profile.innerHTML, /<td>4<\/td><td>3<\/td>/);
+  assert.match(profile.innerHTML, /<td>\.920<\/td>/);
+  assert.match(profile.innerHTML, /<th scope="col">GSAA\/60<\/th>/);
+  assert.match(profile.innerHTML, /2025–26 · OHL: 0\.50 GSAA\/60/);
+  assert.match(profile.innerHTML, /2026–27 · OHL: 1\.50 GSAA\/60/);
+  assert.match(profile.innerHTML, /0\.50 GSAA\/60<\/span><\/summary>/);
+  assert.match(profile.innerHTML, /data-season="stats_2025_26" data-league="OHL" data-selectable="true"/);
+  assert.match(profile.innerHTML, /OHL<\/button><\/td><td>6<\/td><td>0\.83<\/td>/);
+  assert.match(profile.innerHTML, /regular-season average SV% for the same season/);
+  assert.doesNotMatch(profile.innerHTML, /<td>30<\/td>/);
+  site.renderProfile(player);
+  assert.match(profile.innerHTML, /2026–27 · OHL: 0\.27 GSAA\/60/);
+  assert.match(profile.innerHTML, /<td>30<\/td>/);
+  assert.equal(JSON.stringify(player), original);
+  site.setLeagueSavePercentages({});
+});
+
+test("postseason goalie GSAA stays unavailable without a matching benchmark or exact inputs", () => {
+  const stats = { gp: 4, sv_pct: .92, sa: 100, ga: 8, toi_minutes: 240 };
+  for (const [averages, line] of [
+    [{ "2025_26": { OHL: .9 } }, stats],
+    [{ "2026_27": { WHL: .9 } }, stats],
+    ...["sa", "ga", "toi_minutes"].map((field) => [{ "2026_27": { OHL: .9 } }, {...stats, [field]: null}]),
+  ]) {
+    site.setLeagueSavePercentages(averages);
+    site.renderProfile({ name: "Missing playoff metric", position: "G",
+      playoff_stats_by_league_2026_27: { OHL: line } }, null, true);
+    assert.match(profile.innerHTML, /<td>\.920<\/td>/);
+    assert.match(profile.innerHTML, /<th scope="col">GSAA\/60<\/th>/);
+    assert.match(profile.innerHTML, /— GSAA\/60<\/span><\/summary>/);
+    assert.match(profile.innerHTML, /No calculable GSAA\/60 is available/);
+    assert.doesNotMatch(profile.innerHTML, /trajectory-chart|league-average-table/);
+  }
+  site.setLeagueSavePercentages({});
+});
+
+test("routing works without the home heading", () => {
+  assert.doesNotMatch(html, /id="home-heading"/);
   site.setPlayers([{ id: "player", name: "Player", position: "C" }]);
   location.hash = "#player=player";
   site.showRoute();
-  assert.equal(homeHeading.hidden, true);
   assert.equal(dashboard.hidden, true);
   assert.equal(profile.hidden, false);
   assert.match(profile.innerHTML, /Prospect profile/);
   location.hash = "#player=unknown";
   site.showRoute();
-  assert.equal(homeHeading.hidden, true);
   assert.match(profile.innerHTML, /Player not found/);
   location.hash = "";
   site.showRoute();
-  assert.equal(homeHeading.hidden, false);
   assert.equal(dashboard.hidden, false);
   assert.equal(profile.hidden, true);
 });

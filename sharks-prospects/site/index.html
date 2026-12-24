@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Sharks Prospect Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=2">
   <style>
@@ -29,22 +32,23 @@
       --shadow: 0 8px 26px rgba(0, 0, 0, .13);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    button, input, select { font: inherit; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 "Kanit", sans-serif; }
+    button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #e6a749; outline-offset: 3px; }
     .topbar { background: #102e33; color: #fff; }
     .topbar-inner { max-width: 1280px; margin: auto; padding: 18px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid #65bbb5; border-radius: 12px; color: #92e3d6; font-weight: 900; font-size: 15px; letter-spacing: -.08em; }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid #65bbb5; border-radius: 3rem; color: #92e3d6; font-weight: 900; font-size: 15px; letter-spacing: -.08em; }
     .brand-name { font-weight: 800; letter-spacing: -.025em; }
     .brand-sub { color: #a7c6c5; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
     .topbar-actions { display: flex; align-items: center; gap: 8px; }
-    .theme-toggle { border: 1px solid #4b6c6d; border-radius: 9px; color: #e6f4f2; background: transparent; padding: 8px 12px; font-size: 13px; font-weight: 650; white-space: nowrap; }
-    main { max-width: 1280px; margin: auto; padding: 42px 28px 64px; }
-    .eyebrow { color: var(--teal); font-weight: 800; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; }
-    .hero { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 27px; }
-    h1 { margin: 7px 0 5px; font-size: clamp(30px, 4vw, 43px); letter-spacing: -.055em; line-height: 1.1; }
+    .theme-toggle { border: 0.5px solid #4b6c6d; border-radius: 1rem; color: #e6f4f2; background: transparent; padding: 8px 12px; font-size: 13px; font-weight: 650; white-space: nowrap; }
+    #theme-toggle { display: grid; place-items: center; padding: 7px; }
+    #theme-toggle svg { display: block; width: 20px; height: 20px; }
+    :root[data-theme="dark"] .bulb-rays { display: none; }
+    main { max-width: 1280px; margin: auto; padding: 6px 28px 64px; }
+    .hero { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 20px; }
     .subtitle, .updated { margin: 0; color: var(--muted); }
     .updated { font-size: 12px; white-space: nowrap; }
     .hero .updated { margin-left: auto; }
@@ -53,12 +57,12 @@
     .overview-movers { margin-bottom: 24px; }
     .movers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .panel { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); }
-    .tabs { display: flex; gap: 24px; overflow-x: auto; border-bottom: 1px solid var(--border); margin: 30px 0 24px; }
+    .tabs { display: flex; gap: 24px; overflow-x: auto; border-bottom: 1px solid var(--border); margin: 0px 0 24px; }
     .tab { flex: 0 0 auto; padding: 0 0 13px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font-weight: 700; font-size: 13px; }
     .tab[aria-pressed="true"] { border-color: var(--teal); color: var(--text); }
     .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin-bottom: 17px; }
     h2 { margin: 0; font-size: 22px; letter-spacing: -.035em; }
-    .section-heading p, .panel-intro { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .section-heading p, .panel-intro { margin: 4px 4px 0; color: var(--muted); font-size: 13px; }
     .overview-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; }
     .overview-search { margin-bottom: 17px; }
     .overview-header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
@@ -76,7 +80,7 @@
     .leader { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
     .trending-leader { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
     .goalie-heading { padding-top: 12px; }
-    .goalie-heading.separated { margin-top: 4px; border-top: 3px solid var(--text); }
+    .goalie-heading.separated { border-top: 3px solid var(--text); }
     .rank { color: var(--teal); font-weight: 800; font-size: 12px; width: 22px; }
     .leader-main { flex: 1; min-width: 0; }
     .player-name { font-weight: 750; overflow-wrap: anywhere; }
@@ -92,7 +96,7 @@
     .league-row { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 11px 0; border: 0; border-top: 1px solid var(--border); background: transparent; color: var(--text); text-align: left; }
     .league-row[aria-pressed="true"] .badge { background: var(--teal); color: var(--surface); }
     .league-row:hover .badge { outline: 1px solid var(--teal); }
-    .badge { display: inline-block; padding: 4px 8px; border-radius: 6px; background: var(--teal-soft); color: var(--teal); font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    .badge { display: inline-block; padding: 4px 7px; border-radius: 0.5625rem; background: var(--teal-soft); color: var(--teal); font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
     input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
     .stat-value { display: block; font-size: 17px; font-weight: 800; }
     .stat-label { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
@@ -134,6 +138,11 @@
     .back-link { display: inline-block; margin-bottom: 20px; color: var(--teal); font-weight: 700; }
     .profile-header { margin-bottom: 18px; }
     .profile-header h2 { font-size: 30px; }
+    .profile-stats-control { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; font-size: 13px; font-weight: 650; }
+    .stats-switch { flex: 0 0 auto; width: 42px; height: 24px; padding: 3px; border: 1px solid var(--muted); border-radius: 20px; background: var(--surface-alt); }
+    .stats-switch span { display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--muted); transition: transform .15s ease; }
+    .stats-switch[aria-checked="true"] { background: var(--teal); border-color: var(--teal); }
+    .stats-switch[aria-checked="true"] span { background: var(--surface); transform: translateX(18px); }
     .profile-details { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); margin: 8px 0 0; }
     .profile-notes { margin-top: 18px; }
     .profile-notes p { margin: 6px 0 0; }
@@ -144,7 +153,7 @@
     .trajectory-help summary:focus-visible { outline: 3px solid #e6a749; outline-offset: 3px; }
     .trajectory-help .panel-intro { margin-top: 8px; }
     .trajectory-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; align-items: stretch; margin-top: 12px; }
-    .league-averages { display: flex; flex-direction: column; min-width: 0; max-height: fit-content; padding: 14px; margin-top: 2rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-alt); }
+    .league-averages { display: flex; flex-direction: column; min-width: 0; max-height: fit-content; padding: 14px; margin: 1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-alt); }
     .league-average-heading { position: relative; display: flex; align-items: center; gap: 7px; }
     .league-help { display: inline-flex; }
     .league-help-button { display: grid; place-items: center; width: 19px; height: 19px; padding: 0; border: 1px solid var(--muted); border-radius: 50%; background: none; color: var(--muted); font-size: 12px; font-weight: 700; }
@@ -191,7 +200,7 @@
     }
     @media (max-width: 560px) {
       .topbar-inner { padding: 15px 18px; }
-      main { padding: 30px 18px 48px; }
+      main { padding: 0px 18px 48px; }
       .hero { display: block; }
       .updated { margin-top: 12px; }
       .tabs { gap: 20px; }
@@ -229,13 +238,17 @@
       <div class="brand"><div class="brand-mark" aria-hidden="true">SJ</div><div><div class="brand-name">Prospect Tracker</div><div class="brand-sub">San Jose Sharks</div></div></div>
       <div class="topbar-actions">
         <button class="theme-toggle" id="refresh" type="button">Refresh</button>
-        <button class="theme-toggle" id="theme-toggle" type="button"></button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18h6M10 21h4M8.5 14.5a5 5 0 1 1 7 0c-.7.7-1 1.4-1 2.5h-5c0-1.1-.3-1.8-1-2.5Z"/>
+            <g class="bulb-rays"><path d="M12 1v1M4.2 4.2l.7.7M2 12h1M19.1 4.9l.7-.7M21 12h1"/></g>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
   <main>
     <div class="hero">
-      <div id="home-heading"><div class="eyebrow">The future is teal</div><h1>Prospect Tracker</h1></div>
       <p class="updated" id="updated"></p>
     </div>
     <div id="status" class="status" role="status">Loading prospect data...</div>
@@ -516,12 +529,10 @@
         ${skaterProgress}${players.some(isGoalie) ? `<div class="goalie-progress"><div class="section-heading"><div><h2>Goalie progress</h2><p>GSAA/60 by season</p></div></div>${goalieProgress}</div>` : ""}`;
     }
 
-    function renderTrajectory(player, keys, primaryLeague = null) {
+    function trajectoryPoints(player, keys, primaryLeague = null) {
       const goalie = isGoalie(player);
-      const unit = goalie ? "GSAA/60" : "NHLe";
-      const precision = goalie ? 2 : 1;
       const metricFor = (league, season, stats) => goalie ? gsaaPer60(league, season, stats) : nhleForStats(player, league, stats);
-      let points = keys.map((season) => {
+      return keys.map((season) => {
         const leagues = player[season.replace("stats_", "stats_by_league_")] || {};
         const primary = metricFor(statsLeague(player, season), season, currentStats(player, season));
         const metrics = [
@@ -534,10 +545,19 @@
             || metrics.reduce((best, candidate) => !best || candidate.games > best.games ? candidate : best, null);
         return { season, year: Number(season.slice(6, 10)), metric, secondary: metrics.filter((candidate) => candidate.league !== metric?.league) };
       });
-      const firstPlotted = points.findIndex((point) => point.metric || point.secondary.length);
-      const lastPlotted = points.findLastIndex((point) => point.metric || point.secondary.length);
-      if (firstPlotted === -1) return `<article class="panel trajectory-panel"><h3>${unit} trajectory</h3>${empty(`No calculable ${unit} is available for this prospect.`)}</article>`;
-      points = points.slice(firstPlotted, lastPlotted + 1);
+    }
+
+    function renderTrajectory(player, keys, primaryLeague = null, regularPlayer = null) {
+      const goalie = isGoalie(player);
+      const unit = goalie ? "GSAA/60" : "NHLe";
+      const precision = goalie ? 2 : 1;
+      const unavailable = `No calculable ${unit} is available for this prospect.`;
+      let points = trajectoryPoints(player, keys, primaryLeague);
+      const plottedYears = [...points, ...(regularPlayer ? trajectoryPoints(regularPlayer, seasons(regularPlayer)) : [])]
+        .filter((point) => point.metric || point.secondary.length).map((point) => point.year);
+      if (!plottedYears.length) return `<article class="panel trajectory-panel"><h3>${unit} trajectory</h3>${empty(unavailable)}</article>`;
+      const firstYear = Math.min(...plottedYears), lastYear = Math.max(...plottedYears);
+      points = points.filter(({year}) => year >= firstYear && year <= lastYear);
       const available = points.filter(({metric}) => metric);
       const secondary = points.flatMap(({season, year, secondary}) => secondary.map((metric) => ({season, year, metric})));
       const plotted = [...available, ...secondary];
@@ -554,7 +574,6 @@
         const value = goalie ? stats.saved * 3600 / stats.seconds : nhleForStats(player, league, stats).value;
         return `<tr><td><button class="trajectory-league-select" type="button" data-league="${escapeHtml(league)}" aria-pressed="${league === primaryLeague}" aria-label="${escapeHtml(`Use ${league} as the primary trajectory`)}"><span class="league-color-tag" style="--league-color:${leagueColor(league)}" aria-hidden="true"></span>${escapeHtml(league)}</button></td><td>${stats.gp}</td><td>${value.toFixed(precision)}</td></tr>`;
       }).join("");
-      const firstYear = points[0].year, lastYear = points[points.length - 1].year;
       const yearSpan = lastYear - firstYear;
       const width = Math.max(480, yearSpan * 60 + 120);
       const left = 64, right = width - 48, top = 36, bottom = 166;
@@ -572,7 +591,7 @@
       const hasDraftYear = Number.isInteger(draftYear) && draftYear > 0;
       const yearLabel = (year) => hasDraftYear ? `D${year + 1 - draftYear}` : `${year}–${String(year + 1).slice(-2)}`;
       const description = [...points.map(({season, metric}) => `${seasonLabel(season)}: ${metric ? `${metric.value.toFixed(precision)} ${unit}, ${metric.league}` : `${unit} unavailable`}`),
-        ...secondary.map(({season, metric}) => `${seasonLabel(season)}: ${metric.value.toFixed(precision)} ${unit}, ${metric.league} (secondary league)`)].join("; ");
+        ...secondary.map(({season, metric}) => `${seasonLabel(season)}: ${metric.value.toFixed(precision)} ${unit}, ${metric.league} (secondary league)`)].join("; ") || unavailable;
       const gradients = [];
       const bridgeLines = [];
       const trajectory = primaryLeague ? available : points;
@@ -626,7 +645,8 @@
         return `<g class="trajectory-season" data-season="${escapeHtml(season)}" role="button" tabindex="0" aria-pressed="false" data-league="${escapeHtml(metric.league)}" data-secondary="${secondaryLeague}" style="--point-color:${leagueColor(metric.league)}" aria-label="${escapeHtml(`Highlight ${seasonLabel(season)} season statistics · ${metric.league}${secondaryLeague ? " (secondary league)" : " (primary league)"}: ${metric.value.toFixed(precision)} ${unit}`)}"><title>${escapeHtml(`${seasonLabel(season)} · ${metric.league}: ${metric.value.toFixed(precision)} ${unit}`)}</title><circle class="trajectory-point" cx="${x(year)}" cy="${y(metric.value)}" r="5"></circle><text class="${secondaryLeague ? "trajectory-secondary-value" : "trajectory-value"}" x="${x(year)}" y="${labelPositions.get(point)}" text-anchor="middle">${metric.value.toFixed(precision)}</text></g>`;
       };
       return `<article class="panel trajectory-panel"><details class="trajectory-help"><summary class="trajectory-heading"><h3>${unit} trajectory</h3><span class="league-help-button" aria-label="About the ${unit} trajectory">?</span></summary><p class="panel-intro">${goalie ? "Goals saved above the season's league average per 60 minutes." : "Estimated NHL points per 84 games."} ${primaryLeague ? `The solid line connects all available ${escapeHtml(primaryLeague)} seasons, including across gaps; all other leagues are secondary.` : `The main line follows each season's primary league, or the calculable league with the most games when primary ${unit} is unavailable. Missing seasons leave gaps.`} Select a league to make it primary and highlight all its plotted dots and stat rows; select it again to restore defaults. Selecting a dot or stat row exits league mode and keeps only that point highlighted, except clicking a single-point league's selected dot clears both selections. Outside league mode, selecting a selected dot again deselects it. Hover a dot to preview its ring and secondary connections; select the dot or its stat row to keep them visible. Secondary connections prefer the same league in adjacent seasons, otherwise the main point. Unsupported leagues are not plotted. ${hasDraftYear ? "D0 is the draft season; D1 is the following season." : "Draft year unavailable; showing season labels."}</p></details>
-        <div class="trajectory-layout">
+        ${plotted.length ? "" : empty(unavailable)}
+        <div${plotted.length ? ' class="trajectory-layout"' : ""}>
         <div class="trajectory-wrap" role="region" aria-label="${unit} trajectory chart" tabindex="0">
           <svg class="trajectory-chart" viewBox="0 0 ${width} 220" style="--chart-min-width:${width}px" role="group" aria-label="${escapeHtml(description)}">
             <defs>${gradients.join("")}</defs>
@@ -643,10 +663,20 @@
             ${available.map((point) => renderPoint(point)).join("")}
             ${bridgeLines.join("")}
           </svg>
-        </div><aside class="league-averages" aria-label="${goalie ? "Time-weighted" : "Games-weighted"} ${unit} by league"><div class="league-average-heading"><h3>${unit} by league</h3><span class="league-help"><button class="league-help-button" type="button" aria-label="How league ${unit} is calculated" aria-describedby="league-nhle-tooltip">?</button><span class="league-tooltip" id="league-nhle-tooltip" role="tooltip">${goalie ? "Total goals saved above each season's league average ÷ total seconds played × 3600." : "Total points ÷ total games × league factor × 84."} Only calculable stat lines are included.</span></span></div><h5 style="margin: 0.6rem 0 0 0;">Select a league to view</h5><table class="league-average-table"><thead><tr><th scope="col">League</th><th scope="col">GP</th><th scope="col">Avg ${unit}</th></tr></thead><tbody>${averageRows}</tbody></table></aside></div><p class="panel-intro" id="season-selection" aria-live="polite">Select a point or stat row to highlight the matching season and league.</p></article>`;
+        </div>${plotted.length ? `<aside class="league-averages" aria-label="${goalie ? "Time-weighted" : "Games-weighted"} ${unit} by league"><div class="league-average-heading"><h3>${unit} by league</h3><span class="league-help"><button class="league-help-button" type="button" aria-label="How league ${unit} is calculated" aria-describedby="league-nhle-tooltip">?</button><span class="league-tooltip" id="league-nhle-tooltip" role="tooltip">${goalie ? "Total goals saved above each season's league average ÷ total seconds played × 3600." : "Total points ÷ total games × league factor × 84."} Only calculable stat lines are included.</span></span></div><h5 style="margin: 0.6rem 0 0 0;">Select a league to view</h5><table class="league-average-table"><thead><tr><th scope="col">League</th><th scope="col">GP</th><th scope="col">Avg ${unit}</th></tr></thead><tbody>${averageRows}</tbody></table></aside>` : ""}</div>${plotted.length ? '<p class="panel-intro" id="season-selection" aria-live="polite">Select a point or stat row to highlight the matching season and league.</p>' : ""}</article>`;
     }
 
-    function renderProfile(player, primaryLeague = null) {
+    function renderProfile(player, primaryLeague = null, playoffs = false) {
+      const regularPlayer = playoffs ? player : null;
+      const playerMeta = meta(player);
+      if (playoffs) {
+        const selected = Object.fromEntries(Object.entries(player).filter(([key]) => !/^stats_(?:by_league_)?\d{4}_\d{2,4}$/.test(key)));
+        Object.entries(player).filter(([key]) => /^playoff_stats_by_league_\d{4}_\d{2,4}$/.test(key))
+          .forEach(([key, stats]) => {
+            selected[key.replace("playoff_", "")] = Object.fromEntries(Object.entries(stats).map(([league, line]) => [league, {...line, league}]));
+          });
+        player = selected;
+      }
       const goalie = isGoalie(player);
       const keys = [...new Set([...seasons(player), ...Object.keys(player).filter((key) => /^stats_by_league_\d{4}_\d{2,4}$/.test(key)).map((key) => key.replace("stats_by_league_", "stats_"))])].sort();
       const rows = keys.flatMap((season) => {
@@ -677,24 +707,34 @@
       ].filter(Boolean);
       const undrafted = undraftedDetails(player);
       $("#profile").innerHTML = `<a class="back-link" href="#">← Back to dashboard</a>
-        <div class="profile-header"><div class="eyebrow">Prospect profile</div><h2 tabindex="-1">${escapeHtml(player.name || "Unnamed prospect")}${player.wjc_roster === true ? ' <span class="wjc-tag">WJC</span>' : ""}${undrafted ? ` <span class="draft-info">${escapeHtml(undrafted)}</span>` : ""}</h2><p class="player-meta">${meta(player)}</p><div class="profile-details">${details.map((detail) => `<span>${escapeHtml(detail)}</span>`).join("")}</div></div>
-        ${renderTrajectory(player, keys, primaryLeague)}
-        <article class="panel"><h3>Season statistics</h3><p class="panel-intro">Available regular-season league totals. A dash means the statistic is unavailable.${goalie ? "" : " NHLe is estimated points per 84 NHL games."}</p>
-        ${rows.length ? `<div class="stats-table-wrap" role="region" aria-label="Season statistics; scroll horizontally for the full table" tabindex="0"><table class="stats-table"><thead><tr>${["Season", "Team", "League", ...headers].map((header) => `<th scope="col">${escapeHtml(header)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => row.desktop).join("")}</tbody></table></div><div class="mobile-season-list">${rows.map((row) => row.mobile).join("")}</div>` : empty("No season statistics are available.")}</article>
+        <div class="profile-header"><div class="eyebrow">Prospect profile</div><h2 tabindex="-1">${escapeHtml(player.name || "Unnamed prospect")}${player.wjc_roster === true ? ' <span class="wjc-tag">WJC</span>' : ""}${undrafted ? ` <span class="draft-info">${escapeHtml(undrafted)}</span>` : ""}</h2><p class="player-meta">${playerMeta}</p><div class="profile-details">${details.map((detail) => `<span>${escapeHtml(detail)}</span>`).join("")}</div></div>
+        <div class="profile-stats-control"><span>Regular season</span><button id="profile-stats-toggle" class="stats-switch" type="button" role="switch" aria-checked="${playoffs}" aria-label="Playoff and tournament view"><span aria-hidden="true"></span></button><span>Playoffs / tournaments</span></div>
+        ${renderTrajectory(player, keys, primaryLeague, regularPlayer)}
+        <article class="panel"><h3>${playoffs ? "Playoff / tournament" : "Season"} statistics</h3><p class="panel-intro">Available ${playoffs ? "playoff and tournament totals, including WJC-20" : "regular-season league totals"}. A dash means the statistic is unavailable.${goalie ? (playoffs ? " Playoff GSAA/60 uses that league's regular-season average SV% for the same season. It is unavailable without that average, shots and goals against, and ice time." : "") : " NHLe is estimated points per 84 NHL games. Leagues without a supported factor, including WJC-20, have no NHLe."}</p>
+        ${rows.length ? `<div class="stats-table-wrap" role="region" aria-label="Season statistics; scroll horizontally for the full table" tabindex="0"><table class="stats-table"><thead><tr>${["Season", "Team", "League", ...headers].map((header) => `<th scope="col">${escapeHtml(header)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => row.desktop).join("")}</tbody></table></div><div class="mobile-season-list">${rows.map((row) => row.mobile).join("")}</div>` : empty(playoffs ? "No playoff or tournament statistics are available." : "No season statistics are available.")}</article>
         ${player.notes ? `<article class="panel profile-notes"><h3>Notes</h3><p>${escapeHtml(player.notes)}</p></article>` : ""}`;
     }
 
     function showRoute(focus = false, primaryLeague = null) {
       const params = new URLSearchParams(location.hash.slice(1));
       const id = params.get("player");
-      $("#home-heading").hidden = id !== null;
       $("#dashboard").hidden = id !== null;
       $("#profile").hidden = id === null;
       if (id === null) return;
       const player = players.find((item, index) => String(item.id ?? `index:${index}`) === id);
-      if (player) renderProfile(player, primaryLeague);
+      if (player) renderProfile(player, primaryLeague, params.get("view") === "playoffs");
       else $("#profile").innerHTML = `<a class="back-link" href="#">← Back to dashboard</a><div class="panel"><h2 tabindex="-1">Player not found</h2><p>That prospect is not in the current data.</p></div>`;
       if (focus) $("#profile h2").focus();
+    }
+
+    function toggleProfileStats(event) {
+      if (!event.target.closest("#profile-stats-toggle")) return;
+      const params = new URLSearchParams(location.hash.slice(1));
+      if (params.get("view") === "playoffs") params.delete("view");
+      else params.set("view", "playoffs");
+      history.replaceState(null, "", `#${params}`);
+      showRoute();
+      $("#profile-stats-toggle").focus({preventScroll: true});
     }
 
     function selectTrajectorySeason(event) {
@@ -806,7 +846,6 @@
     const themeButton = $("#theme-toggle");
     function setTheme(theme) {
       document.documentElement.dataset.theme = theme;
-      themeButton.textContent = theme === "dark" ? "☀ Light mode" : "☾ Dark mode";
       themeButton.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
     }
     let savedTheme;
@@ -848,6 +887,7 @@
     $("#profile").addEventListener("click", selectMobileSeason);
     $("#profile").addEventListener("keydown", selectTrajectorySeason);
     $("#profile").addEventListener("click", selectTrajectoryLeague);
+    $("#profile").addEventListener("click", toggleProfileStats);
     ["pointerover", "pointerout"].forEach((type) => $("#profile").addEventListener(type, previewTrajectorySeason));
     window.addEventListener("hashchange", () => { if (players.length) showRoute(true); });
 

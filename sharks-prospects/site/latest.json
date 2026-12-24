@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-21T21:45:20.955940+00:00",
+  "updated_at_utc": "2026-12-23T19:37:18.155332+00:00",
   "league_save_percentages": {
     "2025_26": {
       "OHL": 0.8962,
@@ -35,7 +35,7 @@
       "carson-wetsch": 10.2524,
       "colton-roberts": 19.72,
       "nate-misskey": 13.1812,
-      "luca-cagnoni": 22,
+      "luca-cagnoni": 22.0,
       "axel-landen": 18.7581,
       "eric-pohlkamp": 29.7067,
       "david-klee": 1.5,
@@ -84,7 +84,7 @@
       "stats_by_league_2024_25": {
         "J20 Nationell": {
           "league": "J20 Nationell",
-          "team": "Frölunda HC J20",
+          "team": "Fr\u00f6lunda HC J20",
           "gp": 27,
           "g": 26,
           "a": 27,
@@ -95,7 +95,7 @@
         },
         "SHL": {
           "league": "SHL",
-          "team": "Frölunda HC",
+          "team": "Fr\u00f6lunda HC",
           "gp": 25,
           "g": 1,
           "a": 2,
@@ -106,7 +106,7 @@
         },
         "J18 Region": {
           "league": "J18 Region",
-          "team": "Frölunda HC J18",
+          "team": "Fr\u00f6lunda HC J18",
           "gp": 3,
           "g": 1,
           "a": 7,
@@ -116,12 +116,12 @@
         },
         "J18 Nationell": {
           "league": "J18 Nationell",
-          "team": "Frölunda HC J18",
+          "team": "Fr\u00f6lunda HC J18",
           "gp": 1,
           "g": 1,
           "a": 5,
           "pts": 6,
-          "p_gp": 6,
+          "p_gp": 6.0,
           "plus_minus": 3,
           "pim": 0
         }
@@ -130,31 +130,42 @@
         "2024_25": {
           "J20 Nationell": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "SHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "J18 Region": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "J18 Nationell": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "SHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
           }
         },
         "2026_27": {
           "NHL": {
             "type": "nhl"
           }
-        },
-        "2025_26": {
-          "SHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
+        }
+      },
+      "stats_by_league_2025_26": {
+        "SHL": {
+          "league": "SHL",
+          "team": "Fr\u00f6lunda",
+          "gp": 43,
+          "g": 11,
+          "a": 22,
+          "pts": 33,
+          "p_gp": 0.77
         }
       },
       "stats_by_league_2026_27": {
@@ -169,15 +180,53 @@
           "league": "NHL"
         }
       },
-      "stats_by_league_2025_26": {
+      "playoff_stats_sources_by_league": {
+        "2024_25": {
+          "SHL": {
+            "type": "nhl"
+          }
+        },
+        "2025_26": {
+          "WJC-20": {
+            "type": "nhl"
+          },
+          "SHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
         "SHL": {
-          "league": "SHL",
-          "team": "Frölunda",
-          "gp": 43,
-          "g": 11,
-          "a": 22,
-          "pts": 33,
-          "p_gp": 0.77
+          "gp": 12,
+          "g": 3,
+          "a": 3,
+          "pts": 6,
+          "plus_minus": 0,
+          "pim": 2,
+          "team": "Fr\u00f6lunda HC",
+          "league": "SHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "WJC-20": {
+          "gp": 7,
+          "g": 4,
+          "a": 6,
+          "pts": 10,
+          "plus_minus": 5,
+          "pim": 6,
+          "team": "Sweden U20",
+          "league": "WJC-20"
+        },
+        "SHL": {
+          "gp": 6,
+          "g": 0,
+          "a": 4,
+          "pts": 4,
+          "plus_minus": -3,
+          "pim": 4,
+          "team": "Fr\u00f6lunda HC",
+          "league": "SHL"
         }
       }
     },
@@ -207,38 +256,6 @@
       "expectation_status": "Meeting / Recognized",
       "wjc_roster": true,
       "notes": "0.53 P/GP (+1) at North Dakota; named to Team Canada 2027 WJC roster Dec 7.",
-      "stats_by_league_2026_27": {
-        "NCAA": {
-          "team": "North Dakota",
-          "league": "NCAA",
-          "gp": 19,
-          "g": 2,
-          "a": 8,
-          "pts": 10,
-          "p_gp": 0.53,
-          "plus_minus": 1,
-          "pim": 4
-        }
-      },
-      "stats_sources_by_league": {
-        "2026_27": {
-          "NCAA": {
-            "type": "ncaa"
-          }
-        },
-        "2024_25": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "NCAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
       "stats_by_league_2024_25": {
         "WHL": {
           "league": "WHL",
@@ -252,6 +269,25 @@
           "pim": 14
         }
       },
+      "stats_sources_by_league": {
+        "2024_25": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "NCAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NCAA": {
+            "type": "ncaa"
+          }
+        }
+      },
       "stats_by_league_2025_26": {
         "NCAA": {
           "league": "NCAA",
@@ -261,6 +297,55 @@
           "a": 14,
           "pts": 20,
           "p_gp": 0.56
+        }
+      },
+      "stats_by_league_2026_27": {
+        "NCAA": {
+          "team": "North Dakota",
+          "league": "NCAA",
+          "gp": 19,
+          "g": 2,
+          "a": 8,
+          "pts": 10,
+          "p_gp": 0.53,
+          "plus_minus": 1,
+          "pim": 4
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2024_25": {
+          "WHL": {
+            "type": "nhl"
+          }
+        },
+        "2025_26": {
+          "WJC-20": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "WHL": {
+          "gp": 11,
+          "g": 1,
+          "a": 9,
+          "pts": 10,
+          "plus_minus": 4,
+          "pim": 2,
+          "team": "Victoria Royals",
+          "league": "WHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "WJC-20": {
+          "gp": 5,
+          "g": 0,
+          "a": 4,
+          "pts": 4,
+          "plus_minus": 4,
+          "pim": 0,
+          "team": "Canada U20",
+          "league": "WJC-20"
         }
       }
     },
@@ -290,38 +375,6 @@
       "expectation_status": "Exceeding",
       "wjc_roster": true,
       "notes": "Smooth WHL-to-NCAA transition (0.55 P/GP, +1); named to Team Canada 2027 WJC roster Dec 7.",
-      "stats_by_league_2026_27": {
-        "NCAA": {
-          "team": "Univ. of Denver",
-          "league": "NCAA",
-          "gp": 20,
-          "g": 2,
-          "a": 9,
-          "pts": 11,
-          "p_gp": 0.55,
-          "plus_minus": 1,
-          "pim": 2
-        }
-      },
-      "stats_sources_by_league": {
-        "2026_27": {
-          "NCAA": {
-            "type": "ncaa"
-          }
-        },
-        "2024_25": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
       "stats_by_league_2024_25": {
         "WHL": {
           "league": "WHL",
@@ -335,6 +388,25 @@
           "pim": 14
         }
       },
+      "stats_sources_by_league": {
+        "2024_25": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NCAA": {
+            "type": "ncaa"
+          }
+        }
+      },
       "stats_by_league_2025_26": {
         "WHL": {
           "league": "WHL",
@@ -344,6 +416,38 @@
           "a": 43,
           "pts": 57,
           "p_gp": 1.08
+        }
+      },
+      "stats_by_league_2026_27": {
+        "NCAA": {
+          "team": "Univ. of Denver",
+          "league": "NCAA",
+          "gp": 20,
+          "g": 2,
+          "a": 9,
+          "pts": 11,
+          "p_gp": 0.55,
+          "plus_minus": 1,
+          "pim": 2
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2024_25": {
+          "WHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "WHL": {
+          "gp": 5,
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "plus_minus": -8,
+          "pim": 6,
+          "team": "Vancouver Giants",
+          "league": "WHL"
         }
       }
     },
@@ -371,37 +475,6 @@
       "comparable": null,
       "expectation_status": "On Track",
       "notes": "Steady 0.45 P/GP development (+0.08 YoY) as a 6'4\" San Jose native in the WHL.",
-      "stats_by_league_2026_27": {
-        "WHL": {
-          "team": "Portland Winterhawks",
-          "gp": 30,
-          "g": 7,
-          "a": 6,
-          "pts": 13,
-          "plus_minus": -10,
-          "pim": 14,
-          "league": "WHL"
-        }
-      },
-      "stats_sources_by_league": {
-        "2026_27": {
-          "WHL": {
-            "type": "hockeytech"
-          }
-        },
-        "2024_25": {
-          "16U AAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
       "stats_by_league_2024_25": {
         "16U AAA": {
           "league": "16U AAA",
@@ -412,6 +485,25 @@
           "pts": 36,
           "p_gp": 0.67,
           "pim": 52
+        }
+      },
+      "stats_sources_by_league": {
+        "2024_25": {
+          "16U AAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "WHL": {
+            "type": "hockeytech"
+          }
         }
       },
       "stats_by_league_2025_26": {
@@ -425,6 +517,37 @@
           "p_gp": 0.37,
           "plus_minus": -11,
           "pim": 68
+        }
+      },
+      "stats_by_league_2026_27": {
+        "WHL": {
+          "team": "Portland Winterhawks",
+          "gp": 30,
+          "g": 7,
+          "a": 6,
+          "pts": 13,
+          "plus_minus": -10,
+          "pim": 14,
+          "league": "WHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "WHL": {
+          "gp": 4,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": -5,
+          "pim": 2,
+          "team": "Portland Winterhawks",
+          "league": "WHL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2025_26": {
+          "WHL": {
+            "type": "hockeytech"
+          }
         }
       }
     },
@@ -477,21 +600,21 @@
         "2024_25": {
           "AYHL 16U": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "16U AAA": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2025_26": {
           "OHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "GOJHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2026_27": {
@@ -534,6 +657,24 @@
           "pim": 14,
           "league": "OHL"
         }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "AYHL 16U": {
+          "gp": 1,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "pim": 2,
+          "team": "WB/Scranton Knights 16U AAA",
+          "league": "AYHL 16U"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2024_25": {
+          "AYHL 16U": {
+            "type": "nhl"
+          }
+        }
       }
     },
     {
@@ -560,43 +701,6 @@
       "comparable": "Leo Carlsson / Quinton Byfield",
       "expectation_status": "Meeting / Trending Up",
       "notes": "Reached 83 career NHL GP Dec 16 (tracked through end of 2026-27); matching 0.47 P/GP pace in 15:14 ATOI.",
-      "stats_by_league_2026_27": {
-        "NHL": {
-          "team": "San Jose Sharks",
-          "gp": 39,
-          "g": 7,
-          "a": 11,
-          "pts": 18,
-          "plus_minus": -10,
-          "pim": 10,
-          "league": "NHL"
-        }
-      },
-      "stats_sources_by_league": {
-        "2026_27": {
-          "NHL": {
-            "type": "nhl"
-          }
-        },
-        "2023_24": {
-          "OHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2024_25": {
-          "OHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "NHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
       "stats_by_league_2023_24": {
         "OHL": {
           "league": "OHL",
@@ -608,6 +712,31 @@
           "p_gp": 1.12,
           "plus_minus": 3,
           "pim": 26
+        }
+      },
+      "stats_sources_by_league": {
+        "2023_24": {
+          "OHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "OHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "NHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NHL": {
+            "type": "nhl"
+          }
         }
       },
       "stats_by_league_2024_25": {
@@ -632,6 +761,71 @@
           "a": 12,
           "pts": 21,
           "p_gp": 0.47
+        }
+      },
+      "stats_by_league_2026_27": {
+        "NHL": {
+          "team": "San Jose Sharks",
+          "gp": 40,
+          "g": 7,
+          "a": 11,
+          "pts": 18,
+          "plus_minus": -10,
+          "pim": 10,
+          "league": "NHL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2023_24": {
+          "OHL": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "OHL": {
+            "type": "nhl"
+          }
+        },
+        "2025_26": {
+          "WJC-20": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "OHL": {
+          "gp": 17,
+          "g": 4,
+          "a": 7,
+          "pts": 11,
+          "plus_minus": 2,
+          "pim": 2,
+          "team": "Saginaw Spirit",
+          "league": "OHL"
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "OHL": {
+          "gp": 4,
+          "g": 2,
+          "a": 1,
+          "pts": 3,
+          "plus_minus": -10,
+          "pim": 0,
+          "team": "Saginaw Spirit",
+          "league": "OHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "WJC-20": {
+          "gp": 7,
+          "g": 2,
+          "a": 5,
+          "pts": 7,
+          "plus_minus": 4,
+          "pim": 4,
+          "team": "Canada U20",
+          "league": "WJC-20"
         }
       }
     },
@@ -660,6 +854,47 @@
       "comparable": "Alex Vlasic / K'Andre Miller",
       "expectation_status": "Exceeding",
       "notes": "Up +0.04 P/GP (0.50 P/GP, even) despite stepping up from OHL to Hockey East.",
+      "stats_by_league_2023_24": {
+        "OJHL": {
+          "league": "OJHL",
+          "team": "Brantford 99ers",
+          "gp": 28,
+          "g": 0,
+          "a": 7,
+          "pts": 7,
+          "p_gp": 0.25,
+          "pim": 22
+        }
+      },
+      "stats_sources_by_league": {
+        "2023_24": {
+          "OJHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "OJHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "OHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "OHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NCAA": {
+            "type": "ncaa"
+          }
+        }
+      },
       "stats_by_league_2024_25": {
         "OJHL": {
           "league": "OJHL",
@@ -681,35 +916,6 @@
           "p_gp": 0.06,
           "plus_minus": 3,
           "pim": 19
-        }
-      },
-      "stats_sources_by_league": {
-        "2024_25": {
-          "OJHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          },
-          "OHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "OHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "NCAA": {
-            "type": "ncaa"
-          }
-        },
-        "2023_24": {
-          "OJHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
         }
       },
       "stats_by_league_2025_26": {
@@ -736,16 +942,56 @@
           "pim": 12
         }
       },
-      "stats_by_league_2023_24": {
+      "playoff_stats_by_league_2023_24": {
         "OJHL": {
-          "league": "OJHL",
-          "team": "Brantford 99ers",
-          "gp": 28,
+          "gp": 4,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "pim": 0,
+          "team": "King Rebellion",
+          "league": "OJHL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2023_24": {
+          "OJHL": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "OHL": {
+            "type": "nhl"
+          }
+        },
+        "2025_26": {
+          "OHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "OHL": {
+          "gp": 21,
           "g": 0,
-          "a": 7,
-          "pts": 7,
-          "p_gp": 0.25,
-          "pim": 22
+          "a": 3,
+          "pts": 3,
+          "plus_minus": 3,
+          "pim": 8,
+          "team": "Oshawa Generals",
+          "league": "OHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "OHL": {
+          "gp": 5,
+          "g": 0,
+          "a": 3,
+          "pts": 3,
+          "plus_minus": -5,
+          "pim": 4,
+          "team": "Niagara IceDogs",
+          "league": "OHL"
         }
       }
     },
@@ -771,10 +1017,30 @@
           "player_id": null
         }
       ],
+      "playoff_stats_by_league_2025_26": {
+        "WJC-20": {
+          "gp": 5,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "plus_minus": -1,
+          "pim": 2,
+          "team": "USA U20",
+          "league": "WJC-20"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2025_26": {
+          "WJC-20": {
+            "type": "snapshot",
+            "as_of": "2026-12-23"
+          }
+        }
+      },
       "comparable": "Shane Pinto / Josh Norris",
       "expectation_status": "Far Exceeding",
       "wjc_roster": true,
-      "notes": "Already at 75% of last year's point total; at Team USA 2027 WJC camp (Dec 15–17) as returning forward.",
+      "notes": "Already at 75% of last year's point total; at Team USA 2027 WJC camp (Dec 15\u201317) as returning forward.",
       "stats_by_league_2023_24": {
         "NTDP": {
           "league": "NTDP",
@@ -801,32 +1067,32 @@
         "2023_24": {
           "NTDP": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "USHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2024_25": {
           "NTDP": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "USHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "NCAA": {
-            "type": "ncaa"
+            "as_of": "2026-12-21"
           }
         },
         "2025_26": {
           "NCAA": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NCAA": {
+            "type": "ncaa"
           }
         }
       },
@@ -854,19 +1120,6 @@
           "pim": 18
         }
       },
-      "stats_by_league_2026_27": {
-        "NCAA": {
-          "team": "Univ. of Michigan",
-          "league": "NCAA",
-          "gp": 17,
-          "g": 7,
-          "a": 8,
-          "pts": 15,
-          "p_gp": 0.88,
-          "plus_minus": 8,
-          "pim": 20
-        }
-      },
       "stats_by_league_2025_26": {
         "NCAA": {
           "league": "NCAA",
@@ -878,6 +1131,19 @@
           "p_gp": 0.5,
           "plus_minus": 2,
           "pim": 28
+        }
+      },
+      "stats_by_league_2026_27": {
+        "NCAA": {
+          "team": "Univ. of Michigan",
+          "league": "NCAA",
+          "gp": 17,
+          "g": 7,
+          "a": 8,
+          "pts": 15,
+          "p_gp": 0.88,
+          "plus_minus": 8,
+          "pim": 20
         }
       }
     },
@@ -906,7 +1172,7 @@
       "comparable": null,
       "expectation_status": "Adjusting / Recognized",
       "wjc_roster": true,
-      "notes": "Modest freshman offense; competing for final roster spot at Team USA 2027 WJC camp (Dec 15–17).",
+      "notes": "Modest freshman offense; competing for final roster spot at Team USA 2027 WJC camp (Dec 15\u201317).",
       "stats_by_league_2023_24": {
         "USHS-Prep": {
           "league": "USHS-Prep",
@@ -941,36 +1207,36 @@
         "2023_24": {
           "USHS-Prep": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "NTDP": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "USHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2024_25": {
           "USHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "NTDP": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "NCAA": {
-            "type": "ncaa"
+            "as_of": "2026-12-21"
           }
         },
         "2025_26": {
           "QMJHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NCAA": {
+            "type": "ncaa"
           }
         }
       },
@@ -996,6 +1262,19 @@
           "pim": 4
         }
       },
+      "stats_by_league_2025_26": {
+        "QMJHL": {
+          "league": "QMJHL",
+          "team": "Moncton Wildcats",
+          "gp": 54,
+          "g": 31,
+          "a": 37,
+          "pts": 68,
+          "p_gp": 1.26,
+          "plus_minus": 25,
+          "pim": 62
+        }
+      },
       "stats_by_league_2026_27": {
         "NCAA": {
           "team": "Boston College",
@@ -1009,17 +1288,23 @@
           "pim": 8
         }
       },
-      "stats_by_league_2025_26": {
+      "playoff_stats_by_league_2025_26": {
         "QMJHL": {
-          "league": "QMJHL",
+          "gp": 21,
+          "g": 10,
+          "a": 20,
+          "pts": 30,
+          "plus_minus": 13,
+          "pim": 14,
           "team": "Moncton Wildcats",
-          "gp": 54,
-          "g": 31,
-          "a": 37,
-          "pts": 68,
-          "p_gp": 1.26,
-          "plus_minus": 25,
-          "pim": 62
+          "league": "QMJHL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2025_26": {
+          "QMJHL": {
+            "type": "nhl"
+          }
         }
       }
     },
@@ -1051,7 +1336,7 @@
       ],
       "comparable": null,
       "expectation_status": "Exceeding",
-      "notes": "11 KHL games (3A, +3) plus 11 pts (+10) across 22 MHL outings (33 total GP, 14 PTS, +13).",
+      "notes": "9 KHL games (2A, +3) plus 11 pts (+10) across 22 MHL outings (31 total GP, 13 PTS, +13).",
       "stats_by_league_2023_24": {
         "MHL": {
           "league": "MHL",
@@ -1067,33 +1352,33 @@
         "2023_24": {
           "MHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2024_25": {
           "MHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2025_26": {
           "MHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "KHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2026_27": {
           "MHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "KHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         }
       },
@@ -1127,7 +1412,7 @@
           "g": 0,
           "a": 0,
           "pts": 0,
-          "p_gp": 0,
+          "p_gp": 0.0,
           "plus_minus": 2,
           "pim": 2
         }
@@ -1146,12 +1431,65 @@
         "KHL": {
           "league": "KHL",
           "team": "Lokomotiv Yaroslavl",
-          "gp": 11,
+          "gp": 9,
           "g": 0,
-          "a": 3,
-          "pts": 3,
+          "a": 2,
+          "pts": 2,
           "plus_minus": 3,
           "pim": 4
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "MHL": {
+          "gp": 12,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "plus_minus": -4,
+          "pim": 4,
+          "team": "Loko Yaroslavl",
+          "league": "MHL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2023_24": {
+          "MHL": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "MHL": {
+            "type": "nhl"
+          }
+        },
+        "2025_26": {
+          "MHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "MHL": {
+          "gp": 8,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": 1,
+          "pim": 4,
+          "team": "Loko Yaroslavl",
+          "league": "MHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "MHL": {
+          "gp": 9,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "plus_minus": 7,
+          "pim": 6,
+          "team": "Loko Yaroslavl",
+          "league": "MHL"
         }
       }
     },
@@ -1180,44 +1518,6 @@
       "comparable": null,
       "expectation_status": "Below / Slow Start",
       "notes": "Depth NCAA role at Denver.",
-      "stats_by_league_2026_27": {
-        "NCAA": {
-          "team": "Univ. of Denver",
-          "league": "NCAA",
-          "gp": 12,
-          "g": 1,
-          "a": 1,
-          "pts": 2,
-          "p_gp": 0.17,
-          "plus_minus": 2,
-          "pim": 6
-        }
-      },
-      "stats_sources_by_league": {
-        "2026_27": {
-          "NCAA": {
-            "type": "ncaa"
-          }
-        },
-        "2023_24": {
-          "BCHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2024_25": {
-          "BCHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
       "stats_by_league_2023_24": {
         "BCHL": {
           "league": "BCHL",
@@ -1228,6 +1528,31 @@
           "pts": 19,
           "p_gp": 0.39,
           "pim": 18
+        }
+      },
+      "stats_sources_by_league": {
+        "2023_24": {
+          "BCHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "BCHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NCAA": {
+            "type": "ncaa"
+          }
         }
       },
       "stats_by_league_2024_25": {
@@ -1250,9 +1575,73 @@
           "g": 29,
           "a": 34,
           "pts": 63,
-          "p_gp": 1,
+          "p_gp": 1.0,
           "plus_minus": 28,
           "pim": 31
+        }
+      },
+      "stats_by_league_2026_27": {
+        "NCAA": {
+          "team": "Univ. of Denver",
+          "league": "NCAA",
+          "gp": 12,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "p_gp": 0.17,
+          "plus_minus": 2,
+          "pim": 6
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2023_24": {
+          "BCHL": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "BCHL": {
+            "type": "nhl"
+          }
+        },
+        "2025_26": {
+          "WHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "BCHL": {
+          "gp": 22,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "pim": 10,
+          "team": "Penticton Vees",
+          "league": "BCHL"
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "BCHL": {
+          "gp": 14,
+          "g": 5,
+          "a": 12,
+          "pts": 17,
+          "pim": 10,
+          "team": "Penticton Vees",
+          "league": "BCHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "WHL": {
+          "gp": 16,
+          "g": 4,
+          "a": 2,
+          "pts": 6,
+          "plus_minus": -1,
+          "pim": 8,
+          "team": "Prince Albert Raiders",
+          "league": "WHL"
         }
       }
     },
@@ -1307,32 +1696,32 @@
         "2023_24": {
           "NTDP": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "USHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2024_25": {
           "NTDP": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "USHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "NCAA": {
-            "type": "ncaa"
+            "as_of": "2026-12-21"
           }
         },
         "2025_26": {
           "NCAA": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NCAA": {
+            "type": "ncaa"
           }
         }
       },
@@ -1360,19 +1749,6 @@
           "pim": 18
         }
       },
-      "stats_by_league_2026_27": {
-        "NCAA": {
-          "team": "Harvard Univ.",
-          "league": "NCAA",
-          "gp": 12,
-          "g": 1,
-          "a": 2,
-          "pts": 3,
-          "p_gp": 0.25,
-          "plus_minus": -3,
-          "pim": 6
-        }
-      },
       "stats_by_league_2025_26": {
         "NCAA": {
           "league": "NCAA",
@@ -1384,6 +1760,19 @@
           "p_gp": 0.53,
           "plus_minus": -9,
           "pim": 21
+        }
+      },
+      "stats_by_league_2026_27": {
+        "NCAA": {
+          "team": "Harvard Univ.",
+          "league": "NCAA",
+          "gp": 12,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "p_gp": 0.25,
+          "plus_minus": -3,
+          "pim": 6
         }
       }
     },
@@ -1410,7 +1799,7 @@
       ],
       "comparable": "Kirill Marchenko / Valeri Nichushkin",
       "expectation_status": "Stalled by Injury (Progressing)",
-      "notes": "On IR since Oct 22 (left arm); traveling with Sharks on 3-game road trip (Dec 16–22), close to full team practice.",
+      "notes": "On IR since Oct 22 (left arm); traveling with Sharks on 3-game road trip (Dec 16\u201322), close to full team practice.",
       "stats_by_league_2022_23": {
         "MHL": {
           "league": "MHL",
@@ -1419,7 +1808,7 @@
           "g": 18,
           "a": 20,
           "pts": 38,
-          "p_gp": 1,
+          "p_gp": 1.0,
           "plus_minus": 17,
           "pim": 20
         },
@@ -1439,42 +1828,42 @@
         "2022_23": {
           "MHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "KHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2023_24": {
           "KHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "MHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2024_25": {
           "OHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "AHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "NHL": {
-            "type": "nhl"
+            "as_of": "2026-12-21"
           }
         },
         "2025_26": {
           "NHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NHL": {
+            "type": "nhl"
           }
         }
       },
@@ -1526,6 +1915,17 @@
           "pim": 0
         }
       },
+      "stats_by_league_2025_26": {
+        "NHL": {
+          "league": "NHL",
+          "team": "San Jose Sharks",
+          "gp": 28,
+          "g": 9,
+          "a": 10,
+          "pts": 19,
+          "p_gp": 0.68
+        }
+      },
       "stats_by_league_2026_27": {
         "NHL": {
           "team": "San Jose Sharks",
@@ -1538,15 +1938,70 @@
           "league": "NHL"
         }
       },
-      "stats_by_league_2025_26": {
-        "NHL": {
-          "league": "NHL",
-          "team": "San Jose Sharks",
-          "gp": 28,
-          "g": 9,
-          "a": 10,
-          "pts": 19,
-          "p_gp": 0.68
+      "playoff_stats_sources_by_league": {
+        "2023_24": {
+          "KHL": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "OHL": {
+            "type": "nhl"
+          },
+          "AHL": {
+            "type": "nhl"
+          }
+        },
+        "2025_26": {
+          "AHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "KHL": {
+          "gp": 10,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": 0,
+          "pim": 0,
+          "team": "Dynamo Moskva",
+          "league": "KHL"
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "OHL": {
+          "gp": 5,
+          "g": 2,
+          "a": 4,
+          "pts": 6,
+          "plus_minus": -12,
+          "pim": 6,
+          "team": "Saginaw Spirit",
+          "league": "OHL"
+        },
+        "AHL": {
+          "gp": 1,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "plus_minus": 0,
+          "pim": 0,
+          "team": "San Jose Barracuda",
+          "league": "AHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "AHL": {
+          "gp": 2,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "plus_minus": -3,
+          "pim": 0,
+          "team": "San Jose Barracuda",
+          "league": "AHL"
         }
       }
     },
@@ -1574,10 +2029,70 @@
       "comparable": null,
       "expectation_status": "Trending Up",
       "notes": "4-point breakout (1G, 3A) Dec 1 vs Bakersfield; climbing AHL scoring pace.",
+      "stats_by_league_2022_23": {
+        "J18 Region": {
+          "league": "J18 Region",
+          "team": "V\u00e4xj\u00f6 Lakers HC J18",
+          "gp": 16,
+          "g": 7,
+          "a": 8,
+          "pts": 15,
+          "p_gp": 0.94,
+          "plus_minus": 16,
+          "pim": 10
+        }
+      },
+      "stats_sources_by_league": {
+        "2022_23": {
+          "J18 Region": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "J20 Nationell": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "J18 Region": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "SHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "HockeyAllsvenskan": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "J20 Nationell": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "Liiga": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "SHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "AHL": {
+            "type": "hockeytech"
+          }
+        }
+      },
       "stats_by_league_2023_24": {
         "J20 Nationell": {
           "league": "J20 Nationell",
-          "team": "Växjö Lakers HC J20",
+          "team": "V\u00e4xj\u00f6 Lakers HC J20",
           "gp": 43,
           "g": 11,
           "a": 31,
@@ -1588,7 +2103,7 @@
         },
         "J18 Region": {
           "league": "J18 Region",
-          "team": "Växjö Lakers HC J18",
+          "team": "V\u00e4xj\u00f6 Lakers HC J18",
           "gp": 3,
           "g": 0,
           "a": 1,
@@ -1598,57 +2113,10 @@
           "pim": 4
         }
       },
-      "stats_sources_by_league": {
-        "2023_24": {
-          "J20 Nationell": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          },
-          "J18 Region": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2024_25": {
-          "SHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          },
-          "HockeyAllsvenskan": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          },
-          "J20 Nationell": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          },
-          "Liiga": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "AHL": {
-            "type": "hockeytech"
-          }
-        },
-        "2022_23": {
-          "J18 Region": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "SHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
       "stats_by_league_2024_25": {
         "SHL": {
           "league": "SHL",
-          "team": "Växjö Lakers HC",
+          "team": "V\u00e4xj\u00f6 Lakers HC",
           "gp": 16,
           "g": 1,
           "a": 4,
@@ -1670,7 +2138,7 @@
         },
         "J20 Nationell": {
           "league": "J20 Nationell",
-          "team": "Växjö Lakers HC J20",
+          "team": "V\u00e4xj\u00f6 Lakers HC J20",
           "gp": 8,
           "g": 3,
           "a": 11,
@@ -1691,6 +2159,19 @@
           "pim": 2
         }
       },
+      "stats_by_league_2025_26": {
+        "SHL": {
+          "league": "SHL",
+          "team": "V\u00e4xj\u00f6 Lakers HC",
+          "gp": 32,
+          "g": 3,
+          "a": 10,
+          "pts": 13,
+          "p_gp": 0.41,
+          "plus_minus": 3,
+          "pim": 14
+        }
+      },
       "stats_by_league_2026_27": {
         "AHL": {
           "team": "San Jose Barracuda",
@@ -1703,30 +2184,96 @@
           "league": "AHL"
         }
       },
-      "stats_by_league_2022_23": {
-        "J18 Region": {
-          "league": "J18 Region",
-          "team": "Växjö Lakers HC J18",
-          "gp": 16,
-          "g": 7,
-          "a": 8,
-          "pts": 15,
-          "p_gp": 0.94,
-          "plus_minus": 16,
-          "pim": 10
+      "playoff_stats_sources_by_league": {
+        "2022_23": {
+          "J20 Nationell": {
+            "type": "nhl"
+          },
+          "J18 Nationell": {
+            "type": "nhl"
+          }
+        },
+        "2023_24": {
+          "J20 Nationell": {
+            "type": "nhl"
+          },
+          "J18 Nationell": {
+            "type": "nhl"
+          }
+        },
+        "2025_26": {
+          "WJC-20": {
+            "type": "nhl"
+          },
+          "SHL": {
+            "type": "nhl"
+          }
         }
       },
-      "stats_by_league_2025_26": {
+      "playoff_stats_by_league_2022_23": {
+        "J20 Nationell": {
+          "gp": 3,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": 0,
+          "pim": 0,
+          "team": "V\u00e4xj\u00f6 Lakers HC U20",
+          "league": "J20 Nationell"
+        },
+        "J18 Nationell": {
+          "gp": 3,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "plus_minus": 0,
+          "pim": 2,
+          "team": "V\u00e4xj\u00f6 Lakers HC U18",
+          "league": "J18 Nationell"
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "J20 Nationell": {
+          "gp": 5,
+          "g": 0,
+          "a": 3,
+          "pts": 3,
+          "plus_minus": 1,
+          "pim": 2,
+          "team": "V\u00e4xj\u00f6 Lakers HC U20",
+          "league": "J20 Nationell"
+        },
+        "J18 Nationell": {
+          "gp": 4,
+          "g": 0,
+          "a": 6,
+          "pts": 6,
+          "plus_minus": 4,
+          "pim": 2,
+          "team": "V\u00e4xj\u00f6 Lakers HC U18",
+          "league": "J18 Nationell"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "WJC-20": {
+          "gp": 7,
+          "g": 1,
+          "a": 5,
+          "pts": 6,
+          "plus_minus": 6,
+          "pim": 2,
+          "team": "Sweden U20",
+          "league": "WJC-20"
+        },
         "SHL": {
-          "league": "SHL",
-          "team": "Växjö Lakers HC",
-          "gp": 32,
-          "g": 3,
-          "a": 10,
-          "pts": 13,
-          "p_gp": 0.41,
-          "plus_minus": 3,
-          "pim": 14
+          "gp": 10,
+          "g": 2,
+          "a": 4,
+          "pts": 6,
+          "plus_minus": 0,
+          "pim": 2,
+          "team": "V\u00e4xj\u00f6 Lakers HC",
+          "league": "SHL"
         }
       }
     },
@@ -1754,49 +2301,6 @@
       "comparable": null,
       "expectation_status": "Adjusting",
       "notes": "Added 2 assists over last 2 AHL games (0.31 P/GP); settling into physical rookie pro role.",
-      "stats_by_league_2026_27": {
-        "AHL": {
-          "team": "San Jose Barracuda",
-          "gp": 29,
-          "g": 1,
-          "a": 8,
-          "pts": 9,
-          "plus_minus": -2,
-          "pim": 24,
-          "league": "AHL"
-        }
-      },
-      "stats_sources_by_league": {
-        "2026_27": {
-          "AHL": {
-            "type": "hockeytech"
-          }
-        },
-        "2022_23": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2023_24": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2024_25": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
       "stats_by_league_2022_23": {
         "WHL": {
           "league": "WHL",
@@ -1808,6 +2312,37 @@
           "p_gp": 0.47,
           "plus_minus": -11,
           "pim": 22
+        }
+      },
+      "stats_sources_by_league": {
+        "2022_23": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "AHL": {
+            "type": "hockeytech"
+          }
         }
       },
       "stats_by_league_2023_24": {
@@ -1848,6 +2383,71 @@
           "plus_minus": 14,
           "pim": 80
         }
+      },
+      "stats_by_league_2026_27": {
+        "AHL": {
+          "team": "San Jose Barracuda",
+          "gp": 29,
+          "g": 1,
+          "a": 8,
+          "pts": 9,
+          "plus_minus": -2,
+          "pim": 24,
+          "league": "AHL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2022_23": {
+          "WHL": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "WHL": {
+            "type": "nhl"
+          }
+        },
+        "2025_26": {
+          "WHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2022_23": {
+        "WHL": {
+          "gp": 5,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "plus_minus": -3,
+          "pim": 0,
+          "team": "Calgary Hitmen",
+          "league": "WHL"
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "WHL": {
+          "gp": 11,
+          "g": 5,
+          "a": 1,
+          "pts": 6,
+          "plus_minus": 2,
+          "pim": 8,
+          "team": "Calgary Hitmen",
+          "league": "WHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "WHL": {
+          "gp": 8,
+          "g": 2,
+          "a": 2,
+          "pts": 4,
+          "plus_minus": 0,
+          "pim": 6,
+          "team": "Kelowna Rockets",
+          "league": "WHL"
+        }
       }
     },
     {
@@ -1875,63 +2475,6 @@
       "comparable": null,
       "expectation_status": "Exceeding",
       "notes": "Strong 0.50 P/GP, 5 goals, and +10 rating as a 6'4\" college blueliner.",
-      "stats_by_league_2025_26": {
-        "NCAA": {
-          "league": "NCAA",
-          "team": "Colorado College",
-          "gp": 29,
-          "g": 3,
-          "a": 8,
-          "pts": 11,
-          "p_gp": 0.38,
-          "plus_minus": -2,
-          "pim": 16
-        }
-      },
-      "stats_sources_by_league": {
-        "2025_26": {
-          "NCAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "NCAA": {
-            "type": "ncaa"
-          }
-        },
-        "2022_23": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2023_24": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2024_25": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
-      "stats_by_league_2026_27": {
-        "NCAA": {
-          "team": "Colorado College",
-          "league": "NCAA",
-          "gp": 20,
-          "g": 5,
-          "a": 5,
-          "pts": 10,
-          "p_gp": 0.5,
-          "plus_minus": 10,
-          "pim": 12
-        }
-      },
       "stats_by_league_2022_23": {
         "WHL": {
           "league": "WHL",
@@ -1943,6 +2486,37 @@
           "p_gp": 0.18,
           "plus_minus": -20,
           "pim": 19
+        }
+      },
+      "stats_sources_by_league": {
+        "2022_23": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "NCAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NCAA": {
+            "type": "ncaa"
+          }
         }
       },
       "stats_by_league_2023_24": {
@@ -1969,6 +2543,85 @@
           "p_gp": 0.55,
           "plus_minus": -3,
           "pim": 84
+        }
+      },
+      "stats_by_league_2025_26": {
+        "NCAA": {
+          "league": "NCAA",
+          "team": "Colorado College",
+          "gp": 29,
+          "g": 3,
+          "a": 8,
+          "pts": 11,
+          "p_gp": 0.38,
+          "plus_minus": -2,
+          "pim": 16
+        }
+      },
+      "stats_by_league_2026_27": {
+        "NCAA": {
+          "team": "Colorado College",
+          "league": "NCAA",
+          "gp": 20,
+          "g": 5,
+          "a": 5,
+          "pts": 10,
+          "p_gp": 0.5,
+          "plus_minus": 10,
+          "pim": 12
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2022_23": {
+          "WHL": {
+            "type": "nhl"
+          }
+        },
+        "2023_24": {
+          "WHL": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "WHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2022_23": {
+        "WHL": {
+          "gp": 4,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": -8,
+          "pim": 4,
+          "team": "Vancouver Giants",
+          "league": "WHL"
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "WHL": {
+          "gp": 5,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "plus_minus": -3,
+          "pim": 8,
+          "team": "Vancouver Giants",
+          "league": "WHL"
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "WHL": {
+          "gp": 5,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "plus_minus": 0,
+          "pim": 0,
+          "team": "Vancouver Giants",
+          "league": "WHL"
         }
       }
     },
@@ -1997,63 +2650,6 @@
       "comparable": null,
       "expectation_status": "Exceeding",
       "notes": "Solid 0.41 P/GP impact as a 6'4\" college defenseman.",
-      "stats_by_league_2025_26": {
-        "NCAA": {
-          "league": "NCAA",
-          "team": "UMass-Lowell",
-          "gp": 35,
-          "g": 4,
-          "a": 6,
-          "pts": 10,
-          "p_gp": 0.29,
-          "plus_minus": -6,
-          "pim": 14
-        }
-      },
-      "stats_sources_by_league": {
-        "2025_26": {
-          "NCAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "NCAA": {
-            "type": "ncaa"
-          }
-        },
-        "2022_23": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2023_24": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2024_25": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
-      "stats_by_league_2026_27": {
-        "NCAA": {
-          "team": "UMass-Lowell",
-          "league": "NCAA",
-          "gp": 17,
-          "g": 1,
-          "a": 6,
-          "pts": 7,
-          "p_gp": 0.41,
-          "plus_minus": -3,
-          "pim": 12
-        }
-      },
       "stats_by_league_2022_23": {
         "WHL": {
           "league": "WHL",
@@ -2065,6 +2661,37 @@
           "p_gp": 0.22,
           "plus_minus": -19,
           "pim": 66
+        }
+      },
+      "stats_sources_by_league": {
+        "2022_23": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "NCAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NCAA": {
+            "type": "ncaa"
+          }
         }
       },
       "stats_by_league_2023_24": {
@@ -2092,6 +2719,68 @@
           "plus_minus": 24,
           "pim": 32
         }
+      },
+      "stats_by_league_2025_26": {
+        "NCAA": {
+          "league": "NCAA",
+          "team": "UMass-Lowell",
+          "gp": 35,
+          "g": 4,
+          "a": 6,
+          "pts": 10,
+          "p_gp": 0.29,
+          "plus_minus": -6,
+          "pim": 14
+        }
+      },
+      "stats_by_league_2026_27": {
+        "NCAA": {
+          "team": "UMass-Lowell",
+          "league": "NCAA",
+          "gp": 17,
+          "g": 1,
+          "a": 6,
+          "pts": 7,
+          "p_gp": 0.41,
+          "plus_minus": -3,
+          "pim": 12
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2023_24": {
+          "WHL": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "WHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "WHL": {
+          "gp": 4,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "plus_minus": 0,
+          "pim": 2,
+          "team": "Victoria Royals",
+          "league": "WHL"
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "WHL": {
+          "gp": 11,
+          "g": 0,
+          "a": 6,
+          "pts": 6,
+          "plus_minus": 2,
+          "pim": 10,
+          "team": "Victoria Royals",
+          "league": "WHL"
+        }
       }
     },
     {
@@ -2118,84 +2807,6 @@
       "comparable": "Tyson Foerster / Jake Neighbours",
       "expectation_status": "Derailed by Injury (Progressing)",
       "notes": "Facial injury from Rookie Faceoff; traveling with Sharks on road trip in orange non-contact jersey, week-to-week.",
-      "stats_by_league_2024_25": {
-        "OHL": {
-          "league": "OHL",
-          "team": "Sudbury Wolves",
-          "gp": 33,
-          "g": 30,
-          "a": 29,
-          "pts": 59,
-          "p_gp": 1.79,
-          "plus_minus": 1,
-          "pim": 14
-        },
-        "AHL": {
-          "league": "AHL",
-          "team": "San Jose Barracuda",
-          "gp": 3,
-          "g": 0,
-          "a": 0,
-          "pts": 0,
-          "p_gp": 0,
-          "plus_minus": 0,
-          "pim": 4
-        }
-      },
-      "stats_sources_by_league": {
-        "2024_25": {
-          "OHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          },
-          "AHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "AHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2021_22": {
-          "OHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2022_23": {
-          "OHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2023_24": {
-          "OHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "AHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
-      "stats_by_league_2026_27": {
-        "AHL": {
-          "league": "AHL",
-          "team": "San Jose Barracuda",
-          "gp": 0,
-          "g": 0,
-          "a": 0,
-          "pts": 0,
-          "plus_minus": 0,
-          "pim": 0
-        }
-      },
       "stats_by_league_2021_22": {
         "OHL": {
           "league": "OHL",
@@ -2207,6 +2818,48 @@
           "p_gp": 0.62,
           "plus_minus": -21,
           "pim": 70
+        }
+      },
+      "stats_sources_by_league": {
+        "2021_22": {
+          "OHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2022_23": {
+          "OHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "OHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "OHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
         }
       },
       "stats_by_league_2022_23": {
@@ -2235,6 +2888,30 @@
           "pim": 72
         }
       },
+      "stats_by_league_2024_25": {
+        "OHL": {
+          "league": "OHL",
+          "team": "Sudbury Wolves",
+          "gp": 33,
+          "g": 30,
+          "a": 29,
+          "pts": 59,
+          "p_gp": 1.79,
+          "plus_minus": 1,
+          "pim": 14
+        },
+        "AHL": {
+          "league": "AHL",
+          "team": "San Jose Barracuda",
+          "gp": 3,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "p_gp": 0,
+          "plus_minus": 0,
+          "pim": 4
+        }
+      },
       "stats_by_league_2025_26": {
         "AHL": {
           "league": "AHL",
@@ -2244,6 +2921,101 @@
           "a": 24,
           "pts": 45,
           "p_gp": 0.74
+        }
+      },
+      "stats_by_league_2026_27": {
+        "AHL": {
+          "league": "AHL",
+          "team": "San Jose Barracuda",
+          "gp": 0,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": 0,
+          "pim": 0
+        }
+      },
+      "playoff_stats_by_league_2022_23": {
+        "OHL": {
+          "gp": 4,
+          "g": 1,
+          "a": 3,
+          "pts": 4,
+          "plus_minus": -5,
+          "pim": 6,
+          "team": "Sudbury Wolves",
+          "league": "OHL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2022_23": {
+          "OHL": {
+            "type": "nhl"
+          }
+        },
+        "2023_24": {
+          "OHL": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "OHL": {
+            "type": "nhl"
+          },
+          "AHL": {
+            "type": "nhl"
+          }
+        },
+        "2025_26": {
+          "AHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "OHL": {
+          "gp": 8,
+          "g": 2,
+          "a": 8,
+          "pts": 10,
+          "plus_minus": -6,
+          "pim": 2,
+          "team": "Sudbury Wolves",
+          "league": "OHL"
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "OHL": {
+          "gp": 3,
+          "g": 1,
+          "a": 3,
+          "pts": 4,
+          "plus_minus": 1,
+          "pim": 0,
+          "team": "Sudbury Wolves",
+          "league": "OHL"
+        },
+        "AHL": {
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": 0,
+          "pim": 0,
+          "team": "San Jose Barracuda",
+          "league": "AHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "AHL": {
+          "gp": 2,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": -1,
+          "pim": 0,
+          "team": "San Jose Barracuda",
+          "league": "AHL"
         }
       }
     },
@@ -2276,96 +3048,6 @@
       "comparable": "Vince Dunn / Shayne Gostisbehere",
       "expectation_status": "Rebounding",
       "notes": "Added 1G, 1A in mid-December Sharks wins (6 pts in 20 NHL GP, 0.30 P/GP); holding regular NHL minutes.",
-      "stats_by_league_2024_25": {
-        "AHL": {
-          "league": "AHL",
-          "team": "San Jose Barracuda",
-          "gp": 64,
-          "g": 16,
-          "a": 36,
-          "pts": 52,
-          "p_gp": 0.81,
-          "plus_minus": -7,
-          "pim": 28
-        },
-        "NHL": {
-          "league": "NHL",
-          "team": "San Jose Sharks",
-          "gp": 6,
-          "g": 0,
-          "a": 2,
-          "pts": 2,
-          "p_gp": 0.33,
-          "plus_minus": -4,
-          "pim": 8
-        }
-      },
-      "stats_sources_by_league": {
-        "2024_25": {
-          "AHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          },
-          "NHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "NHL": {
-            "type": "nhl"
-          },
-          "AHL": {
-            "type": "hockeytech"
-          }
-        },
-        "2021_22": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2022_23": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2023_24": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "AHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
-      "stats_by_league_2026_27": {
-        "NHL": {
-          "team": "San Jose Sharks",
-          "gp": 21,
-          "g": 2,
-          "a": 4,
-          "pts": 6,
-          "plus_minus": -5,
-          "pim": 10,
-          "league": "NHL"
-        },
-        "AHL": {
-          "team": "San Jose Barracuda",
-          "gp": 12,
-          "g": 4,
-          "a": 3,
-          "pts": 7,
-          "plus_minus": -5,
-          "pim": 0,
-          "league": "AHL"
-        }
-      },
       "stats_by_league_2021_22": {
         "WHL": {
           "league": "WHL",
@@ -2377,6 +3059,50 @@
           "p_gp": 0.57,
           "plus_minus": 32,
           "pim": 12
+        }
+      },
+      "stats_sources_by_league": {
+        "2021_22": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2022_23": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "NHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NHL": {
+            "type": "nhl"
+          },
+          "AHL": {
+            "type": "hockeytech"
+          }
         }
       },
       "stats_by_league_2022_23": {
@@ -2405,6 +3131,30 @@
           "pim": 34
         }
       },
+      "stats_by_league_2024_25": {
+        "AHL": {
+          "league": "AHL",
+          "team": "San Jose Barracuda",
+          "gp": 64,
+          "g": 16,
+          "a": 36,
+          "pts": 52,
+          "p_gp": 0.81,
+          "plus_minus": -7,
+          "pim": 28
+        },
+        "NHL": {
+          "league": "NHL",
+          "team": "San Jose Sharks",
+          "gp": 6,
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "p_gp": 0.33,
+          "plus_minus": -4,
+          "pim": 8
+        }
+      },
       "stats_by_league_2025_26": {
         "AHL": {
           "league": "AHL",
@@ -2415,11 +3165,120 @@
           "pts": 43,
           "p_gp": 0.64
         }
+      },
+      "stats_by_league_2026_27": {
+        "NHL": {
+          "team": "San Jose Sharks",
+          "gp": 22,
+          "g": 2,
+          "a": 4,
+          "pts": 6,
+          "plus_minus": -6,
+          "pim": 10,
+          "league": "NHL"
+        },
+        "AHL": {
+          "team": "San Jose Barracuda",
+          "gp": 12,
+          "g": 4,
+          "a": 3,
+          "pts": 7,
+          "plus_minus": -5,
+          "pim": 0,
+          "league": "AHL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2021_22": {
+          "WHL": {
+            "type": "nhl"
+          }
+        },
+        "2022_23": {
+          "WHL": {
+            "type": "nhl"
+          }
+        },
+        "2023_24": {
+          "WHL": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "AHL": {
+            "type": "hockeytech"
+          }
+        },
+        "2025_26": {
+          "AHL": {
+            "type": "hockeytech"
+          }
+        }
+      },
+      "playoff_stats_by_league_2021_22": {
+        "WHL": {
+          "gp": 11,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "plus_minus": 0,
+          "pim": 6,
+          "team": "Portland Winterhawks",
+          "league": "WHL"
+        }
+      },
+      "playoff_stats_by_league_2022_23": {
+        "WHL": {
+          "gp": 9,
+          "g": 1,
+          "a": 6,
+          "pts": 7,
+          "plus_minus": -6,
+          "pim": 10,
+          "team": "Portland Winterhawks",
+          "league": "WHL"
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "WHL": {
+          "gp": 13,
+          "g": 3,
+          "a": 10,
+          "pts": 13,
+          "plus_minus": -1,
+          "pim": 16,
+          "team": "Portland Winterhawks",
+          "league": "WHL"
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "AHL": {
+          "gp": 6,
+          "g": 0,
+          "a": 3,
+          "pts": 3,
+          "plus_minus": -4,
+          "pim": 6,
+          "team": "San Jose Barracuda",
+          "league": "AHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "AHL": {
+          "gp": 2,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "plus_minus": -1,
+          "pim": 2,
+          "team": "San Jose Barracuda",
+          "league": "AHL"
+        }
       }
     },
     {
       "id": "axel-landen",
-      "name": "Axel Landén",
+      "name": "Axel Land\u00e9n",
       "position": "RHD",
       "is_goalie": false,
       "age": 21,
@@ -2471,7 +3330,7 @@
           "g": 0,
           "a": 0,
           "pts": 0,
-          "p_gp": 0,
+          "p_gp": 0.0,
           "plus_minus": 1,
           "pim": 2
         }
@@ -2480,7 +3339,7 @@
         "2021_22": {
           "J18 Region": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "J18 Nationell": {
             "type": "snapshot",
@@ -2488,47 +3347,47 @@
           },
           "J20 Nationell": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2022_23": {
           "J20 Nationell": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "J18 Region": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2023_24": {
           "SHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "J20 Nationell": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2024_25": {
           "HockeyAllsvenskan": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "SHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "AHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2025_26": {
           "Liiga": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2026_27": {
@@ -2645,6 +3504,102 @@
           "plus_minus": 10,
           "pim": 39
         }
+      },
+      "playoff_stats_by_league_2021_22": {
+        "J20 Nationell": {
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": 0,
+          "pim": 0,
+          "team": "HV71 J20",
+          "league": "J20 Nationell"
+        },
+        "J18 Nationell": {
+          "gp": 7,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": 0,
+          "pim": 4,
+          "team": "HV71 J18",
+          "league": "J18 Nationell"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2021_22": {
+          "J20 Nationell": {
+            "type": "nhl"
+          },
+          "J18 Nationell": {
+            "type": "nhl"
+          }
+        },
+        "2022_23": {
+          "J20 Nationell": {
+            "type": "nhl"
+          },
+          "J18 Nationell": {
+            "type": "nhl"
+          }
+        },
+        "2023_24": {
+          "J20 Nationell": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "HockeyAllsvenskan": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2022_23": {
+        "J20 Nationell": {
+          "gp": 4,
+          "g": 0,
+          "a": 3,
+          "pts": 3,
+          "plus_minus": 2,
+          "pim": 0,
+          "team": "HV71 J20",
+          "league": "J20 Nationell"
+        },
+        "J18 Nationell": {
+          "gp": 4,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "plus_minus": 0,
+          "pim": 4,
+          "team": "HV71 J18",
+          "league": "J18 Nationell"
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "J20 Nationell": {
+          "gp": 2,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": -1,
+          "pim": 2,
+          "team": "HV71 J20",
+          "league": "J20 Nationell"
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "HockeyAllsvenskan": {
+          "gp": 8,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": 1,
+          "pim": 4,
+          "team": "IK Oskarshamn",
+          "league": "HockeyAllsvenskan"
+        }
       }
     },
     {
@@ -2676,68 +3631,6 @@
       "comparable": "Torey Krug / Sean Walker",
       "expectation_status": "Exceeding",
       "notes": "0.69 P/GP in AHL since Dec 4 reassignment for heavy minutes; 2025-26 Sharks Prospect of the Year.",
-      "stats_by_league_2026_27": {
-        "AHL": {
-          "team": "San Jose Barracuda",
-          "gp": 18,
-          "g": 1,
-          "a": 13,
-          "pts": 14,
-          "plus_minus": -1,
-          "pim": 6,
-          "league": "AHL"
-        },
-        "NHL": {
-          "team": "San Jose Sharks",
-          "gp": 11,
-          "g": 1,
-          "a": 2,
-          "pts": 3,
-          "plus_minus": 0,
-          "pim": 0,
-          "league": "NHL"
-        }
-      },
-      "stats_sources_by_league": {
-        "2026_27": {
-          "AHL": {
-            "type": "hockeytech"
-          },
-          "NHL": {
-            "type": "nhl"
-          }
-        },
-        "2021_22": {
-          "USHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2022_23": {
-          "USHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2023_24": {
-          "NCAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2024_25": {
-          "NCAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "NCAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
       "stats_by_league_2021_22": {
         "USHL": {
           "league": "USHL",
@@ -2747,6 +3640,46 @@
           "a": 11,
           "pts": 18,
           "p_gp": 0.3
+        }
+      },
+      "stats_sources_by_league": {
+        "2021_22": {
+          "USHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2022_23": {
+          "USHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "NCAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "NCAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "NCAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "AHL": {
+            "type": "hockeytech"
+          },
+          "NHL": {
+            "type": "nhl"
+          }
         }
       },
       "stats_by_league_2022_23": {
@@ -2799,6 +3732,98 @@
           "p_gp": 0.91,
           "plus_minus": 24,
           "pim": 33
+        }
+      },
+      "stats_by_league_2026_27": {
+        "AHL": {
+          "team": "San Jose Barracuda",
+          "gp": 18,
+          "g": 1,
+          "a": 13,
+          "pts": 14,
+          "plus_minus": -1,
+          "pim": 6,
+          "league": "AHL"
+        },
+        "NHL": {
+          "team": "San Jose Sharks",
+          "gp": 11,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "plus_minus": 0,
+          "pim": 0,
+          "league": "NHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "AHL": {
+          "gp": 1,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "plus_minus": 0,
+          "pim": 0,
+          "team": "San Jose Barracuda",
+          "league": "AHL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2025_26": {
+          "AHL": {
+            "type": "hockeytech"
+          }
+        },
+        "2021_22": {
+          "USHL": {
+            "type": "nhl"
+          }
+        },
+        "2022_23": {
+          "USHL": {
+            "type": "nhl"
+          }
+        },
+        "2023_24": {
+          "WJC-20": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2021_22": {
+        "USHL": {
+          "gp": 2,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": -1,
+          "pim": 0,
+          "team": "Cedar Rapids RoughRiders",
+          "league": "USHL"
+        }
+      },
+      "playoff_stats_by_league_2022_23": {
+        "USHL": {
+          "gp": 5,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "plus_minus": -6,
+          "pim": 4,
+          "team": "Cedar Rapids RoughRiders",
+          "league": "USHL"
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "WJC-20": {
+          "gp": 7,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "plus_minus": 3,
+          "pim": 4,
+          "team": "USA U20",
+          "league": "WJC-20"
         }
       }
     },
@@ -2853,54 +3878,41 @@
         "2021_22": {
           "16U AAA": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "T1EHL 16U": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
+          }
+        },
+        "2022_23": {
+          "USHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "USHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "USHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "NCAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
           }
         },
         "2026_27": {
           "NCAA": {
             "type": "ncaa"
           }
-        },
-        "2022_23": {
-          "USHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2023_24": {
-          "USHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2024_25": {
-          "USHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "NCAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
-      "stats_by_league_2026_27": {
-        "NCAA": {
-          "team": "Univ. of Notre Dame",
-          "league": "NCAA",
-          "gp": 16,
-          "g": 0,
-          "a": 0,
-          "pts": 0,
-          "p_gp": 0,
-          "plus_minus": -6,
-          "pim": 33
         }
       },
       "stats_by_league_2022_23": {
@@ -2953,6 +3965,72 @@
           "p_gp": 0.25,
           "plus_minus": 4,
           "pim": 14
+        }
+      },
+      "stats_by_league_2026_27": {
+        "NCAA": {
+          "team": "Univ. of Notre Dame",
+          "league": "NCAA",
+          "gp": 16,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "p_gp": 0.0,
+          "plus_minus": -6,
+          "pim": 33
+        }
+      },
+      "playoff_stats_by_league_2022_23": {
+        "USHL": {
+          "gp": 3,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": 1,
+          "pim": 0,
+          "team": "Waterloo Black Hawks",
+          "league": "USHL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2022_23": {
+          "USHL": {
+            "type": "nhl"
+          }
+        },
+        "2023_24": {
+          "USHL": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "USHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "USHL": {
+          "gp": 8,
+          "g": 2,
+          "a": 3,
+          "pts": 5,
+          "plus_minus": 6,
+          "pim": 6,
+          "team": "Muskegon Lumberjacks",
+          "league": "USHL"
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "USHL": {
+          "gp": 14,
+          "g": 1,
+          "a": 8,
+          "pts": 9,
+          "plus_minus": -8,
+          "pim": 4,
+          "team": "Muskegon Lumberjacks",
+          "league": "USHL"
         }
       }
     },
@@ -3009,8 +4087,71 @@
           "g": 2,
           "a": 4,
           "pts": 6,
-          "p_gp": 3,
+          "p_gp": 3.0,
           "pim": 0
+        }
+      },
+      "stats_sources_by_league": {
+        "2021_22": {
+          "MHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "Russia U17": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "Russia U18": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2022_23": {
+          "MHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "KHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "MHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "KHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "KHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "KHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        }
+      },
+      "stats_by_league_2022_23": {
+        "MHL": {
+          "league": "MHL",
+          "team": "MHK Dynamo Moskva",
+          "gp": 29,
+          "g": 13,
+          "a": 13,
+          "pts": 26,
+          "p_gp": 0.9,
+          "plus_minus": 5,
+          "pim": 8
         }
       },
       "stats_by_league_2023_24": {
@@ -3037,81 +4178,6 @@
           "pim": 2
         }
       },
-      "stats_sources_by_league": {
-        "2021_22": {
-          "MHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-21"
-          },
-          "Russia U17": {
-            "type": "snapshot",
-            "as_of": "2026-12-21"
-          },
-          "Russia U18": {
-            "type": "snapshot",
-            "as_of": "2026-12-21"
-          }
-        },
-        "2023_24": {
-          "KHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          },
-          "MHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "KHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2022_23": {
-          "MHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2024_25": {
-          "KHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "KHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
-      "stats_by_league_2026_27": {
-        "KHL": {
-          "league": "KHL",
-          "team": "Dynamo Moskva",
-          "gp": 15,
-          "g": 8,
-          "a": 5,
-          "pts": 13,
-          "plus_minus": 8,
-          "pim": 6
-        }
-      },
-      "stats_by_league_2022_23": {
-        "MHL": {
-          "league": "MHL",
-          "team": "MHK Dynamo Moskva",
-          "gp": 29,
-          "g": 13,
-          "a": 13,
-          "pts": 26,
-          "p_gp": 0.9,
-          "plus_minus": 5,
-          "pim": 8
-        }
-      },
       "stats_by_league_2024_25": {
         "KHL": {
           "league": "KHL",
@@ -3136,6 +4202,130 @@
           "p_gp": 0.2,
           "plus_minus": -3,
           "pim": 6
+        }
+      },
+      "stats_by_league_2026_27": {
+        "KHL": {
+          "league": "KHL",
+          "team": "Dynamo Moskva",
+          "gp": 15,
+          "g": 8,
+          "a": 5,
+          "pts": 13,
+          "plus_minus": 8,
+          "pim": 6
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2021_22": {
+          "MHL": {
+            "type": "nhl"
+          },
+          "Russia U18": {
+            "type": "nhl"
+          }
+        },
+        "2022_23": {
+          "MHL": {
+            "type": "nhl"
+          }
+        },
+        "2023_24": {
+          "KHL": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "KHL": {
+            "type": "nhl"
+          },
+          "VHL": {
+            "type": "nhl"
+          }
+        },
+        "2025_26": {
+          "KHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2021_22": {
+        "MHL": {
+          "gp": 6,
+          "g": 0,
+          "a": 4,
+          "pts": 4,
+          "plus_minus": 1,
+          "pim": 4,
+          "team": "MHK Dynamo Moskva",
+          "league": "MHL"
+        },
+        "Russia U18": {
+          "gp": 2,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "pim": 2,
+          "team": "Dynamo Moskva U18",
+          "league": "Russia U18"
+        }
+      },
+      "playoff_stats_by_league_2022_23": {
+        "MHL": {
+          "gp": 7,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "plus_minus": -6,
+          "pim": 2,
+          "team": "MHK Dynamo Moskva",
+          "league": "MHL"
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "KHL": {
+          "gp": 9,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "plus_minus": 1,
+          "pim": 0,
+          "team": "Dynamo Moskva",
+          "league": "KHL"
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "KHL": {
+          "gp": 14,
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "plus_minus": 0,
+          "pim": 2,
+          "team": "Dynamo Moskva",
+          "league": "KHL"
+        },
+        "VHL": {
+          "gp": 2,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "plus_minus": 0,
+          "pim": 0,
+          "team": "Dynamo St. Petersburg",
+          "league": "VHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "KHL": {
+          "gp": 2,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": -1,
+          "pim": 4,
+          "team": "Dynamo Moskva",
+          "league": "KHL"
         }
       }
     },
@@ -3171,7 +4361,7 @@
       "stats_by_league_2020_21": {
         "J20 Nationell": {
           "league": "J20 Nationell",
-          "team": "Linköping HC J20",
+          "team": "Link\u00f6ping HC J20",
           "gp": 15,
           "g": 5,
           "a": 7,
@@ -3182,12 +4372,12 @@
         },
         "SHL": {
           "league": "SHL",
-          "team": "Linköping HC",
+          "team": "Link\u00f6ping HC",
           "gp": 1,
           "g": 0,
           "a": 0,
           "pts": 0,
-          "p_gp": 0,
+          "p_gp": 0.0,
           "plus_minus": 0,
           "pim": 0
         }
@@ -3196,45 +4386,57 @@
         "2020_21": {
           "J20 Nationell": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "SHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2021_22": {
           "J20 Nationell": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "SHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "J18 Region": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2022_23": {
           "SHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "J20 Nationell": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2023_24": {
           "SHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "AHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
           }
         },
         "2026_27": {
@@ -3244,24 +4446,12 @@
           "NHL": {
             "type": "nhl"
           }
-        },
-        "2024_25": {
-          "AHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "AHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
         }
       },
       "stats_by_league_2021_22": {
         "J20 Nationell": {
           "league": "J20 Nationell",
-          "team": "Linköping HC J20",
+          "team": "Link\u00f6ping HC J20",
           "gp": 40,
           "g": 16,
           "a": 33,
@@ -3272,7 +4462,7 @@
         },
         "SHL": {
           "league": "SHL",
-          "team": "Linköping HC",
+          "team": "Link\u00f6ping HC",
           "gp": 15,
           "g": 1,
           "a": 1,
@@ -3283,7 +4473,7 @@
         },
         "J18 Region": {
           "league": "J18 Region",
-          "team": "Linköping HC J18",
+          "team": "Link\u00f6ping HC J18",
           "gp": 2,
           "g": 1,
           "a": 2,
@@ -3296,7 +4486,7 @@
       "stats_by_league_2022_23": {
         "SHL": {
           "league": "SHL",
-          "team": "Linköping HC",
+          "team": "Link\u00f6ping HC",
           "gp": 45,
           "g": 7,
           "a": 13,
@@ -3307,7 +4497,7 @@
         },
         "J20 Nationell": {
           "league": "J20 Nationell",
-          "team": "Linköping HC J20",
+          "team": "Link\u00f6ping HC J20",
           "gp": 1,
           "g": 0,
           "a": 0,
@@ -3320,7 +4510,7 @@
       "stats_by_league_2023_24": {
         "SHL": {
           "league": "SHL",
-          "team": "Linköping HC",
+          "team": "Link\u00f6ping HC",
           "gp": 47,
           "g": 8,
           "a": 9,
@@ -3339,28 +4529,6 @@
           "p_gp": 0.88,
           "plus_minus": -1,
           "pim": 8
-        }
-      },
-      "stats_by_league_2026_27": {
-        "AHL": {
-          "team": "San Jose Barracuda",
-          "gp": 18,
-          "g": 8,
-          "a": 6,
-          "pts": 14,
-          "plus_minus": -18,
-          "pim": 8,
-          "league": "AHL"
-        },
-        "NHL": {
-          "team": "San Jose Sharks",
-          "gp": 5,
-          "g": 0,
-          "a": 0,
-          "pts": 0,
-          "plus_minus": -3,
-          "pim": 2,
-          "league": "NHL"
         }
       },
       "stats_by_league_2024_25": {
@@ -3385,6 +4553,141 @@
           "a": 38,
           "pts": 60,
           "p_gp": 0.92
+        }
+      },
+      "stats_by_league_2026_27": {
+        "AHL": {
+          "team": "San Jose Barracuda",
+          "gp": 18,
+          "g": 8,
+          "a": 6,
+          "pts": 14,
+          "plus_minus": -18,
+          "pim": 8,
+          "league": "AHL"
+        },
+        "NHL": {
+          "team": "San Jose Sharks",
+          "gp": 5,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": -3,
+          "pim": 2,
+          "league": "NHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "AHL": {
+          "gp": 2,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "plus_minus": -3,
+          "pim": 0,
+          "team": "San Jose Barracuda",
+          "league": "AHL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2025_26": {
+          "AHL": {
+            "type": "hockeytech"
+          }
+        },
+        "2024_25": {
+          "AHL": {
+            "type": "hockeytech"
+          }
+        },
+        "2021_22": {
+          "J20 Nationell": {
+            "type": "nhl"
+          }
+        },
+        "2022_23": {
+          "WJC-20": {
+            "type": "nhl"
+          },
+          "J20 Nationell": {
+            "type": "nhl"
+          }
+        },
+        "2023_24": {
+          "WJC-20": {
+            "type": "nhl"
+          },
+          "SHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "AHL": {
+          "gp": 6,
+          "g": 3,
+          "a": 0,
+          "pts": 3,
+          "plus_minus": 1,
+          "pim": 2,
+          "team": "San Jose Barracuda",
+          "league": "AHL"
+        }
+      },
+      "playoff_stats_by_league_2021_22": {
+        "J20 Nationell": {
+          "gp": 8,
+          "g": 1,
+          "a": 9,
+          "pts": 10,
+          "plus_minus": 6,
+          "pim": 4,
+          "team": "Link\u00f6ping HC U20",
+          "league": "J20 Nationell"
+        }
+      },
+      "playoff_stats_by_league_2022_23": {
+        "WJC-20": {
+          "gp": 7,
+          "g": 4,
+          "a": 6,
+          "pts": 10,
+          "plus_minus": 8,
+          "pim": 4,
+          "team": "Sweden U20",
+          "league": "WJC-20"
+        },
+        "J20 Nationell": {
+          "gp": 4,
+          "g": 2,
+          "a": 4,
+          "pts": 6,
+          "plus_minus": 2,
+          "pim": 2,
+          "team": "Link\u00f6ping HC U20",
+          "league": "J20 Nationell"
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "WJC-20": {
+          "gp": 7,
+          "g": 3,
+          "a": 1,
+          "pts": 4,
+          "plus_minus": -1,
+          "pim": 0,
+          "team": "Sweden U20",
+          "league": "WJC-20"
+        },
+        "SHL": {
+          "gp": 4,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "plus_minus": 1,
+          "pim": 0,
+          "team": "Link\u00f6ping HC",
+          "league": "SHL"
         }
       }
     },
@@ -3435,7 +4738,7 @@
           "g": 0,
           "a": 0,
           "pts": 0,
-          "p_gp": 0
+          "p_gp": 0.0
         },
         "USHL": {
           "league": "USHL",
@@ -3452,35 +4755,53 @@
         "2020_21": {
           "NCDC": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "USHS-Prep": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "USHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2021_22": {
           "USHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "NTDP": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
+          }
+        },
+        "2022_23": {
+          "NCAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "NCAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
           }
         },
         "2024_25": {
           "NCAA": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "NHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
           }
         },
         "2026_27": {
@@ -3489,24 +4810,6 @@
           },
           "AHL": {
             "type": "hockeytech"
-          }
-        },
-        "2022_23": {
-          "NCAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2023_24": {
-          "NCAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "AHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
           }
         }
       },
@@ -3532,52 +4835,6 @@
           "p_gp": 1,
           "plus_minus": 1,
           "pim": 0
-        }
-      },
-      "stats_by_league_2024_25": {
-        "NCAA": {
-          "league": "NCAA",
-          "team": "Northeastern Univ.",
-          "gp": 37,
-          "g": 18,
-          "a": 22,
-          "pts": 40,
-          "p_gp": 1.08,
-          "plus_minus": 1,
-          "pim": 14
-        },
-        "NHL": {
-          "league": "NHL",
-          "team": "San Jose Sharks",
-          "gp": 11,
-          "g": 2,
-          "a": 1,
-          "pts": 3,
-          "p_gp": 0.27,
-          "plus_minus": -10,
-          "pim": 4
-        }
-      },
-      "stats_by_league_2026_27": {
-        "NHL": {
-          "team": "San Jose Sharks",
-          "gp": 8,
-          "g": 1,
-          "a": 1,
-          "pts": 2,
-          "plus_minus": -1,
-          "pim": 0,
-          "league": "NHL"
-        },
-        "AHL": {
-          "team": "San Jose Barracuda",
-          "gp": 13,
-          "g": 1,
-          "a": 7,
-          "pts": 8,
-          "plus_minus": -8,
-          "pim": 4,
-          "league": "AHL"
         }
       },
       "stats_by_league_2022_23": {
@@ -3606,6 +4863,30 @@
           "pim": 22
         }
       },
+      "stats_by_league_2024_25": {
+        "NCAA": {
+          "league": "NCAA",
+          "team": "Northeastern Univ.",
+          "gp": 37,
+          "g": 18,
+          "a": 22,
+          "pts": 40,
+          "p_gp": 1.08,
+          "plus_minus": 1,
+          "pim": 14
+        },
+        "NHL": {
+          "league": "NHL",
+          "team": "San Jose Sharks",
+          "gp": 11,
+          "g": 2,
+          "a": 1,
+          "pts": 3,
+          "p_gp": 0.27,
+          "plus_minus": -10,
+          "pim": 4
+        }
+      },
       "stats_by_league_2025_26": {
         "AHL": {
           "league": "AHL",
@@ -3616,11 +4897,51 @@
           "pts": 25,
           "p_gp": 0.68
         }
+      },
+      "stats_by_league_2026_27": {
+        "NHL": {
+          "team": "San Jose Sharks",
+          "gp": 9,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "plus_minus": -1,
+          "pim": 0,
+          "league": "NHL"
+        },
+        "AHL": {
+          "team": "San Jose Barracuda",
+          "gp": 13,
+          "g": 1,
+          "a": 7,
+          "pts": 8,
+          "plus_minus": -8,
+          "pim": 4,
+          "league": "AHL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2020_21": {
+          "NCDC": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2020_21": {
+        "NCDC": {
+          "gp": 6,
+          "g": 3,
+          "a": 1,
+          "pts": 4,
+          "pim": 0,
+          "team": "Boston Jr. Bruins",
+          "league": "NCDC"
+        }
       }
     },
     {
       "id": "mattias-havelid",
-      "name": "Mattias Hävelid",
+      "name": "Mattias H\u00e4velid",
       "position": "RHD",
       "is_goalie": false,
       "age": 22,
@@ -3642,10 +4963,82 @@
       "comparable": null,
       "expectation_status": "Below",
       "notes": "Picked up 2 assists over last 2 AHL games (0.21 P/GP), still down -0.13 P/GP YoY with -10 rating.",
+      "stats_by_league_2020_21": {
+        "J20 Nationell": {
+          "league": "J20 Nationell",
+          "team": "Link\u00f6ping HC J20",
+          "gp": 12,
+          "g": 0,
+          "a": 6,
+          "pts": 6,
+          "p_gp": 0.5,
+          "plus_minus": 6,
+          "pim": 6
+        }
+      },
+      "stats_sources_by_league": {
+        "2020_21": {
+          "J20 Nationell": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2021_22": {
+          "J20 Nationell": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "SHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "J18 Region": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2022_23": {
+          "SHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "SHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "J20 Nationell": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "SHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "HockeyAllsvenskan": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "AHL": {
+            "type": "hockeytech"
+          }
+        }
+      },
       "stats_by_league_2021_22": {
         "J20 Nationell": {
           "league": "J20 Nationell",
-          "team": "Linköping HC J20",
+          "team": "Link\u00f6ping HC J20",
           "gp": 29,
           "g": 10,
           "a": 9,
@@ -3656,7 +5049,7 @@
         },
         "SHL": {
           "league": "SHL",
-          "team": "Linköping HC",
+          "team": "Link\u00f6ping HC",
           "gp": 23,
           "g": 0,
           "a": 0,
@@ -3667,7 +5060,7 @@
         },
         "J18 Region": {
           "league": "J18 Region",
-          "team": "Linköping HC J18",
+          "team": "Link\u00f6ping HC J18",
           "gp": 2,
           "g": 2,
           "a": 1,
@@ -3677,69 +5070,23 @@
           "pim": 0
         }
       },
-      "stats_sources_by_league": {
-        "2021_22": {
-          "J20 Nationell": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          },
-          "SHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          },
-          "J18 Region": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2023_24": {
-          "SHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          },
-          "J20 Nationell": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2024_25": {
-          "SHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          },
-          "HockeyAllsvenskan": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "AHL": {
-            "type": "hockeytech"
-          }
-        },
-        "2020_21": {
-          "J20 Nationell": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2022_23": {
-          "SHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "AHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
+      "stats_by_league_2022_23": {
+        "SHL": {
+          "league": "SHL",
+          "team": "Link\u00f6ping HC",
+          "gp": 25,
+          "g": 4,
+          "a": 2,
+          "pts": 6,
+          "p_gp": 0.24,
+          "plus_minus": -6,
+          "pim": 2
         }
       },
       "stats_by_league_2023_24": {
         "SHL": {
           "league": "SHL",
-          "team": "Linköping HC",
+          "team": "Link\u00f6ping HC",
           "gp": 43,
           "g": 2,
           "a": 10,
@@ -3750,7 +5097,7 @@
         },
         "J20 Nationell": {
           "league": "J20 Nationell",
-          "team": "Linköping HC J20",
+          "team": "Link\u00f6ping HC J20",
           "gp": 2,
           "g": 1,
           "a": 1,
@@ -3763,7 +5110,7 @@
       "stats_by_league_2024_25": {
         "SHL": {
           "league": "SHL",
-          "team": "Linköping HC",
+          "team": "Link\u00f6ping HC",
           "gp": 19,
           "g": 0,
           "a": 1,
@@ -3774,7 +5121,7 @@
         },
         "HockeyAllsvenskan": {
           "league": "HockeyAllsvenskan",
-          "team": "Djurgårdens IF",
+          "team": "Djurg\u00e5rdens IF",
           "gp": 18,
           "g": 2,
           "a": 12,
@@ -3782,6 +5129,17 @@
           "p_gp": 0.78,
           "plus_minus": 7,
           "pim": 4
+        }
+      },
+      "stats_by_league_2025_26": {
+        "AHL": {
+          "league": "AHL",
+          "team": "San Jose Barracuda",
+          "gp": 44,
+          "g": 5,
+          "a": 10,
+          "pts": 15,
+          "p_gp": 0.34
         }
       },
       "stats_by_league_2026_27": {
@@ -3796,41 +5154,87 @@
           "league": "AHL"
         }
       },
-      "stats_by_league_2020_21": {
+      "playoff_stats_sources_by_league": {
+        "2021_22": {
+          "J20 Nationell": {
+            "type": "nhl"
+          }
+        },
+        "2022_23": {
+          "J20 Nationell": {
+            "type": "nhl"
+          }
+        },
+        "2023_24": {
+          "WJC-20": {
+            "type": "nhl"
+          },
+          "J20 Nationell": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "HockeyAllsvenskan": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2021_22": {
         "J20 Nationell": {
-          "league": "J20 Nationell",
-          "team": "Linköping HC J20",
-          "gp": 12,
-          "g": 0,
-          "a": 6,
-          "pts": 6,
-          "p_gp": 0.5,
-          "plus_minus": 6,
-          "pim": 6
-        }
-      },
-      "stats_by_league_2022_23": {
-        "SHL": {
-          "league": "SHL",
-          "team": "Linköping HC",
-          "gp": 25,
-          "g": 4,
-          "a": 2,
-          "pts": 6,
-          "p_gp": 0.24,
-          "plus_minus": -6,
-          "pim": 2
-        }
-      },
-      "stats_by_league_2025_26": {
-        "AHL": {
-          "league": "AHL",
-          "team": "San Jose Barracuda",
-          "gp": 44,
+          "gp": 8,
           "g": 5,
-          "a": 10,
-          "pts": 15,
-          "p_gp": 0.34
+          "a": 5,
+          "pts": 10,
+          "plus_minus": 2,
+          "pim": 0,
+          "team": "Link\u00f6ping HC U20",
+          "league": "J20 Nationell"
+        }
+      },
+      "playoff_stats_by_league_2022_23": {
+        "J20 Nationell": {
+          "gp": 4,
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "plus_minus": -3,
+          "pim": 2,
+          "team": "Link\u00f6ping HC U20",
+          "league": "J20 Nationell"
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "WJC-20": {
+          "gp": 7,
+          "g": 1,
+          "a": 5,
+          "pts": 6,
+          "plus_minus": -2,
+          "pim": 2,
+          "team": "Sweden U20",
+          "league": "WJC-20"
+        },
+        "J20 Nationell": {
+          "gp": 2,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "plus_minus": 0,
+          "pim": 0,
+          "team": "Link\u00f6ping HC U20",
+          "league": "J20 Nationell"
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "HockeyAllsvenskan": {
+          "gp": 14,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "plus_minus": 8,
+          "pim": 0,
+          "team": "Djurg\u00e5rdens IF",
+          "league": "HockeyAllsvenskan"
         }
       }
     },
@@ -3859,56 +5263,6 @@
       "comparable": null,
       "expectation_status": "Meeting",
       "notes": "Steady +1 ECAC blueliner; added 2 assists in last 3 games.",
-      "stats_by_league_2026_27": {
-        "NCAA": {
-          "team": "Cornell Univ.",
-          "league": "NCAA",
-          "gp": 12,
-          "g": 1,
-          "a": 3,
-          "pts": 4,
-          "p_gp": 0.33,
-          "plus_minus": 1,
-          "pim": 4
-        }
-      },
-      "stats_sources_by_league": {
-        "2026_27": {
-          "NCAA": {
-            "type": "ncaa"
-          }
-        },
-        "2021_22": {
-          "USHS-Prep": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2022_23": {
-          "USHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2023_24": {
-          "NCAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2024_25": {
-          "BCHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "NCAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
       "stats_by_league_2021_22": {
         "USHS-Prep": {
           "league": "USHS-Prep",
@@ -3918,6 +5272,43 @@
           "a": 37,
           "pts": 50,
           "p_gp": 1.79
+        }
+      },
+      "stats_sources_by_league": {
+        "2021_22": {
+          "USHS-Prep": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2022_23": {
+          "USHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "NCAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "BCHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "NCAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NCAA": {
+            "type": "ncaa"
+          }
         }
       },
       "stats_by_league_2022_23": {
@@ -3970,6 +5361,37 @@
           "plus_minus": 12,
           "pim": 14
         }
+      },
+      "stats_by_league_2026_27": {
+        "NCAA": {
+          "team": "Cornell Univ.",
+          "league": "NCAA",
+          "gp": 12,
+          "g": 1,
+          "a": 3,
+          "pts": 4,
+          "p_gp": 0.33,
+          "plus_minus": 1,
+          "pim": 4
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2024_25": {
+          "BCHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "BCHL": {
+          "gp": 7,
+          "g": 1,
+          "a": 3,
+          "pts": 4,
+          "pim": 6,
+          "team": "Penticton Vees",
+          "league": "BCHL"
+        }
       }
     },
     {
@@ -3997,6 +5419,65 @@
       "comparable": null,
       "expectation_status": "Far Exceeding",
       "notes": "Leads all eligible Sharks prospects at 1.06 P/GP (19 pts in 18 GP).",
+      "stats_by_league_2020_21": {
+        "16U AAA": {
+          "league": "16U AAA",
+          "team": "Buffalo Jr. Sabres 16U AAA",
+          "gp": 24,
+          "g": 15,
+          "a": 11,
+          "pts": 26,
+          "p_gp": 1.08,
+          "pim": 8
+        }
+      },
+      "stats_sources_by_league": {
+        "2020_21": {
+          "16U AAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2021_22": {
+          "USHS-Prep": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "USHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2022_23": {
+          "USHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "NCAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "NCAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "NCAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NCAA": {
+            "type": "ncaa"
+          }
+        }
+      },
       "stats_by_league_2021_22": {
         "USHS-Prep": {
           "league": "USHS-Prep",
@@ -4017,78 +5498,6 @@
           "p_gp": 0.67,
           "plus_minus": -3,
           "pim": 2
-        }
-      },
-      "stats_sources_by_league": {
-        "2021_22": {
-          "USHS-Prep": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          },
-          "USHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "NCAA": {
-            "type": "ncaa"
-          }
-        },
-        "2020_21": {
-          "16U AAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2022_23": {
-          "USHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2023_24": {
-          "NCAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2024_25": {
-          "NCAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "NCAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
-      "stats_by_league_2026_27": {
-        "NCAA": {
-          "team": "Univ. of Connecticut",
-          "league": "NCAA",
-          "gp": 18,
-          "g": 10,
-          "a": 9,
-          "pts": 19,
-          "p_gp": 1.06,
-          "plus_minus": -6,
-          "pim": 4
-        }
-      },
-      "stats_by_league_2020_21": {
-        "16U AAA": {
-          "league": "16U AAA",
-          "team": "Buffalo Jr. Sabres 16U AAA",
-          "gp": 24,
-          "g": 15,
-          "a": 11,
-          "pts": 26,
-          "p_gp": 1.08,
-          "pim": 8
         }
       },
       "stats_by_league_2022_23": {
@@ -4142,6 +5551,38 @@
           "plus_minus": 11,
           "pim": 25
         }
+      },
+      "stats_by_league_2026_27": {
+        "NCAA": {
+          "team": "Univ. of Connecticut",
+          "league": "NCAA",
+          "gp": 18,
+          "g": 10,
+          "a": 9,
+          "pts": 19,
+          "p_gp": 1.06,
+          "plus_minus": -6,
+          "pim": 4
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2022_23": {
+          "USHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2022_23": {
+        "USHL": {
+          "gp": 2,
+          "g": 1,
+          "a": 3,
+          "pts": 4,
+          "plus_minus": -3,
+          "pim": 0,
+          "team": "Des Moines Buccaneers",
+          "league": "USHL"
+        }
       }
     },
     {
@@ -4168,62 +5609,6 @@
       "comparable": null,
       "expectation_status": "Below / Limited",
       "notes": "Only 1 appearance this season; long-shot NHL signing candidate.",
-      "stats_by_league_2026_27": {
-        "USports": {
-          "league": "USports",
-          "team": "Univ. of New Brunswick",
-          "gp": 1,
-          "g": 0,
-          "a": 0,
-          "pts": 0,
-          "plus_minus": 0,
-          "pim": 0
-        }
-      },
-      "stats_sources_by_league": {
-        "2026_27": {
-          "USports": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2020_21": {
-          "MJAHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2021_22": {
-          "BCHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2022_23": {
-          "BCHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2023_24": {
-          "NCAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2024_25": {
-          "NCAA": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "USports": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
       "stats_by_league_2020_21": {
         "MJAHL": {
           "league": "MJAHL",
@@ -4234,6 +5619,50 @@
           "pts": 6,
           "p_gp": 0.27,
           "pim": 41
+        }
+      },
+      "stats_sources_by_league": {
+        "2020_21": {
+          "MJAHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2021_22": {
+          "BCHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2022_23": {
+          "BCHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "NCAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "NCAA": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "USports": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "USports": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
         }
       },
       "stats_by_league_2021_22": {
@@ -4298,6 +5727,68 @@
           "plus_minus": 17,
           "pim": 28
         }
+      },
+      "stats_by_league_2026_27": {
+        "USports": {
+          "league": "USports",
+          "team": "Univ. of New Brunswick",
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": 0,
+          "pim": 0
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2020_21": {
+          "MJAHL": {
+            "type": "nhl"
+          }
+        },
+        "2021_22": {
+          "BCHL": {
+            "type": "nhl"
+          }
+        },
+        "2022_23": {
+          "BCHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2020_21": {
+        "MJAHL": {
+          "gp": 6,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 4,
+          "team": "South Shore Lumberjacks",
+          "league": "MJAHL"
+        }
+      },
+      "playoff_stats_by_league_2021_22": {
+        "BCHL": {
+          "gp": 3,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "pim": 0,
+          "team": "Victoria Grizzlies",
+          "league": "BCHL"
+        }
+      },
+      "playoff_stats_by_league_2022_23": {
+        "BCHL": {
+          "gp": 4,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "pim": 2,
+          "team": "Victoria Grizzlies",
+          "league": "BCHL"
+        }
       }
     },
     {
@@ -4349,54 +5840,54 @@
         "2020_21": {
           "18U AAA": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "NAPHL 18U": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2021_22": {
           "18U AAA": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "NAPHL 18U": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "USHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2022_23": {
           "USHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "NCAA": {
-            "type": "ncaa"
+            "as_of": "2026-12-21"
           }
         },
         "2023_24": {
           "NCAA": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2024_25": {
           "NCAA": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2025_26": {
           "NCAA": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NCAA": {
+            "type": "ncaa"
           }
         }
       },
@@ -4444,19 +5935,6 @@
           "pim": 61
         }
       },
-      "stats_by_league_2026_27": {
-        "NCAA": {
-          "team": "Penn State Univ.",
-          "league": "NCAA",
-          "gp": 17,
-          "g": 1,
-          "a": 4,
-          "pts": 5,
-          "p_gp": 0.29,
-          "plus_minus": -8,
-          "pim": 14
-        }
-      },
       "stats_by_league_2023_24": {
         "NCAA": {
           "league": "NCAA",
@@ -4495,6 +5973,53 @@
           "plus_minus": -5,
           "pim": 30
         }
+      },
+      "stats_by_league_2026_27": {
+        "NCAA": {
+          "team": "Penn State Univ.",
+          "league": "NCAA",
+          "gp": 17,
+          "g": 1,
+          "a": 4,
+          "pts": 5,
+          "p_gp": 0.29,
+          "plus_minus": -8,
+          "pim": 14
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2020_21": {
+          "NAPHL 18U": {
+            "type": "nhl"
+          }
+        },
+        "2021_22": {
+          "NAPHL 18U": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2020_21": {
+        "NAPHL 18U": {
+          "gp": 6,
+          "g": 1,
+          "a": 7,
+          "pts": 8,
+          "pim": 0,
+          "team": "Northstar Christian Acad 18U AAA",
+          "league": "NAPHL 18U"
+        }
+      },
+      "playoff_stats_by_league_2021_22": {
+        "NAPHL 18U": {
+          "gp": 6,
+          "g": 4,
+          "a": 4,
+          "pts": 8,
+          "pim": 4,
+          "team": "Northstar Christian Acad 18U AAA",
+          "league": "NAPHL 18U"
+        }
       }
     },
     {
@@ -4528,6 +6053,76 @@
       "comparable": null,
       "expectation_status": "Meeting (Depth Role)",
       "notes": "Acquired from CHI Jan 2026 (43 career NHL GP entering 2026-27); rotating on Sharks' third pair (16:23 ATOI) with 3 goals in 17 NHL GP.",
+      "stats_by_league_2019_20": {
+        "WHL": {
+          "league": "WHL",
+          "team": "Prince Albert Raiders",
+          "gp": 58,
+          "g": 2,
+          "a": 6,
+          "pts": 8,
+          "p_gp": 0.14,
+          "plus_minus": 16,
+          "pim": 25
+        }
+      },
+      "stats_sources_by_league": {
+        "2019_20": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2020_21": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "SJHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2021_22": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2022_23": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "NHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NHL": {
+            "type": "nhl"
+          }
+        }
+      },
       "stats_by_league_2020_21": {
         "WHL": {
           "league": "WHL",
@@ -4547,65 +6142,21 @@
           "g": 2,
           "a": 3,
           "pts": 5,
-          "p_gp": 1,
+          "p_gp": 1.0,
           "pim": 10
         }
       },
-      "stats_sources_by_league": {
-        "2020_21": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          },
-          "SJHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2022_23": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2024_25": {
-          "NHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          },
-          "AHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "AHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "NHL": {
-            "type": "nhl"
-          }
-        },
-        "2019_20": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2021_22": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2023_24": {
-          "AHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
+      "stats_by_league_2021_22": {
+        "WHL": {
+          "league": "WHL",
+          "team": "Prince Albert Raiders",
+          "gp": 65,
+          "g": 7,
+          "a": 34,
+          "pts": 41,
+          "p_gp": 0.63,
+          "plus_minus": -4,
+          "pim": 69
         }
       },
       "stats_by_league_2022_23": {
@@ -4617,6 +6168,19 @@
           "pts": 27,
           "plus_minus": 22,
           "pim": 50
+        }
+      },
+      "stats_by_league_2023_24": {
+        "AHL": {
+          "league": "AHL",
+          "team": "Rockford IceHogs",
+          "gp": 60,
+          "g": 5,
+          "a": 12,
+          "pts": 17,
+          "p_gp": 0.28,
+          "plus_minus": 2,
+          "pim": 47
         }
       },
       "stats_by_league_2024_25": {
@@ -4666,43 +6230,87 @@
           "league": "NHL"
         }
       },
-      "stats_by_league_2019_20": {
+      "playoff_stats_sources_by_league": {
+        "2021_22": {
+          "WHL": {
+            "type": "nhl"
+          }
+        },
+        "2022_23": {
+          "WJC-20": {
+            "type": "nhl"
+          },
+          "WHL": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "AHL": {
+            "type": "hockeytech"
+          }
+        },
+        "2025_26": {
+          "AHL": {
+            "type": "hockeytech"
+          }
+        }
+      },
+      "playoff_stats_by_league_2021_22": {
         "WHL": {
-          "league": "WHL",
+          "gp": 5,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "plus_minus": -1,
+          "pim": 2,
           "team": "Prince Albert Raiders",
-          "gp": 58,
+          "league": "WHL"
+        }
+      },
+      "playoff_stats_by_league_2022_23": {
+        "WJC-20": {
+          "gp": 7,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "plus_minus": 7,
+          "pim": 4,
+          "team": "Canada U20",
+          "league": "WJC-20"
+        },
+        "WHL": {
+          "gp": 19,
           "g": 2,
-          "a": 6,
-          "pts": 8,
-          "p_gp": 0.14,
-          "plus_minus": 16,
-          "pim": 25
+          "a": 8,
+          "pts": 10,
+          "plus_minus": 22,
+          "pim": 19,
+          "team": "Seattle Thunderbirds",
+          "league": "WHL"
         }
       },
-      "stats_by_league_2021_22": {
-        "WHL": {
-          "league": "WHL",
-          "team": "Prince Albert Raiders",
-          "gp": 65,
-          "g": 7,
-          "a": 34,
-          "pts": 41,
-          "p_gp": 0.63,
-          "plus_minus": -4,
-          "pim": 69
-        }
-      },
-      "stats_by_league_2023_24": {
+      "playoff_stats_by_league_2024_25": {
         "AHL": {
-          "league": "AHL",
+          "gp": 7,
+          "g": 0,
+          "a": 4,
+          "pts": 4,
+          "plus_minus": 1,
+          "pim": 17,
           "team": "Rockford IceHogs",
-          "gp": 60,
-          "g": 5,
-          "a": 12,
-          "pts": 17,
-          "p_gp": 0.28,
-          "plus_minus": 2,
-          "pim": 47
+          "league": "AHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "AHL": {
+          "gp": 2,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": -3,
+          "pim": 0,
+          "team": "San Jose Barracuda",
+          "league": "AHL"
         }
       }
     },
@@ -4750,57 +6358,109 @@
         "2019_20": {
           "OHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
+          }
+        },
+        "2020_21": {
+          "HockeyEttan": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2021_22": {
+          "OHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2022_23": {
+          "OHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "AHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
           }
         },
         "2024_25": {
           "AHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "NHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2025_26": {
           "AHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "NHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2026_27": {
           "AHL": {
             "type": "hockeytech"
           }
-        },
-        "2020_21": {
-          "HockeyEttan": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2021_22": {
-          "OHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2022_23": {
-          "OHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2023_24": {
-          "AHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
+        }
+      },
+      "stats_by_league_2020_21": {
+        "HockeyEttan": {
+          "league": "HockeyEttan",
+          "team": "Surahammars IF",
+          "gp": 18,
+          "g": 9,
+          "a": 18,
+          "pts": 27,
+          "p_gp": 1.5,
+          "plus_minus": 10,
+          "pim": 22
+        }
+      },
+      "stats_by_league_2021_22": {
+        "OHL": {
+          "league": "OHL",
+          "team": "Barrie Colts",
+          "gp": 49,
+          "g": 23,
+          "a": 35,
+          "pts": 58,
+          "p_gp": 1.18,
+          "plus_minus": 20,
+          "pim": 28
+        }
+      },
+      "stats_by_league_2022_23": {
+        "OHL": {
+          "league": "OHL",
+          "team": "Barrie Colts",
+          "gp": 62,
+          "g": 43,
+          "a": 47,
+          "pts": 90,
+          "p_gp": 1.45,
+          "plus_minus": 23,
+          "pim": 21
+        }
+      },
+      "stats_by_league_2023_24": {
+        "AHL": {
+          "league": "AHL",
+          "team": "San Jose Barracuda",
+          "gp": 71,
+          "g": 23,
+          "a": 20,
+          "pts": 43,
+          "p_gp": 0.61,
+          "plus_minus": -6,
+          "pim": 52
         }
       },
       "stats_by_league_2024_25": {
@@ -4863,56 +6523,57 @@
           "league": "AHL"
         }
       },
-      "stats_by_league_2020_21": {
-        "HockeyEttan": {
-          "league": "HockeyEttan",
-          "team": "Surahammars IF",
-          "gp": 18,
-          "g": 9,
-          "a": 18,
-          "pts": 27,
-          "p_gp": 1.5,
-          "plus_minus": 10,
-          "pim": 22
-        }
-      },
-      "stats_by_league_2021_22": {
-        "OHL": {
-          "league": "OHL",
-          "team": "Barrie Colts",
-          "gp": 49,
-          "g": 23,
-          "a": 35,
-          "pts": 58,
-          "p_gp": 1.18,
-          "plus_minus": 20,
-          "pim": 28
-        }
-      },
-      "stats_by_league_2022_23": {
-        "OHL": {
-          "league": "OHL",
-          "team": "Barrie Colts",
-          "gp": 62,
-          "g": 43,
-          "a": 47,
-          "pts": 90,
-          "p_gp": 1.45,
-          "plus_minus": 23,
-          "pim": 21
-        }
-      },
-      "stats_by_league_2023_24": {
+      "playoff_stats_by_league_2024_25": {
         "AHL": {
-          "league": "AHL",
+          "gp": 5,
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "plus_minus": -2,
+          "pim": 2,
           "team": "San Jose Barracuda",
-          "gp": 71,
-          "g": 23,
-          "a": 20,
-          "pts": 43,
-          "p_gp": 0.61,
-          "plus_minus": -6,
-          "pim": 52
+          "league": "AHL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2024_25": {
+          "AHL": {
+            "type": "hockeytech"
+          }
+        },
+        "2021_22": {
+          "OHL": {
+            "type": "nhl"
+          }
+        },
+        "2022_23": {
+          "OHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2021_22": {
+        "OHL": {
+          "gp": 6,
+          "g": 4,
+          "a": 2,
+          "pts": 6,
+          "plus_minus": 1,
+          "pim": 7,
+          "team": "Barrie Colts",
+          "league": "OHL"
+        }
+      },
+      "playoff_stats_by_league_2022_23": {
+        "OHL": {
+          "gp": 12,
+          "g": 6,
+          "a": 5,
+          "pts": 11,
+          "plus_minus": -3,
+          "pim": 12,
+          "team": "Barrie Colts",
+          "league": "OHL"
         }
       }
     },
@@ -4965,7 +6626,7 @@
           "g": 0,
           "a": 0,
           "pts": 0,
-          "p_gp": 0,
+          "p_gp": 0.0,
           "plus_minus": -2,
           "pim": 0
         },
@@ -4976,7 +6637,7 @@
           "g": 0,
           "a": 0,
           "pts": 0,
-          "p_gp": 0,
+          "p_gp": 0.0,
           "plus_minus": -2,
           "pim": 0
         }
@@ -4985,64 +6646,64 @@
         "2019_20": {
           "16U AAA": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "USHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "NTDP": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2020_21": {
           "NTDP": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "USHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "NTDP U17": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "AHL": {
-            "type": "hockeytech"
+            "as_of": "2026-12-21"
           }
         },
         "2021_22": {
           "USHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2022_23": {
           "NCAA": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2023_24": {
           "NCAA": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2024_25": {
           "NCAA": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2025_26": {
           "NCAA": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "AHL": {
+            "type": "hockeytech"
           }
         }
       },
@@ -5078,18 +6739,6 @@
           "pts": 1,
           "p_gp": 0.5,
           "pim": 0
-        }
-      },
-      "stats_by_league_2026_27": {
-        "AHL": {
-          "team": "San Jose Barracuda",
-          "gp": 18,
-          "g": 6,
-          "a": 3,
-          "pts": 9,
-          "plus_minus": -6,
-          "pim": 10,
-          "league": "AHL"
         }
       },
       "stats_by_league_2021_22": {
@@ -5152,9 +6801,40 @@
           "g": 6,
           "a": 17,
           "pts": 23,
-          "p_gp": 1,
+          "p_gp": 1.0,
           "plus_minus": -2,
           "pim": 12
+        }
+      },
+      "stats_by_league_2026_27": {
+        "AHL": {
+          "team": "San Jose Barracuda",
+          "gp": 18,
+          "g": 6,
+          "a": 3,
+          "pts": 9,
+          "plus_minus": -6,
+          "pim": 10,
+          "league": "AHL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2021_22": {
+          "USHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2021_22": {
+        "USHL": {
+          "gp": 2,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": -3,
+          "pim": 2,
+          "team": "Fargo Force",
+          "league": "USHL"
         }
       }
     },
@@ -5209,7 +6889,7 @@
           "g": 0,
           "a": 1,
           "pts": 1,
-          "p_gp": 1,
+          "p_gp": 1.0,
           "plus_minus": 1,
           "pim": 0
         }
@@ -5218,67 +6898,80 @@
         "2020_21": {
           "ICEYSL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "ICEJL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
+          }
+        },
+        "2021_22": {
+          "Czechia U20": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
           }
         },
         "2022_23": {
           "AlpsHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "DEL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "Czechia U20 2": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2023_24": {
           "ICEHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "AlpsHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2024_25": {
           "ICEHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "AlpsHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2025_26": {
           "DEL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "DEL2": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2026_27": {
           "AHL": {
             "type": "hockeytech"
           }
-        },
-        "2021_22": {
-          "Czechia U20": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
+        }
+      },
+      "stats_by_league_2021_22": {
+        "Czechia U20": {
+          "league": "Czechia U20",
+          "team": "RB Hockey Academy U18",
+          "gp": 26,
+          "g": 3,
+          "a": 8,
+          "pts": 11,
+          "p_gp": 0.42,
+          "plus_minus": -12,
+          "pim": 16
         }
       },
       "stats_by_league_2022_23": {
@@ -5295,12 +6988,12 @@
         },
         "DEL": {
           "league": "DEL",
-          "team": "EHC München",
+          "team": "EHC M\u00fcnchen",
           "gp": 2,
           "g": 0,
           "a": 0,
           "pts": 0,
-          "p_gp": 0,
+          "p_gp": 0.0,
           "plus_minus": -1,
           "pim": 0
         },
@@ -5311,7 +7004,7 @@
           "g": 0,
           "a": 0,
           "pts": 0,
-          "p_gp": 0,
+          "p_gp": 0.0,
           "plus_minus": 0,
           "pim": 0
         }
@@ -5359,7 +7052,7 @@
           "g": 2,
           "a": 1,
           "pts": 3,
-          "p_gp": 1,
+          "p_gp": 1.0,
           "plus_minus": 0,
           "pim": 4
         }
@@ -5367,7 +7060,7 @@
       "stats_by_league_2025_26": {
         "DEL": {
           "league": "DEL",
-          "team": "EHC München",
+          "team": "EHC M\u00fcnchen",
           "gp": 35,
           "g": 1,
           "a": 2,
@@ -5400,17 +7093,177 @@
           "league": "AHL"
         }
       },
-      "stats_by_league_2021_22": {
-        "Czechia U20": {
-          "league": "Czechia U20",
+      "playoff_stats_by_league_2019_20": {
+        "EBJL": {
+          "gp": 2,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": -3,
+          "pim": 0,
           "team": "RB Hockey Academy U18",
-          "gp": 26,
-          "g": 3,
-          "a": 8,
-          "pts": 11,
-          "p_gp": 0.42,
-          "plus_minus": -12,
-          "pim": 16
+          "league": "EBJL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2019_20": {
+          "EBJL": {
+            "type": "nhl"
+          }
+        },
+        "2020_21": {
+          "ICEYSL": {
+            "type": "nhl"
+          }
+        },
+        "2021_22": {
+          "ICEYSL": {
+            "type": "nhl"
+          }
+        },
+        "2022_23": {
+          "WJC-20": {
+            "type": "nhl"
+          },
+          "AlpsHL": {
+            "type": "nhl"
+          },
+          "Austria2": {
+            "type": "nhl"
+          }
+        },
+        "2023_24": {
+          "WJC-20": {
+            "type": "nhl"
+          },
+          "ICEHL": {
+            "type": "nhl"
+          },
+          "Austria2": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "ICEHL": {
+            "type": "nhl"
+          }
+        },
+        "2025_26": {
+          "DEL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2020_21": {
+        "ICEYSL": {
+          "gp": 2,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "plus_minus": 1,
+          "pim": 0,
+          "team": "EC Salzburg U20",
+          "league": "ICEYSL"
+        }
+      },
+      "playoff_stats_by_league_2021_22": {
+        "ICEYSL": {
+          "gp": 5,
+          "g": 0,
+          "a": 6,
+          "pts": 6,
+          "plus_minus": 3,
+          "pim": 8,
+          "team": "EC Salzburg U20",
+          "league": "ICEYSL"
+        }
+      },
+      "playoff_stats_by_league_2022_23": {
+        "WJC-20": {
+          "gp": 5,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "plus_minus": -8,
+          "pim": 2,
+          "team": "Germany U20",
+          "league": "WJC-20"
+        },
+        "AlpsHL": {
+          "gp": 11,
+          "g": 0,
+          "a": 6,
+          "pts": 6,
+          "plus_minus": 10,
+          "pim": 4,
+          "team": "RB Hockey Juniors",
+          "league": "AlpsHL"
+        },
+        "Austria2": {
+          "gp": 4,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "plus_minus": 0,
+          "pim": 6,
+          "team": "RB Hockey Juniors",
+          "league": "Austria2"
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "WJC-20": {
+          "gp": 5,
+          "g": 1,
+          "a": 3,
+          "pts": 4,
+          "plus_minus": -6,
+          "pim": 4,
+          "team": "Germany U20",
+          "league": "WJC-20"
+        },
+        "ICEHL": {
+          "gp": 19,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "plus_minus": 3,
+          "pim": 2,
+          "team": "EC Salzburg",
+          "league": "ICEHL"
+        },
+        "Austria2": {
+          "gp": 2,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "plus_minus": 1,
+          "pim": 2,
+          "team": "RB Hockey Juniors",
+          "league": "Austria2"
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "ICEHL": {
+          "gp": 13,
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "plus_minus": 1,
+          "pim": 8,
+          "team": "EC Salzburg",
+          "league": "ICEHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "DEL": {
+          "gp": 11,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": 1,
+          "pim": 6,
+          "team": "EHC M\u00fcnchen",
+          "league": "DEL"
         }
       }
     },
@@ -5438,7 +7291,7 @@
       "comparable": null,
       "expectation_status": "Trending Up / Recognized",
       "wjc_roster": true,
-      "notes": "At Team USA 2027 WJC camp (Dec 15–17) as sole returning goalie and projected starter.",
+      "notes": "At Team USA 2027 WJC camp (Dec 15\u201317) as sole returning goalie and projected starter.",
       "stats_by_league_2024_25": {
         "USHL": {
           "league": "USHL",
@@ -5475,25 +7328,25 @@
         "2024_25": {
           "USHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "NTDP": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2025_26": {
           "NTDP": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "USHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "NTDP U17": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           }
         },
         "2026_27": {
@@ -5566,8 +7419,31 @@
           "l": 7,
           "ot": 3,
           "so": 1,
-          "league": "OHL",
-          "toi_minutes": 1236.5833333333333
+          "toi_minutes": 1236.5833333333333,
+          "league": "OHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "WJC-20": {
+          "gp": 1,
+          "w": 0,
+          "gaa": 7.5,
+          "sv_pct": 0.821,
+          "ga": 5,
+          "sa": 28,
+          "l": 1,
+          "ot": 0,
+          "so": 0,
+          "team": "USA U20",
+          "toi_minutes": 40.0,
+          "league": "WJC-20"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2025_26": {
+          "WJC-20": {
+            "type": "nhl"
+          }
         }
       }
     },
@@ -5596,48 +7472,6 @@
       "comparable": "Jake Oettinger",
       "expectation_status": "Far Exceeding",
       "notes": "+.011 SV% YoY despite Big Ten step-up (.930 SV%, 2.25 GAA); omitted from Canada's 2-goalie WJC roster.",
-      "stats_by_league_2026_27": {
-        "NCAA": {
-          "team": "Michigan State Univ.",
-          "league": "NCAA",
-          "gp": 15,
-          "w": 9,
-          "gaa": 2.25,
-          "sv_pct": 0.93,
-          "l": 5,
-          "ot": 1,
-          "so": 2,
-          "ga": 33,
-          "saves": 437,
-          "toi_minutes": 879,
-          "sa": 470
-        }
-      },
-      "stats_sources_by_league": {
-        "2026_27": {
-          "NCAA": {
-            "type": "ncaa"
-          }
-        },
-        "2023_24": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2024_25": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "WHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
       "stats_by_league_2023_24": {
         "WHL": {
           "league": "WHL",
@@ -5652,7 +7486,32 @@
           "gaa": 2.46,
           "sv_pct": 0.907,
           "so": 6,
-          "toi_minutes": 2072
+          "toi_minutes": 2072.0
+        }
+      },
+      "stats_sources_by_league": {
+        "2023_24": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "WHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "NCAA": {
+            "type": "ncaa"
+          }
         }
       },
       "stats_by_league_2024_25": {
@@ -5666,10 +7525,10 @@
           "ga": 148,
           "saves": 1352,
           "sa": 1500,
-          "gaa": 3,
+          "gaa": 3.0,
           "sv_pct": 0.901,
           "so": 0,
-          "toi_minutes": 2964
+          "toi_minutes": 2964.0
         }
       },
       "stats_by_league_2025_26": {
@@ -5686,7 +7545,89 @@
           "gaa": 2.51,
           "sv_pct": 0.919,
           "so": 4,
-          "toi_minutes": 2680
+          "toi_minutes": 2680.0
+        }
+      },
+      "stats_by_league_2026_27": {
+        "NCAA": {
+          "team": "Michigan State Univ.",
+          "league": "NCAA",
+          "gp": 15,
+          "w": 9,
+          "gaa": 2.25,
+          "sv_pct": 0.93,
+          "l": 5,
+          "ot": 1,
+          "so": 2,
+          "ga": 33,
+          "saves": 437,
+          "toi_minutes": 879.0,
+          "sa": 470
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2023_24": {
+          "WHL": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "WHL": {
+            "type": "nhl"
+          }
+        },
+        "2025_26": {
+          "WHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "WHL": {
+          "gp": 12,
+          "w": 9,
+          "gaa": 1.98,
+          "sv_pct": 0.931,
+          "ga": 23,
+          "sa": 332,
+          "l": 2,
+          "ot": 1,
+          "so": 3,
+          "team": "Prince George Cougars",
+          "toi_minutes": 696.25,
+          "league": "WHL"
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "WHL": {
+          "gp": 7,
+          "w": 2,
+          "gaa": 3.6,
+          "sv_pct": 0.896,
+          "ga": 25,
+          "sa": 241,
+          "l": 3,
+          "ot": 4,
+          "so": 0,
+          "team": "Prince George Cougars",
+          "toi_minutes": 416.96666666666664,
+          "league": "WHL"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "WHL": {
+          "gp": 12,
+          "w": 6,
+          "gaa": 2.71,
+          "sv_pct": 0.918,
+          "ga": 33,
+          "sa": 401,
+          "l": 6,
+          "ot": 0,
+          "so": 0,
+          "team": "Prince George Cougars",
+          "toi_minutes": 731.0,
+          "league": "WHL"
         }
       }
     },
@@ -5751,39 +7692,56 @@
         "2022_23": {
           "U17-Elit": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "U20-Elit": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "U20-Elit": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
           }
         },
         "2024_25": {
           "NAHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
           },
           "USHL": {
             "type": "snapshot",
-            "as_of": "2026-12-17"
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "OHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
           }
         },
         "2026_27": {
           "NCAA": {
             "type": "ncaa"
           }
-        },
-        "2023_24": {
-          "U20-Elit": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2025_26": {
-          "OHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
+        }
+      },
+      "stats_by_league_2023_24": {
+        "U20-Elit": {
+          "league": "U20-Elit",
+          "team": "EV Zug U20",
+          "gp": 30,
+          "w": 22,
+          "l": 5,
+          "ot": 1,
+          "ga": 70,
+          "saves": null,
+          "sa": null,
+          "gaa": 2.32,
+          "sv_pct": null,
+          "so": 3,
+          "toi_minutes": 1811.6
         }
       },
       "stats_by_league_2024_25": {
@@ -5818,40 +7776,6 @@
           "toi_minutes": 141.31666666666666
         }
       },
-      "stats_by_league_2026_27": {
-        "NCAA": {
-          "team": "Quinnipiac Univ.",
-          "league": "NCAA",
-          "gp": 14,
-          "w": 10,
-          "gaa": 1.76,
-          "sv_pct": 0.931,
-          "l": 3,
-          "ot": 1,
-          "so": 2,
-          "ga": 24,
-          "saves": 326,
-          "toi_minutes": 820,
-          "sa": 350
-        }
-      },
-      "stats_by_league_2023_24": {
-        "U20-Elit": {
-          "league": "U20-Elit",
-          "team": "EV Zug U20",
-          "gp": 30,
-          "w": 22,
-          "l": 5,
-          "ot": 1,
-          "ga": 70,
-          "saves": null,
-          "sa": null,
-          "gaa": 2.32,
-          "sv_pct": null,
-          "so": 3,
-          "toi_minutes": 1811.6
-        }
-      },
       "stats_by_league_2025_26": {
         "OHL": {
           "league": "OHL",
@@ -5867,6 +7791,108 @@
           "sv_pct": 0.899,
           "so": 4,
           "toi_minutes": 2382.0666666666666
+        }
+      },
+      "stats_by_league_2026_27": {
+        "NCAA": {
+          "team": "Quinnipiac Univ.",
+          "league": "NCAA",
+          "gp": 14,
+          "w": 10,
+          "gaa": 1.76,
+          "sv_pct": 0.931,
+          "l": 3,
+          "ot": 1,
+          "so": 2,
+          "ga": 24,
+          "saves": 326,
+          "toi_minutes": 820.0,
+          "sa": 350
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2022_23": {
+          "U17-Elit": {
+            "type": "nhl"
+          }
+        },
+        "2023_24": {
+          "U20-Elit": {
+            "type": "nhl"
+          }
+        },
+        "2024_25": {
+          "WJC-20": {
+            "type": "nhl"
+          }
+        },
+        "2025_26": {
+          "OHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2022_23": {
+        "U17-Elit": {
+          "gp": 12,
+          "w": 6,
+          "l": 2,
+          "ot": 0,
+          "so": 0,
+          "ga": 30,
+          "sa": 30,
+          "toi_minutes": 747.6333333333333,
+          "gaa": 2.407597307057827,
+          "sv_pct": 0.0,
+          "team": "Zug U17 / EV Zug U17",
+          "league": "U17-Elit"
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "U20-Elit": {
+          "gp": 11,
+          "w": 7,
+          "gaa": 2.17,
+          "ga": 25,
+          "sa": 25,
+          "l": 3,
+          "ot": 1,
+          "so": 1,
+          "team": "EV Zug U20",
+          "toi_minutes": 690.8333333333334,
+          "league": "U20-Elit"
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "WJC-20": {
+          "gp": 4,
+          "w": 1,
+          "gaa": 3.52,
+          "sv_pct": 0.878,
+          "ga": 10,
+          "sa": 82,
+          "l": 3,
+          "ot": 0,
+          "so": 0,
+          "team": "Switzerland U20",
+          "toi_minutes": 170.35,
+          "league": "WJC-20"
+        }
+      },
+      "playoff_stats_by_league_2025_26": {
+        "OHL": {
+          "gp": 18,
+          "w": 16,
+          "gaa": 2.32,
+          "sv_pct": 0.9,
+          "ga": 45,
+          "sa": 448,
+          "l": 2,
+          "ot": 0,
+          "so": 1,
+          "team": "Kitchener Rangers",
+          "toi_minutes": 1162.7666666666667,
+          "league": "OHL"
         }
       }
     },
@@ -5888,97 +7914,12 @@
         {
           "provider": "hockeytech",
           "league": "ECHL",
-          "player_id": null
+          "player_id": 11455
         }
       ],
       "comparable": null,
       "expectation_status": "Cooling (Small Sample)",
       "notes": "Took first pro loss over last 2 outings; small-sample ECHL stint.",
-      "stats_by_league_2025_26": {
-        "MHL": {
-          "league": "MHL",
-          "team": "SKA-1946 St. Petersburg",
-          "gp": 20,
-          "w": 14,
-          "l": 5,
-          "ot": 0,
-          "ga": 39,
-          "saves": 433,
-          "sa": 472,
-          "gaa": 2.22,
-          "sv_pct": 0.917,
-          "so": 5,
-          "toi_minutes": 1054.9333333333334
-        },
-        "VHL": {
-          "league": "VHL",
-          "team": "SKA-VMF St. Petersburg",
-          "gp": 1,
-          "w": 0,
-          "l": 1,
-          "ot": 0,
-          "ga": 5,
-          "saves": 26,
-          "sa": 31,
-          "gaa": 9.09,
-          "sv_pct": 0.839,
-          "so": 0,
-          "toi_minutes": 33
-        }
-      },
-      "stats_sources_by_league": {
-        "2025_26": {
-          "MHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          },
-          "VHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2026_27": {
-          "ECHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2022_23": {
-          "MHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2023_24": {
-          "MHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        },
-        "2024_25": {
-          "MHL": {
-            "type": "snapshot",
-            "as_of": "2026-12-17"
-          }
-        }
-      },
-      "stats_by_league_2026_27": {
-        "ECHL": {
-          "league": "ECHL",
-          "team": "Wichita Thunder",
-          "gp": 6,
-          "w": 4,
-          "l": 1,
-          "ot": 0,
-          "ga": 18,
-          "saves": 156,
-          "sa": 174,
-          "gaa": 3.6,
-          "sv_pct": 0.897,
-          "so": 0,
-          "toi_minutes": 299.76666666666665
-        }
-      },
       "stats_by_league_2022_23": {
         "MHL": {
           "league": "MHL",
@@ -5994,6 +7935,41 @@
           "sv_pct": 0.89,
           "so": 0,
           "toi_minutes": 218.5
+        }
+      },
+      "stats_sources_by_league": {
+        "2022_23": {
+          "MHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2023_24": {
+          "MHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2024_25": {
+          "MHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2025_26": {
+          "MHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          },
+          "VHL": {
+            "type": "snapshot",
+            "as_of": "2026-12-21"
+          }
+        },
+        "2026_27": {
+          "ECHL": {
+            "type": "hockeytech"
+          }
         }
       },
       "stats_by_league_2023_24": {
@@ -6028,6 +8004,82 @@
           "sv_pct": 0.936,
           "so": 4,
           "toi_minutes": 1416.15
+        }
+      },
+      "stats_by_league_2025_26": {
+        "MHL": {
+          "league": "MHL",
+          "team": "SKA-1946 St. Petersburg",
+          "gp": 20,
+          "w": 14,
+          "l": 5,
+          "ot": 0,
+          "ga": 39,
+          "saves": 433,
+          "sa": 472,
+          "gaa": 2.22,
+          "sv_pct": 0.917,
+          "so": 5,
+          "toi_minutes": 1054.9333333333334
+        },
+        "VHL": {
+          "league": "VHL",
+          "team": "SKA-VMF St. Petersburg",
+          "gp": 1,
+          "w": 0,
+          "l": 1,
+          "ot": 0,
+          "ga": 5,
+          "saves": 26,
+          "sa": 31,
+          "gaa": 9.09,
+          "sv_pct": 0.839,
+          "so": 0,
+          "toi_minutes": 33.0
+        }
+      },
+      "stats_by_league_2026_27": {
+        "ECHL": {
+          "team": "Wichita Thunder",
+          "gp": 6,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0,
+          "w": 4,
+          "gaa": 3.6,
+          "sv_pct": 0.897,
+          "ga": 18,
+          "sa": 174,
+          "saves": 156,
+          "l": 1,
+          "ot": 0,
+          "so": 0,
+          "toi_minutes": 299.76666666666665,
+          "league": "ECHL"
+        }
+      },
+      "playoff_stats_by_league_2023_24": {
+        "MHL": {
+          "gp": 1,
+          "w": 0,
+          "gaa": 3.88,
+          "sv_pct": 0.818,
+          "ga": 2,
+          "sa": 11,
+          "l": 1,
+          "ot": 2,
+          "so": 0,
+          "team": "SKA-1946 St. Petersburg",
+          "toi_minutes": 30.933333333333334,
+          "league": "MHL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2023_24": {
+          "MHL": {
+            "type": "nhl"
+          }
         }
       }
     }
