@@ -29,10 +29,11 @@ function dashboard() {
     $: (selector) => ({ "#status": status, "#updated": updated, "#refresh": refresh })[selector],
     fetch: (url, options) => new Promise((resolve, reject) => requests.push({ url, options, resolve, reject })),
     console: { error() {} },
-    renderMovers() {}, renderOverview() {}, renderProgress() {}, showRoute() {},
+    renderMovers() {}, renderOverview() {}, renderProgress() {}, renderWeekly() {}, showRoute() {},
+    weeklyComparisons: () => [],
     seasons: (player) => Object.keys(player).filter((key) => key.startsWith("stats_")),
   });
-  vm.runInContext(`let players = [], leagueSavePercentages = {}, currentSeason = null;
+  vm.runInContext(`let players = [], leagueSavePercentages = {}, currentSeason = null, weeklyBaseline = null, sourceStatus = null, nhleFactors = {};
     ${loadScript}
     globalThis.currentPlayers = () => players;`, context);
   return { requests, listeners, document, status, updated, classes, context };

@@ -16,6 +16,11 @@ Safari and choose Add to Home Screen. If an existing shortcut shows the wrong
 icon or an old version, delete it, reload the page in Safari, and add it again.
 
 The JSON must contain a `prospects` array and may include `updated_at_utc`. Prospect
+Payloads also include `nhle_factors`, `league_save_percentages`, and aggregate
+`source_status` counts for live, snapshot, and unavailable feeds. Each published
+prospect can include a `feed_status` entry identifying whether that feed was live,
+used a snapshot, or was unavailable. The dashboard shows aggregate source freshness
+beside the update time.
 records use `name`, `team`, `league`, `position`, and season league maps such as
 `stats_by_league_2026_27`. Playoff and tournament totals are stored separately as
 `playoff_stats_by_league_2026_27`, with provenance in
@@ -49,7 +54,7 @@ playoff shots/goals against and ice time, compared with that league's
 regular-season average SV% for the same season. Missing matching averages or
 required counts/time leave GSAA/60 unavailable; averages from other leagues or
 seasons are not substituted.
-The dashboard, weekly changes and year-over-year comparison remain regular-season only.
+The dashboard, trending changes and year-over-year comparison remain regular-season only.
 Profiles graph NHLe for
 skaters and GSAA/60 for goalies, using each season's primary league. If that
 league has no calculable value, the calculable league with the most games becomes
@@ -172,21 +177,24 @@ that season. Goalies are compared separately using GSAA/60. Only players with
 calculable values in both seasons are included. Desktop charts and mobile lists
 rank each group by change.
 
-Trending up/down compares current NHLe or GSAA/60 with one weekly baseline,
+Trending up/down compares current NHLe or GSAA/60 with the oldest available
+Monday baseline within the last four weeks,
 ranking skaters and goalies together. For ranking only, GSAA/60 changes are
 multiplied by 25, so a change of 0.10 GSAA/60 ranks alongside 2.5 NHLe.
 This is a heuristic weighting, not a proven equivalence; displayed changes retain
 their original units. On desktop, Overview shows the three biggest gains and
-declines; the Weekly tab lists every prospect on desktop and mobile, including
-unchanged and unavailable values. The updater replaces `weekly_baseline` in
-the prospect config on its first run each UTC week, using that run's current
-statistics and league averages; it retains no older weekly snapshots. If Monday's
-run is missed, the first later run sets the baseline instead, and the dashboard
-shows when it was captured. A player's primary league can change during the week,
-and snapshots may be stale. Players without a calculable value at either point
-show a dash in the Weekly tab and are omitted from the trending cards. The
-December 21, 2026 baseline is illustrative, not actual historical data, and will
-be replaced the following week.
+declines; the Trending tab lists every prospect on desktop and mobile, including
+unchanged and unavailable values. The updater records `weekly_baseline` snapshots
+in the prospect config on its first run each UTC week, using that run's current
+statistics and league averages. It retains up to five Monday snapshots (the
+current Monday and the four preceding Mondays), so the oldest can be four weeks
+old. While history builds or after missed weeks, the oldest available snapshot
+within that window is used. If Monday's run is missed, the first later run sets
+the baseline instead, and the dashboard shows when it was captured. A player's
+primary league can change during the week, and snapshots may be stale. Players
+without a calculable value at either point show a dash in the Trending tab and
+are omitted from the trending cards. The initial snapshot uses the published
+statistics from December 23, 2026, for the week of December 21.
 
 ## Daily deployment
 

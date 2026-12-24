@@ -1,7 +1,9 @@
 import json
 import logging
 import math
+import os
 import re
+import tempfile
 import time
 import unicodedata
 from datetime import datetime, timedelta, timezone
@@ -50,6 +52,58 @@ NCAA_SLUG_ALIASES = {
     "michigan-state": ["michigan state"],
     "quinnipiac": ["quinnipiac"],
 }
+
+
+def validate_config(config: dict) -> None:
+    if not isinstance(config, dict):
+        raise ValueError("prospects_config.json must contain a JSON object")
+    prospects = config.get("prospects")
+    if not isinstance(prospects, list) or not prospects:
+        raise ValueError("prospects_config.json must contain a non-empty prospects array")
+    ids = set()
+    for player in prospects:
+        if not isinstance(player, dict):
+            raise ValueError("Each prospect must be a JSON object")
+        player_id = player.get("id")
+        name = player.get("name")
+        if not isinstance(player_id, str) or not player_id.strip():
+            raise ValueError("Each prospect must have a non-empty string id")
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError(f"Prospect {player_id} must have a non-empty string name")
+        if player_id in ids:
+            raise ValueError(f"Duplicate prospect id: {player_id}")
+        ids.add(player_id)
+
+
+def validate_payload(payload: dict) -> None:
+    if not isinstance(payload, dict):
+        raise ValueError("Payload must be a JSON object")
+    prospects = payload.get("prospects")
+    if not isinstance(prospects, list):
+        raise ValueError("Payload prospects must be an array")
+    if not isinstance(payload.get("updated_at_utc"), str):
+        raise ValueError("Payload updated_at_utc must be a string")
+    if not isinstance(payload.get("league_save_percentages"), dict):
+        raise ValueError("Payload league_save_percentages must be an object")
+    if not isinstance(payload.get("weekly_baseline"), dict):
+        raise ValueError("Payload weekly_baseline must be an object")
+
+
+def atomic_write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(text)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
 
 
 def normalized(value: str) -> str:
@@ -646,6 +700,11 @@ def build_player(
         key: value for key, value in player.items()
         if not re.fullmatch(r"(baseline|fallback)_\d{4}_\d{2}", key)
     }
+    feed_status = []
+
+    def record_feed_status(provider, league, status):
+        feed_status.append({"provider": provider, "league": league, "status": status})
+
     for key, value in player.items():
         match = re.fullmatch(r"(baseline|fallback)_(\d{4}_\d{2})", key)
         if not match or not value:
@@ -690,23 +749,32 @@ def build_player(
             player_id = feed.get("player_id") or resolve_nhl_id(player, nhl_ids or {})
             if not player_id:
                 logging.warning("%s: NHL player ID could not be resolved; using configured snapshot if available", player["name"])
+                snapshot_available = bool(entry.get(f"stats_by_league_{current_season}", {}).get("NHL"))
+                record_feed_status("nhl", "NHL", "snapshot" if snapshot_available else "unavailable")
                 continue
             try:
                 season, stats, playoffs = fetch_nhl_player_stats(player_id)
                 publish_playoffs(playoffs, provider)
                 if not has_nhl_feed:
+                    record_feed_status("nhl", "NHL", "live")
                     continue
                 if not stats:
                     raise ValueError("NHL response contains no season statistics")
                 if season != current_season:
                     raise ValueError(f"NHL response is for {season}, not {current_season}")
             except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
-                logging.warning("%s: NHL update failed; using configured snapshot if available: %s", player["name"], exc)
+                log = logging.warning if league == player.get("league") else logging.info
+                log("%s: %s update skipped (%s)", player["name"], league, exc)
+                snapshot_available = bool(entry.get(f"stats_by_league_{current_season}", {}).get("NHL"))
+                record_feed_status("nhl", "NHL", "snapshot" if snapshot_available else "unavailable")
                 continue
+            record_feed_status("nhl", "NHL", "live")
         elif provider == "ncaa" and league == "NCAA":
             team_slug = feed.get("team_slug")
             if not team_slug:
                 logging.warning("%s: NCAA team slug missing; using configured snapshot if available", player["name"])
+                snapshot_available = bool(entry.get(f"stats_by_league_{current_season}", {}).get("NCAA"))
+                record_feed_status("ncaa", "NCAA", "snapshot" if snapshot_available else "unavailable")
                 continue
             season = current_season
             cache = ncaa_cache or NcaaStatsCache()
@@ -718,7 +786,10 @@ def build_player(
             )
             if not stats:
                 logging.warning("%s: NCAA stats unavailable; using configured snapshot if available", player["name"])
+                snapshot_available = bool(entry.get(f"stats_by_league_{current_season}", {}).get("NCAA"))
+                record_feed_status("ncaa", "NCAA", "snapshot" if snapshot_available else "unavailable")
                 continue
+            record_feed_status("ncaa", "NCAA", "live")
         elif provider == "hockeytech" and league in ("AHL", "OHL", "WHL", "ECHL"):
             season = current_season
             lines = player.get(f"fallback_{season}", [])
@@ -728,6 +799,8 @@ def build_player(
             team = player.get("team") if league == player.get("league") else (candidates[-1]["team"] if candidates else None)
             if not team and not feed.get("player_id"):
                 logging.warning("%s: %s team missing; using configured snapshot if available", player["name"], league)
+                snapshot_available = bool(entry.get(f"stats_by_league_{current_season}", {}).get(league))
+                record_feed_status("hockeytech", league, "snapshot" if snapshot_available else "unavailable")
                 continue
             try:
                 stats, playoffs = fetch_hockey_stats({**player, "team": team or ""}, feed, start_year)
@@ -735,16 +808,23 @@ def build_player(
                 if not stats:
                     raise ValueError("current regular season stats unavailable")
             except (requests.RequestException, SportsDataverseError, ValueError, KeyError, TypeError) as exc:
-                logging.warning("%s: %s update failed; using configured snapshot if available: %s",
-                                player["name"], league, exc)
+                log = logging.warning if league == player.get("league") else logging.info
+                log("%s: %s update skipped (%s)", player["name"], league, exc)
+                snapshot_available = bool(entry.get(f"stats_by_league_{current_season}", {}).get(league))
+                record_feed_status("hockeytech", league, "snapshot" if snapshot_available else "unavailable")
                 continue
+            record_feed_status("hockeytech", league, "live")
         else:
+            record_feed_status(str(provider or "unknown"), str(league or "Unknown"), "unavailable")
             continue
         by_league = entry.setdefault(f"stats_by_league_{season}", {})
         existing = by_league.get(league, {})
         team = existing.get("team") or (player.get("team") if league == player.get("league") else None)
         by_league[league] = {**({"team": team} if team else {}), **stats, "league": league}
         entry.setdefault("stats_sources_by_league", {}).setdefault(season, {})[league] = {"type": provider}
+
+    if feed_status:
+        entry["feed_status"] = feed_status
 
     draft_year = player.get("draft", {}).get("year")
     for key, stats in list(entry.items()):
@@ -805,14 +885,21 @@ def weekly_metric(player: dict, season: str, league_save_percentages: dict) -> f
 
 def update_weekly_baseline(config: dict, results: list[dict], season: str,
                            league_save_percentages: dict, now: datetime) -> bool:
-    week_start = (now.date() - timedelta(days=now.weekday())).isoformat()
+    monday = now.date() - timedelta(days=now.weekday())
+    week_start = monday.isoformat()
+    cutoff = (monday - timedelta(weeks=4)).isoformat()
     baseline = config.get("weekly_baseline")
-    if baseline:
-        previous_week = baseline["week_start"]
-        if previous_week > week_start:
-            raise ValueError(f"Weekly baseline {previous_week} is in the future")
-        if previous_week == week_start:
+    snapshots = baseline.get("snapshots", [baseline]) if baseline else []
+    for snapshot in snapshots:
+        if snapshot["week_start"] > week_start:
+            raise ValueError(f"Weekly baseline {snapshot['week_start']} is in the future")
+    retained = [snapshot for snapshot in snapshots if snapshot["week_start"] >= cutoff]
+    if any(snapshot["week_start"] == week_start for snapshot in retained):
+        updated = {"snapshots": retained}
+        if updated == baseline:
             return False
+        config["weekly_baseline"] = updated
+        return True
     values = {}
     for player in results:
         metric = weekly_metric(player, season, league_save_percentages)
@@ -820,10 +907,11 @@ def update_weekly_baseline(config: dict, results: list[dict], season: str,
             values[player["id"]] = metric
     if len(values) < len(results):
         logging.warning("Weekly baseline unavailable for %d prospects", len(results) - len(values))
-    config["weekly_baseline"] = {
+    retained.append({
         "week_start": week_start, "captured_at_utc": now.isoformat(),
         "season": season, "values": values,
-    }
+    })
+    config["weekly_baseline"] = {"snapshots": retained}
     return True
 
 
@@ -833,14 +921,13 @@ def write_weekly_baseline(config_text: str, baseline: dict) -> None:
         raise ValueError("prospects_config.json must contain a root-level weekly_baseline")
     _, end = json.JSONDecoder().raw_decode(config_text, match.end())
     formatted = json.dumps(baseline, indent=2, ensure_ascii=False).replace("\n", "\n  ")
-    CONFIG_PATH.write_text(config_text[:match.end()] + formatted + config_text[end:], encoding="utf-8")
+    atomic_write_text(CONFIG_PATH, config_text[:match.end()] + formatted + config_text[end:])
 
 
 def main():
     config_text = CONFIG_PATH.read_text(encoding="utf-8")
     config = json.loads(config_text)
-    if not isinstance(config.get("prospects"), list) or not config["prospects"]:
-        raise ValueError("prospects_config.json must contain a non-empty prospects array")
+    validate_config(config)
     prospects = config["prospects"]
     missing_nhl_ids = any(
         not any(feed.get("provider") == "nhl" and feed.get("player_id")
@@ -870,14 +957,22 @@ def main():
             logging.warning("%s league save percentage unavailable for %s: %s", league, season, exc)
     if update_weekly_baseline(config, results, season, league_save_percentages, now):
         write_weekly_baseline(config_text, config["weekly_baseline"])
+    source_status = {"live": 0, "snapshot": 0, "unavailable": 0}
+    for player in results:
+        for feed in player.get("feed_status", []):
+            status = feed.get("status")
+            if status in source_status:
+                source_status[status] += 1
     payload = {
         "updated_at_utc": now.isoformat(),
         "league_save_percentages": league_save_percentages,
         "weekly_baseline": config["weekly_baseline"],
+        "nhle_factors": NHLE_FACTORS,
+        "source_status": source_status,
         "prospects": results,
     }
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    validate_payload(payload)
+    atomic_write_text(OUTPUT_PATH, json.dumps(payload, indent=2) + "\n")
     logging.info("Wrote %d prospects to %s", len(results), OUTPUT_PATH)
 
 

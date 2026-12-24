@@ -23,7 +23,9 @@ class UpdaterTests(unittest.TestCase):
         averages = {"2026_27": {"OHL": 0.9}}
         now = datetime(2026, 12, 29, tzinfo=timezone.utc)
         self.assertTrue(update_stats.update_weekly_baseline(config, [skater, goalie, missing], "2026_27", averages, now))
-        baseline = config["weekly_baseline"]
+        snapshots = config["weekly_baseline"]["snapshots"]
+        self.assertEqual([item["week_start"] for item in snapshots], ["2026-12-21", "2026-12-28"])
+        baseline = snapshots[-1]
         self.assertEqual(baseline["week_start"], "2026-12-28")
         self.assertEqual(baseline["captured_at_utc"], "2026-12-29T00:00:00+00:00")
         self.assertEqual(set(baseline["values"]), {"skater", "goalie"})
@@ -31,13 +33,49 @@ class UpdaterTests(unittest.TestCase):
         self.assertAlmostEqual(baseline["values"]["goalie"], -0.2)
         skater["stats_by_league_2026_27"]["WHL"]["pts"] = 20
         self.assertFalse(update_stats.update_weekly_baseline(config, [skater], "2026_27", averages, now))
-        self.assertAlmostEqual(config["weekly_baseline"]["values"]["skater"], 12.18)
+        self.assertAlmostEqual(config["weekly_baseline"]["snapshots"][-1]["values"]["skater"], 12.18)
         with self.assertRaises(ValueError):
             update_stats.update_weekly_baseline(config, [], "2026_27", averages, datetime(2026, 12, 21, tzinfo=timezone.utc))
 
+    def test_weekly_history_keeps_four_mondays_of_comparison_and_expires_gaps(self):
+        config = {"weekly_baseline": {"snapshots": []}}
+        player = {"id": "skater", "position": "C", "stats_by_league_2026_27": {"NHL": {"league": "NHL", "gp": 1, "pts": 1}}}
+        for day in (2, 9, 16, 23, 30):
+            update_stats.update_weekly_baseline(config, [player], "2026_27", {}, datetime(2026, 11, day, tzinfo=timezone.utc))
+        snapshots = config["weekly_baseline"]["snapshots"]
+        self.assertEqual([item["week_start"] for item in snapshots],
+                         ["2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23", "2026-11-30"])
+        update_stats.update_weekly_baseline(config, [player], "2026_27", {}, datetime(2026, 12, 7, tzinfo=timezone.utc))
+        self.assertEqual(config["weekly_baseline"]["snapshots"][0]["week_start"], "2026-11-09")
+        update_stats.update_weekly_baseline(config, [player], "2026_27", {}, datetime(2027, 1, 18, tzinfo=timezone.utc))
+        self.assertEqual([item["week_start"] for item in config["weekly_baseline"]["snapshots"]], ["2027-01-18"])
+
+    def test_same_week_legacy_baseline_is_migrated_without_recapturing(self):
+        baseline = {"week_start": "2026-12-21", "season": "2026_27", "values": {"x": 1}}
+        config = {"weekly_baseline": baseline}
+        now = datetime(2026, 12, 22, tzinfo=timezone.utc)
+        self.assertTrue(update_stats.update_weekly_baseline(config, [], "2026_27", {}, now))
+        self.assertEqual(config["weekly_baseline"], {"snapshots": [baseline]})
+        self.assertFalse(update_stats.update_weekly_baseline(config, [], "2026_27", {}, now))
+
+    def test_config_validation_rejects_duplicate_ids(self):
+        with self.assertRaisesRegex(ValueError, "Duplicate prospect id"):
+            update_stats.validate_config({"prospects": [
+                {"id": "duplicate", "name": "First"},
+                {"id": "duplicate", "name": "Second"},
+            ]})
+
+    def test_payload_validation_rejects_missing_required_metadata(self):
+        with self.assertRaisesRegex(ValueError, "weekly_baseline"):
+            update_stats.validate_payload({
+                "updated_at_utc": "2026-12-24T00:00:00+00:00",
+                "league_save_percentages": {},
+                "prospects": [],
+            })
+
     def test_writing_weekly_baseline_preserves_other_config_formatting(self):
         original = '{\n  "weekly_baseline": {"week_start": "old", "values": {}},\n  "prospects": [ { "id": "x" } ]\n}\n'
-        baseline = {"week_start": "2026-12-28", "season": "2026_27", "values": {"x": 1.5}}
+        baseline = {"snapshots": [{"week_start": "2026-12-28", "season": "2026_27", "values": {"x": 1.5}}]}
         with TemporaryDirectory() as directory:
             path = Path(directory) / "config.json"
             with patch.object(update_stats, "CONFIG_PATH", path):
@@ -66,8 +104,8 @@ class UpdaterTests(unittest.TestCase):
             self.assertEqual(config_path.read_text(encoding="utf-8"), saved)
             baseline = update_stats.json.loads(saved)["weekly_baseline"]
             payload = update_stats.json.loads(output_path.read_text(encoding="utf-8"))
-        self.assertEqual(baseline["week_start"], "2026-12-14")
-        self.assertEqual(baseline["values"], {"skater": 42.0})
+        self.assertEqual([item["week_start"] for item in baseline["snapshots"]], ["2026-12-07", "2026-12-14"])
+        self.assertEqual(baseline["snapshots"][-1]["values"], {"skater": 42.0})
         self.assertEqual(payload["weekly_baseline"], baseline)
 
     @patch("scripts.update_stats.import_module")
@@ -232,8 +270,9 @@ class UpdaterTests(unittest.TestCase):
             "feeds": [{"provider": "nhl", "league": "NHL", "player_id": 123}],
             "fallback_2026_27": [{"league": "NHL", "team": "Sharks", "pts": 5}],
         }
-        with self.assertLogs(level="WARNING"):
+        with self.assertLogs(level="WARNING") as captured:
             result = update_stats.build_player(player, "2026-12-13")
+        self.assertIn("Player: NHL update skipped (offline)", "\n".join(captured.output))
         self.assertEqual(update_stats.primary_stats(result, "2026_27")["pts"], 5)
         self.assertEqual(result["stats_sources_by_league"]["2026_27"]["NHL"]["type"], "snapshot")
 
@@ -242,8 +281,9 @@ class UpdaterTests(unittest.TestCase):
             "name": "Goalie", "position": "G",
             "baseline_2025_26": {"league": "OHL", "toi": "1:60"},
         }
-        with self.assertLogs(level="WARNING"):
+        with self.assertLogs(level="INFO") as captured:
             result = update_stats.build_player(player, "2026-12-13")
+        self.assertIn("Goalie: invalid goalie time", "\n".join(captured.output))
         self.assertNotIn("toi_minutes", update_stats.primary_stats(result, "2025_26"))
         self.assertNotIn("toi", update_stats.primary_stats(result, "2025_26"))
 
@@ -299,8 +339,9 @@ class UpdaterTests(unittest.TestCase):
                 {"league": "AHL", "team": "Barracuda", "gp": 12, "pts": 8},
             ],
         }
-        with self.assertLogs(level="WARNING"):
+        with self.assertLogs(level="INFO") as captured:
             result = update_stats.build_player(player, "2026-12-13")
+        self.assertIn("Player: AHL update skipped (not on roster)", "\n".join(captured.output))
         self.assertEqual(update_stats.primary_stats(result, "2026_27")["league"], "AHL")
         self.assertEqual(result["stats_by_league_2026_27"]["AHL"]["pts"], 8)
         self.assertEqual(result["stats_sources_by_league"]["2026_27"]["AHL"], {"type": "snapshot", "as_of": "2026-12-13"})

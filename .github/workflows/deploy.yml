@@ -34,6 +34,17 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Run Python tests
+        run: python -m unittest discover -s tests -p 'test_*.py'
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run JavaScript tests
+        run: node --test tests/test_site.js tests/test_refresh.js
+
       - name: Fetch latest prospect stats
         run: python scripts/update_stats.py
 
@@ -44,7 +55,17 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/prospects_config.json
             git commit -m "Update weekly prospect baseline" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
-            git push origin HEAD:main
+            pushed=false
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                pushed=true
+                break
+              fi
+              sleep 5
+            done
+            test "$pushed" = true
           fi
 
       - name: Upload GitHub Pages artifact

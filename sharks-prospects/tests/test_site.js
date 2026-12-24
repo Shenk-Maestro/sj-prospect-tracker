@@ -280,11 +280,14 @@ test("routing works without the home heading", () => {
   assert.equal(profile.hidden, true);
 });
 
-test("weekly trends rank skaters and goalies together using weighted goalie changes", () => {
+test("four-week trends use the oldest snapshot and rank skaters and goalies together", () => {
   site.setLeagueSavePercentages({ "2026_27": { OHL: 0.9 } });
-  site.setWeeklyBaseline({ week_start: "2026-12-21", season: "2026_27", illustrative: true,
+  const oldest = { week_start: "2026-11-23", season: "2026_27", captured_at_utc: "2026-11-25T00:00:00+00:00",
     values: { "up-high": 39.4, "up-low": 39.6, "up-cut": 40, "down-high": 44.6, "down-low": 44.4,
-      "up-goalie": -0.3, "down-goalie": -0.1, unchanged: 42, missing: 20 } });
+      "up-goalie": -0.3, "down-goalie": -0.1, unchanged: 42, missing: 20 } };
+  site.setWeeklyBaseline({ snapshots: [
+    { week_start: "2026-12-21", season: "2026_27", values: { "up-high": 42 } }, oldest,
+  ] });
   site.setPlayers([
     ...["up-high", "up-low", "up-cut", "down-high", "down-low", "unchanged"].map((id) => ({ id, name: id, position: "C", stats_2026_27: { league: "NHL", gp: 20, pts: 10 } })),
     ...["up-goalie", "down-goalie"].map((id) => ({ id, name: id, position: "G", stats_2026_27: { league: "OHL", sa: 100, ga: 12, toi_minutes: 600 } })),
@@ -295,7 +298,9 @@ test("weekly trends rank skaters and goalies together using weighted goalie chan
   site.renderWeekly(site.weeklyComparisons());
   const [up, down] = movers.innerHTML.split("<h3>Trending down</h3>");
   assert.match(up, /Trending up/);
-  assert.match(up, /2026-12-21 · Illustrative baseline/);
+  assert.match(up, /Baseline week of Monday 2026-11-23 · Baseline captured 2026-11-25T00:00:00\+00:00/);
+  assert.match(html, /data-tab="weekly">Trending<\/button>/);
+  assert.match(weekly.innerHTML, /Trending changes/);
   assert.equal((movers.innerHTML.match(/class="trending-leader"/g) || []).length, 6);
   assert.doesNotMatch(movers.innerHTML, /class="leader"/);
   assert.equal((weekly.innerHTML.match(/class="leader"/g) || []).length, 10);
@@ -317,6 +322,16 @@ test("weekly trends rank skaters and goalies together using weighted goalie chan
   assert.doesNotThrow(() => site.renderWeekly(site.weeklyComparisons()));
   assert.match(weekly.innerHTML, />No stats<\/a>.*—/);
   site.setLeagueSavePercentages({});
+});
+
+test("empty trend history has no baseline or changes", () => {
+  site.setWeeklyBaseline({ snapshots: [] });
+  site.setPlayers([{ id: "x", name: "Player", position: "C",
+    stats_2026_27: { league: "NHL", gp: 20, pts: 10 } }]);
+  site.renderWeekly(site.weeklyComparisons());
+  assert.match(weekly.innerHTML, /No baseline available/);
+  assert.match(weekly.innerHTML, />Player<\/a>.*— <span class="leader-unit">NHLe/);
+  site.setWeeklyBaseline(null);
 });
 
 test("position groups include both eligible positions without treating C/F as a wing", () => {

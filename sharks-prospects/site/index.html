@@ -256,18 +256,18 @@
       <nav class="tabs" aria-label="Dashboard sections">
         <button class="tab" type="button" aria-pressed="true" aria-controls="overview" data-tab="overview">Overview &amp; Leaders</button>
         <button class="tab" type="button" aria-pressed="false" aria-controls="progress" data-tab="progress">YoY Progress</button>
-        <button class="tab" type="button" aria-pressed="false" aria-controls="weekly" data-tab="weekly">Weekly</button>
+        <button class="tab" type="button" aria-pressed="false" aria-controls="weekly" data-tab="weekly">Trending</button>
       </nav>
       <section id="overview" aria-label="Overview and leaders">
         <div class="overview-movers">
-          <section class="movers" aria-label="Weekly trends" id="movers"></section>
+          <section class="movers" aria-label="Prospect trends" id="movers"></section>
           <p class="panel-intro">For ranking, goalie GSAA/60 change is weighted 25×; values are shown in their original units.</p>
         </div>
         <div class="overview-search"><input id="search" type="search" placeholder="Search by name or team" aria-label="Search by name or team"></div>
         <div id="overview-content"></div>
       </section>
       <section id="progress" aria-label="Year over year progress" hidden></section>
-      <section id="weekly" aria-label="Weekly prospect changes" hidden></section>
+      <section id="weekly" aria-label="Trending prospect changes" hidden></section>
     </div>
     <section id="profile" aria-label="Player profile" hidden></section>
   </main>
@@ -332,7 +332,7 @@
     const stat = (label, value) => `<div><span class="stat-value">${value}</span><span class="stat-label">${label}</span></div>`;
     const empty = (message) => `<div class="empty">${escapeHtml(message)}</div>`;
     const seasonLabel = (key) => key ? key.replace("stats_", "").replace("_", "–") : "Current season";
-    const nhleFactors = {
+    let nhleFactors = {
       NHL: 1, AHL: 0.47, OHL: 0.30, WHL: 0.29, KHL: 0.73,
       MHL: 0.31, SHL: 0.67, LIIGA: 0.60, NCAA: 0.41, ECHL: 0.32
     };
@@ -380,6 +380,7 @@
     let players = [];
     let currentSeason = null;
     let weeklyBaseline = null;
+    let sourceStatus = null;
     const wjcFilter = "@wjc-roster";
     let leaderLeague = "";
     let leaderYear = null;
@@ -405,11 +406,15 @@
       const rounded = Number(delta.toFixed(precision));
       return `${rounded > 0 ? "+" : rounded < 0 ? "−" : ""}${Math.abs(rounded).toFixed(precision)}`;
     };
+    const oldestWeeklyBaseline = () => weeklyBaseline?.snapshots
+      ? [...weeklyBaseline.snapshots].sort((a, b) => a.week_start.localeCompare(b.week_start))[0] ?? null
+      : weeklyBaseline;
     function weeklyComparisons() {
-      const comparableSeason = weeklyBaseline && currentSeason && weeklyBaseline.season === currentSeason.replace("stats_", "");
+      const baseline = oldestWeeklyBaseline();
+      const comparableSeason = baseline && currentSeason && baseline.season === currentSeason.replace("stats_", "");
       return players.map((player) => {
         const goalie = isGoalie(player);
-        const before = comparableSeason ? number(weeklyBaseline.values?.[player.id]) : null;
+        const before = comparableSeason ? number(baseline.values?.[player.id]) : null;
         const current = !currentSeason ? null : goalie
           ? gsaaPer60(statsLeague(player, currentSeason), currentSeason, currentStats(player, currentSeason))
           : nhle(player);
@@ -417,7 +422,12 @@
       });
     }
     const weeklyWeight = ({delta, goalie}) => delta * (goalie ? 25 : 1);
-    const weeklyPeriod = () => `Week of Monday${weeklyBaseline?.week_start ? ` · ${escapeHtml(weeklyBaseline.week_start)}` : ""}${weeklyBaseline?.captured_at_utc ? ` · Baseline captured ${escapeHtml(weeklyBaseline.captured_at_utc)}` : ""}${weeklyBaseline?.illustrative ? " · Illustrative baseline" : ""}`;
+    const weeklyPeriod = () => {
+      const baseline = oldestWeeklyBaseline();
+      return baseline?.week_start
+        ? `Baseline week of Monday ${escapeHtml(baseline.week_start)}${baseline.captured_at_utc ? ` · Baseline captured ${escapeHtml(baseline.captured_at_utc)}` : ""}`
+        : "No baseline available";
+    };
     function weeklyRow({player, delta, goalie}, trending = false) {
       const rounded = delta === null ? 0 : Number(delta.toFixed(goalie ? 2 : 1));
       const color = rounded > 0 ? "var(--chart-gain)" : rounded < 0 ? "var(--chart-decline)" : "var(--text)";
@@ -437,7 +447,7 @@
         if (a.delta === null || b.delta === null) return (a.delta === null) - (b.delta === null) || String(a.player.name).localeCompare(String(b.player.name));
         return weeklyWeight(b) - weeklyWeight(a) || String(a.player.name).localeCompare(String(b.player.name));
       });
-      $("#weekly").innerHTML = `<div class="section-heading"><div><h2>Weekly changes</h2><p>${weeklyPeriod()}</p></div></div><article class="panel"><div class="leader-list">${sorted.length ? sorted.map((item) => weeklyRow(item)).join("") : empty("No prospects are available.")}</div><p class="panel-intro">For ranking, goalie GSAA/60 change is weighted 25×; values are shown in their original units. A dash means the change is unavailable.</p></article>`;
+      $("#weekly").innerHTML = `<div class="section-heading"><div><h2>Trending changes</h2><p>${weeklyPeriod()}</p></div></div><article class="panel"><div class="leader-list">${sorted.length ? sorted.map((item) => weeklyRow(item)).join("") : empty("No prospects are available.")}</div><p class="panel-intro">For ranking, goalie GSAA/60 change is weighted 25×; values are shown in their original units. A dash means the change is unavailable.</p></article>`;
     }
 
     function renderOverview(preserveControls = false) {
@@ -903,9 +913,12 @@
         players = data.prospects;
         leagueSavePercentages = data.league_save_percentages ?? {};
         weeklyBaseline = data.weekly_baseline ?? null;
+        sourceStatus = data.source_status ?? null;
+        nhleFactors = {...nhleFactors, ...(data.nhle_factors ?? {})};
         currentSeason = [...new Set(players.flatMap(seasons))].sort().reverse()[0] ?? null;
         const updated = new Date(data.updated_at_utc);
-        $("#updated").textContent = data.updated_at_utc && !Number.isNaN(updated.getTime()) ? `Updated ${updated.toLocaleString()}` : "Update time unavailable";
+        const updateText = data.updated_at_utc && !Number.isNaN(updated.getTime()) ? `Updated ${updated.toLocaleString()}` : "Update time unavailable";
+        $("#updated").textContent = `${updateText}`;
         const weekly = weeklyComparisons();
         renderMovers(weekly); renderWeekly(weekly); renderOverview(); renderProgress();
         $("#status").hidden = true;

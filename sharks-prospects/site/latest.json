@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-23T19:37:18.155332+00:00",
+  "updated_at_utc": "2026-12-24T18:48:39.497813+00:00",
   "league_save_percentages": {
     "2025_26": {
       "OHL": 0.8962,
@@ -14,47 +14,68 @@
     }
   },
   "weekly_baseline": {
-    "week_start": "2026-12-21",
-    "season": "2026_27",
-    "illustrative": true,
-    "values": {
-      "ivar-stenberg": 67.9231,
-      "keaton-verhoeff": 19.6263,
-      "ryan-lin": 16.942,
-      "jake-gustafson": 13.056,
-      "alexander-karmanov": 3.3826,
-      "michael-misa": 40.2692,
-      "haoxi-wang": 15.22,
-      "cole-mckinney": 32.8882,
-      "teddy-mutryn": 9.1294,
-      "ilyas-magomedsultanov": 14.52,
-      "max-heise": 3.74,
-      "richard-gallant": 11.11,
-      "igor-chernyshov": 29.5455,
-      "leo-sahlin-wallenius": 20.3817,
-      "carson-wetsch": 10.2524,
-      "colton-roberts": 19.72,
-      "nate-misskey": 13.1812,
-      "luca-cagnoni": 22.0,
-      "axel-landen": 18.7581,
-      "eric-pohlkamp": 29.7067,
-      "david-klee": 1.5,
-      "yegor-rimashevsky": 51.144,
-      "filip-bystedt": 33.2067,
-      "cameron-lund": 23.2954,
-      "mattias-havelid": 9.396,
-      "michael-fisher": 9.48,
-      "joey-muldowney": 38.8533,
-      "reese-laubach": 11.6294,
-      "nolan-allan": 17.7647,
-      "ethan-cardwell": 39.348,
-      "andre-gasseau": 18.74,
-      "phillip-sinn": 12.4667,
-      "brady-knowling": -0.2277,
-      "joshua-ravensbergen": 1.1776,
-      "christian-kirsch": 0.6224,
-      "yaroslav-korostelyov": -0.1411
-    }
+    "snapshots": [
+      {
+        "week_start": "2026-12-21",
+        "captured_at_utc": "2026-12-23T19:37:18.155332+00:00",
+        "season": "2026_27",
+        "values": {
+          "ivar-stenberg": 68.92307692307692,
+          "keaton-verhoeff": 18.126315789473683,
+          "ryan-lin": 18.942,
+          "jake-gustafson": 10.556,
+          "alexander-karmanov": 4.3826086956521735,
+          "michael-misa": 37.800000000000004,
+          "haoxi-wang": 17.22,
+          "cole-mckinney": 30.388235294117646,
+          "teddy-mutryn": 10.129411764705882,
+          "ilyas-magomedsultanov": 13.02,
+          "max-heise": 5.739999999999999,
+          "richard-gallant": 8.61,
+          "igor-chernyshov": 30.545454545454547,
+          "leo-sahlin-wallenius": 18.88173913043478,
+          "carson-wetsch": 12.252413793103447,
+          "colton-roberts": 17.22,
+          "nate-misskey": 14.181176470588232,
+          "luca-cagnoni": 22.909090909090907,
+          "axel-landen": 15.75,
+          "eric-pohlkamp": 30.706666666666663,
+          "david-klee": 0.0,
+          "yegor-rimashevsky": 53.144000000000005,
+          "filip-bystedt": 30.706666666666663,
+          "cameron-lund": 24.295384615384616,
+          "mattias-havelid": 7.896,
+          "michael-fisher": 11.479999999999999,
+          "joey-muldowney": 36.35333333333333,
+          "reese-laubach": 10.129411764705882,
+          "nolan-allan": 19.764705882352942,
+          "ethan-cardwell": 36.848,
+          "andre-gasseau": 19.74,
+          "phillip-sinn": 10.966666666666667,
+          "brady-knowling": -0.02897866860351586,
+          "joshua-ravensbergen": 0.9775699955548492,
+          "christian-kirsch": 0.8223907865398268,
+          "yaroslav-korostelyov": -0.33808599842454623
+        }
+      }
+    ]
+  },
+  "nhle_factors": {
+    "NHL": 1,
+    "AHL": 0.47,
+    "OHL": 0.3,
+    "WHL": 0.29,
+    "KHL": 0.73,
+    "MHL": 0.31,
+    "SHL": 0.67,
+    "LIIGA": 0.6,
+    "NCAA": 0.41,
+    "ECHL": 0.32
+  },
+  "source_status": {
+    "live": 64,
+    "snapshot": 1,
+    "unavailable": 9
   },
   "prospects": [
     {
@@ -228,7 +249,14 @@
           "team": "Fr\u00f6lunda HC",
           "league": "SHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "keaton-verhoeff",
@@ -347,7 +375,19 @@
           "team": "Canada U20",
           "league": "WJC-20"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "ncaa",
+          "league": "NCAA",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "ryan-lin",
@@ -449,7 +489,19 @@
           "team": "Vancouver Giants",
           "league": "WHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "ncaa",
+          "league": "NCAA",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "jake-gustafson",
@@ -549,7 +601,19 @@
             "type": "hockeytech"
           }
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "hockeytech",
+          "league": "WHL",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "alexander-karmanov",
@@ -675,7 +739,19 @@
             "type": "nhl"
           }
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "hockeytech",
+          "league": "OHL",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "michael-misa",
@@ -827,7 +903,14 @@
           "team": "Canada U20",
           "league": "WJC-20"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "haoxi-wang",
@@ -993,7 +1076,19 @@
           "team": "Niagara IceDogs",
           "league": "OHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "ncaa",
+          "league": "NCAA",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "cole-mckinney",
@@ -1145,7 +1240,19 @@
           "plus_minus": 8,
           "pim": 20
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "ncaa",
+          "league": "NCAA",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "teddy-mutryn",
@@ -1306,7 +1413,19 @@
             "type": "nhl"
           }
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "ncaa",
+          "league": "NCAA",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "ilyas-magomedsultanov",
@@ -1491,7 +1610,24 @@
           "team": "Loko Yaroslavl",
           "league": "MHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "khl",
+          "league": "KHL",
+          "status": "unavailable"
+        },
+        {
+          "provider": "manual",
+          "league": "MHL",
+          "status": "unavailable"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "max-heise",
@@ -1643,7 +1779,19 @@
           "team": "Prince Albert Raiders",
           "league": "WHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "ncaa",
+          "league": "NCAA",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "richard-gallant",
@@ -1774,7 +1922,19 @@
           "plus_minus": -3,
           "pim": 6
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "ncaa",
+          "league": "NCAA",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "igor-chernyshov",
@@ -2003,7 +2163,14 @@
           "team": "San Jose Barracuda",
           "league": "AHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "leo-sahlin-wallenius",
@@ -2275,7 +2442,19 @@
           "team": "V\u00e4xj\u00f6 Lakers HC",
           "league": "SHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "hockeytech",
+          "league": "AHL",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "carson-wetsch",
@@ -2448,7 +2627,19 @@
           "team": "Kelowna Rockets",
           "league": "WHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "hockeytech",
+          "league": "AHL",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "colton-roberts",
@@ -2623,7 +2814,19 @@
           "team": "Vancouver Giants",
           "league": "WHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "ncaa",
+          "league": "NCAA",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "nate-misskey",
@@ -2781,7 +2984,19 @@
           "team": "Victoria Royals",
           "league": "WHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "ncaa",
+          "league": "NCAA",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "quentin-musty",
@@ -3017,7 +3232,19 @@
           "team": "San Jose Barracuda",
           "league": "AHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "hockeytech",
+          "league": "AHL",
+          "status": "snapshot"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "luca-cagnoni",
@@ -3274,7 +3501,19 @@
           "team": "San Jose Barracuda",
           "league": "AHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        },
+        {
+          "provider": "hockeytech",
+          "league": "AHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "axel-landen",
@@ -3600,7 +3839,19 @@
           "team": "IK Oskarshamn",
           "league": "HockeyAllsvenskan"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "liiga",
+          "league": "Liiga",
+          "status": "unavailable"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "eric-pohlkamp",
@@ -3825,7 +4076,19 @@
           "team": "USA U20",
           "league": "WJC-20"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "hockeytech",
+          "league": "AHL",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "david-klee",
@@ -4032,7 +4295,19 @@
           "team": "Muskegon Lumberjacks",
           "league": "USHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "ncaa",
+          "league": "NCAA",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "yegor-rimashevsky",
@@ -4327,7 +4602,19 @@
           "team": "Dynamo Moskva",
           "league": "KHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "khl",
+          "league": "KHL",
+          "status": "unavailable"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "filip-bystedt",
@@ -4689,7 +4976,19 @@
           "team": "Link\u00f6ping HC",
           "league": "SHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "hockeytech",
+          "league": "AHL",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "cameron-lund",
@@ -4937,7 +5236,19 @@
           "team": "Boston Jr. Bruins",
           "league": "NCDC"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        },
+        {
+          "provider": "hockeytech",
+          "league": "AHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "mattias-havelid",
@@ -5236,7 +5547,19 @@
           "team": "Djurg\u00e5rdens IF",
           "league": "HockeyAllsvenskan"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "hockeytech",
+          "league": "AHL",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "michael-fisher",
@@ -5392,7 +5715,19 @@
           "team": "Penticton Vees",
           "league": "BCHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "ncaa",
+          "league": "NCAA",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "joey-muldowney",
@@ -5583,7 +5918,19 @@
           "team": "Des Moines Buccaneers",
           "league": "USHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "ncaa",
+          "league": "NCAA",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "eli-barnett",
@@ -5789,7 +6136,19 @@
           "team": "Victoria Grizzlies",
           "league": "BCHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "manual",
+          "league": "USports",
+          "status": "unavailable"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "reese-laubach",
@@ -6020,7 +6379,19 @@
           "team": "Northstar Christian Acad 18U AAA",
           "league": "NAPHL 18U"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "ncaa",
+          "league": "NCAA",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "nolan-allan",
@@ -6312,7 +6683,19 @@
           "team": "San Jose Barracuda",
           "league": "AHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        },
+        {
+          "provider": "hockeytech",
+          "league": "AHL",
+          "status": "unavailable"
+        }
+      ]
     },
     {
       "id": "ethan-cardwell",
@@ -6575,7 +6958,19 @@
           "team": "Barrie Colts",
           "league": "OHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "hockeytech",
+          "league": "AHL",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "unavailable"
+        }
+      ]
     },
     {
       "id": "andre-gasseau",
@@ -6836,7 +7231,19 @@
           "team": "Fargo Force",
           "league": "USHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "hockeytech",
+          "league": "AHL",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "unavailable"
+        }
+      ]
     },
     {
       "id": "phillip-sinn",
@@ -7265,7 +7672,19 @@
           "team": "EHC M\u00fcnchen",
           "league": "DEL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "hockeytech",
+          "league": "AHL",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "unavailable"
+        }
+      ]
     },
     {
       "id": "brady-knowling",
@@ -7445,7 +7864,19 @@
             "type": "nhl"
           }
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "hockeytech",
+          "league": "OHL",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "joshua-ravensbergen",
@@ -7629,7 +8060,19 @@
           "toi_minutes": 731.0,
           "league": "WHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "ncaa",
+          "league": "NCAA",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "christian-kirsch",
@@ -7894,7 +8337,19 @@
           "toi_minutes": 1162.7666666666667,
           "league": "OHL"
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "ncaa",
+          "league": "NCAA",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     },
     {
       "id": "yaroslav-korostelyov",
@@ -8081,7 +8536,19 @@
             "type": "nhl"
           }
         }
-      }
+      },
+      "feed_status": [
+        {
+          "provider": "hockeytech",
+          "league": "ECHL",
+          "status": "live"
+        },
+        {
+          "provider": "nhl",
+          "league": "NHL",
+          "status": "live"
+        }
+      ]
     }
   ]
 }
