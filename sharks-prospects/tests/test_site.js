@@ -142,6 +142,54 @@ test("profile switch replaces all stats and weighted NHLe without altering regul
 });
 
 const trajectoryYearLabels = (markup) => [...markup.matchAll(/<text\b[^>]* y="190"[^>]*>([^<]+)<\/text>/g)].map((match) => match[1]);
+const trajectoryAxisLabels = (markup) => [...markup.matchAll(/<line class="trajectory-grid"[^>]*><\/line><text[^>]*>([^<]+)<\/text>/g)].map((match) => Number(match[1]));
+
+test("regular and postseason trajectories share a vertical scale across all leagues", () => {
+  site.setLeagueSavePercentages({ "2026_27": { NHL: .9, AHL: .9 } });
+  const skater = {
+    name: "Skater scale", position: "C",
+    stats_by_league_2026_27: { NHL: { gp: 10, pts: 5 }, AHL: { gp: 10, pts: 30 } },
+    playoff_stats_by_league_2026_27: { NHL: { gp: 10, pts: 5 }, AHL: { gp: 10, pts: 50 }, "WJC-20": { gp: 1, pts: 999 } },
+  };
+  const goalie = {
+    name: "Goalie scale", position: "G",
+    stats_by_league_2026_27: {
+      NHL: { gp: 10, sa: 100, ga: 8, toi_minutes: 60 },
+      AHL: { gp: 10, sa: 100, ga: 5, toi_minutes: 60 },
+    },
+    playoff_stats_by_league_2026_27: {
+      NHL: { gp: 10, sa: 100, ga: 8, toi_minutes: 60 },
+      AHL: { gp: 10, sa: 100, ga: 20, toi_minutes: 60 },
+    },
+  };
+  for (const [player, expected] of [[skater, [0, 197]], [goalie, [-10, 5]]]) {
+    site.renderProfile(player);
+    const regularLabels = trajectoryAxisLabels(profile.innerHTML);
+    const regularY = profile.innerHTML.match(/data-season="stats_2026_27"[^>]*data-league="NHL"[^]*?<circle class="trajectory-point"[^>]*cy="([^"]+)"/)[1];
+    assert.equal(regularLabels.length, 5);
+    assert.ok(regularLabels[0] <= expected[0]);
+    assert.ok(regularLabels[4] >= expected[1]);
+    site.renderProfile(player, "AHL", true);
+    assert.deepEqual(trajectoryAxisLabels(profile.innerHTML), regularLabels);
+    const playoffY = profile.innerHTML.match(/data-season="stats_2026_27"[^>]*data-league="NHL"[^]*?<circle class="trajectory-point"[^>]*cy="([^"]+)"/)[1];
+    assert.equal(playoffY, regularY);
+    assert.doesNotMatch(profile.innerHTML, /class="trajectory-season"[^>]*data-league="WJC-20"/);
+  }
+  site.setLeagueSavePercentages({});
+});
+
+test("vertical scale is retained when one view has no calculable points", () => {
+  for (const player of [
+    { name: "Regular only", position: "C", stats_2026_27: { league: "NHL", gp: 10, pts: 10 } },
+    { name: "Postseason only", position: "C", playoff_stats_by_league_2026_27: { NHL: { gp: 10, pts: 10 } } },
+  ]) {
+    site.renderProfile(player);
+    const labels = trajectoryAxisLabels(profile.innerHTML);
+    assert.equal(labels.length, 5);
+    site.renderProfile(player, null, true);
+    assert.deepEqual(trajectoryAxisLabels(profile.innerHTML), labels);
+  }
+});
 
 test("postseason trajectory preserves the regular year range for skaters and goalies", () => {
   site.setLeagueSavePercentages(Object.fromEntries(["2023_24", "2024_25", "2025_26", "2030_31"].map((season) => [season, { AHL: .9 }])));
@@ -430,6 +478,83 @@ test("WJC roster filter combines with existing filters without matching camp inv
   assert.match(overview.innerHTML, /Showing 1 of 3 prospects/);
   assert.match(overview.innerHTML, />Roster center<\/a>/);
   assert.doesNotMatch(overview.innerHTML, />Roster defense<\/a>|>Camp center<\/a>/);
+});
+
+test("WJC roster displays and ranks only current tournament totals", () => {
+  const players = [
+    { id: "older", name: "Older only", position: "C", wjc_roster: true,
+      stats_2026_27: { league: "NHL", gp: 10, pts: 100 },
+      playoff_stats_by_league_2025_26: { "WJC-20": { gp: 7, pts: 12, team: "Old team" } } },
+    { id: "zero", name: "Zero", position: "D", wjc_roster: true,
+      stats_2026_27: { league: "NHL", gp: 10, pts: 0 },
+      playoff_stats_by_league_2026_27: { "WJC-20": { gp: 1, g: 0, a: 0, pts: 0, team: "Canada" } } },
+    { id: "scorer", name: "Scorer", position: "C", wjc_roster: true,
+      stats_2026_27: { league: "NHL", gp: 10, pts: 1 },
+      playoff_stats_by_league_2026_27: { "WJC-20": { gp: 2, g: 1, a: 2, pts: 3, team: "USA" } } },
+    { id: "goalie", name: "Goalie", position: "G", wjc_roster: true,
+      playoff_stats_by_league_2026_27: { "WJC-20": { gp: 2, w: 1, l: 1, gaa: 2.5, sv_pct: .92, so: 0, team: "USA" } } },
+  ];
+  site.setPlayers(players);
+  site.setOverviewFilters("@wjc-roster", "", null);
+  search.value = "";
+  site.renderOverview();
+  const results = overview.innerHTML.split('<div id="overview-results">')[1].split("</article>")[0];
+  assert.ok(results.indexOf(">Scorer</a>") < results.indexOf(">Zero</a>"));
+  assert.ok(results.indexOf(">Zero</a>") < results.indexOf(">Older only</a>"));
+  assert.match(results, /3 PTS · 2 GP · USA<\/div><\/div><div class="leader-value">1\.50 <span class="leader-unit">PPG/);
+  assert.match(results, /0 PTS · 1 GP · Canada<\/div><\/div><div class="leader-value">0\.00 <span class="leader-unit">PPG/);
+  assert.match(results, /2 GP · 1 W · 2\.5 GAA · USA<\/div><\/div><div class="leader-value">\.920 <span class="leader-unit">SV%/);
+  assert.match(results, /— PTS · — GP · WJC-20<\/div><\/div><div class="leader-value">— <span class="leader-unit">PPG/);
+  assert.match(results, /href="#player=scorer&amp;view=playoffs&amp;highlight=wjc"/);
+  assert.doesNotMatch(results, /NHLe|GSAA\/60|Old team/);
+  search.value = "usa";
+  site.renderOverview();
+  assert.match(overview.innerHTML, /Showing 2 of 4 prospects/);
+  search.value = "";
+  site.setOverviewFilters("", "", null);
+  site.renderOverview();
+  assert.match(overview.innerHTML, /NHLe/);
+  assert.doesNotMatch(overview.innerHTML, /highlight=wjc/);
+});
+
+test("WJC rates are unavailable without games, points, or a valid save percentage", () => {
+  site.setPlayers([
+    { name: "No games", position: "C", wjc_roster: true,
+      playoff_stats_by_league_2026_27: { "WJC-20": { gp: 0, pts: 0 } } },
+    { name: "No points", position: "C", wjc_roster: true,
+      playoff_stats_by_league_2026_27: { "WJC-20": { gp: 2 } } },
+    { name: "No save percentage", position: "G", wjc_roster: true,
+      playoff_stats_by_league_2026_27: { "WJC-20": { gp: 1, sv_pct: 101 } } },
+  ]);
+  site.setOverviewFilters("@wjc-roster", "", null);
+  search.value = "";
+  site.renderOverview();
+  const results = overview.innerHTML.split('<div id="overview-results">')[1].split("</article>")[0];
+  assert.equal((results.match(/class="leader-value">— <span class="leader-unit">PPG/g) || []).length, 2);
+  assert.match(results, /1 GP · — W · — GAA · WJC-20<\/div><\/div><div class="leader-value">— <span class="leader-unit">SV%/);
+});
+
+test("WJC profile links highlight only the current tournament row and clear on toggle", () => {
+  const player = { id: "wjc", name: "WJC player", position: "C", wjc_roster: true,
+    stats_2026_27: { league: "NHL", gp: 10, pts: 5 },
+    playoff_stats_by_league_2025_26: { "WJC-20": { gp: 5, pts: 4 } },
+    playoff_stats_by_league_2026_27: { "WJC-20": { gp: 2, pts: 3 } } };
+  site.setPlayers([player]);
+  location.hash = "#player=wjc&view=playoffs&highlight=wjc";
+  site.showRoute();
+  assert.match(profile.innerHTML, /aria-checked="true"/);
+  assert.match(profile.innerHTML, /<tr class="selected-season" aria-label="Current WJC tournament statistics" data-season="stats_2026_27" data-league="WJC-20"/);
+  assert.match(profile.innerHTML, /class="mobile-season" data-season="stats_2026_27" data-league="WJC-20" data-selectable="false" open/);
+  assert.doesNotMatch(profile.innerHTML, /class="selected-season"[^>]*data-season="stats_2025_26"/);
+  site.toggleProfileStats({ target: { closest: () => true } });
+  assert.equal(location.hash, "#player=wjc");
+  assert.doesNotMatch(profile.innerHTML, /selected-season|data-league="WJC-20"/);
+  site.setPlayers([{ ...player, playoff_stats_by_league_2026_27: {} }]);
+  location.hash = "#player=wjc&view=playoffs&highlight=wjc";
+  site.showRoute();
+  assert.match(profile.innerHTML, /aria-checked="true"/);
+  assert.doesNotMatch(profile.innerHTML, /class="selected-season"|data-league="WJC-20" data-selectable="false" open/);
+  location.hash = "";
 });
 
 test("progress ranks skaters and goalies by change and uses comparable GSAA/60 values", () => {

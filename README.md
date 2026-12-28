@@ -35,6 +35,12 @@ in a tie. Stats from multiple teams in the same league are combined.
 The pool overview searches names and teams and combines league, position, and
 draft-year filters, including a WJC roster option. Select a position or draft year again to clear it. Goalies
 are separated from skaters and ranked by GSAA/60; unavailable values are unranked.
+The WJC roster filter instead shows the current season's WJC-20 tournament totals,
+with points per game for skaters and save percentage for goalies. It ranks skaters
+by points and goalies separately by games played. Missing current
+tournament statistics are shown as unavailable, without substituting prior seasons.
+Player links from this view open playoff/tournament statistics and highlight the
+current WJC row when available (expanded on mobile).
 
 Select a player's name to open a shareable profile with available player details
 and season-by-season league statistics, oldest first. The profile's slider switches
@@ -54,7 +60,7 @@ playoff shots/goals against and ice time, compared with that league's
 regular-season average SV% for the same season. Missing matching averages or
 required counts/time leave GSAA/60 unavailable; averages from other leagues or
 seasons are not substituted.
-The dashboard, trending changes and year-over-year comparison remain regular-season only.
+Outside the WJC roster filter, the dashboard, trending changes and year-over-year comparison remain regular-season only.
 Profiles graph NHLe for
 skaters and GSAA/60 for goalies, using each season's primary league. If that
 league has no calculable value, the calculable league with the most games becomes
@@ -64,7 +70,9 @@ years before the first or after the last point are omitted from the chart, but
 remain in season statistics. Playoff view retains that regular-season year range,
 even with fewer or no calculable playoff points, and expands it only for calculable
 playoff points outside those bounds. Regular-season points and averages are never
-included in the playoff chart.
+included in the playoff chart. The vertical scale is shared between regular and
+playoff views, using all calculable points from both, including secondary leagues;
+goalie GSAA/60 charts use the same approach.
 Each league has a consistent color across
 profiles, shared by its primary and secondary dots and its color tag in the
 NHLe by league table. Main connections blend the endpoint colors when leagues change.

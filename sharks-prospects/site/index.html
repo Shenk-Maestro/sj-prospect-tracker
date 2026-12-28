@@ -322,11 +322,11 @@
     };
     const draftYear = (player) => number(player.draft?.year)
       ?? (player.draft?.undrafted ? number(player.draft.draft_eligible_year) : null);
-    const playerName = (player) => {
+    const playerName = (player, wjcView = false) => {
       const year = number(player.draft?.year), round = number(player.draft?.round), overall = number(player.draft?.overall);
       const details = undraftedDetails(player) || [year > 0 ? year : "", round > 0 ? `R${round}` : "", overall > 0 ? `#${overall}` : ""].filter(Boolean).join(" · ");
       const injured = ["IR", "LTIR", "INJURED"].includes(String(player.status ?? "").trim().toUpperCase());
-      const href = `#player=${encodeURIComponent(player.id ?? `index:${players.indexOf(player)}`)}`;
+      const href = `#player=${encodeURIComponent(player.id ?? `index:${players.indexOf(player)}`)}${wjcView ? "&view=playoffs&highlight=wjc" : ""}`;
       return `<a class="player-link" href="${escapeHtml(href)}">${escapeHtml(player.name || "Unnamed prospect")}</a>${injured ? ' <span class="injury-tag">Injured</span>' : ""}${player.wjc_roster === true ? ' <span class="wjc-tag">WJC</span>' : ""}${details ? ` <span class="draft-info">${escapeHtml(details)}</span>` : ""}`;
     };
     const stat = (label, value) => `<div><span class="stat-value">${value}</span><span class="stat-label">${label}</span></div>`;
@@ -382,6 +382,9 @@
     let weeklyBaseline = null;
     let sourceStatus = null;
     const wjcFilter = "@wjc-roster";
+    const wjcStats = (player) => currentSeason
+      ? player[`playoff_stats_by_league_${currentSeason.replace("stats_", "")}`]?.["WJC-20"] ?? null
+      : null;
     let leaderLeague = "";
     let leaderYear = null;
     let leaderPosition = "";
@@ -452,18 +455,34 @@
 
     function renderOverview(preserveControls = false) {
       const query = $("#search").value.trim().toLowerCase();
+      const wjcView = leaderLeague === wjcFilter;
       const leaders = players.filter((p) =>
-        [p.name, p.team, currentStats(p, currentSeason).team].some((value) => String(value ?? "").toLowerCase().includes(query))
+        [p.name, p.team, currentStats(p, currentSeason).team, wjcView ? wjcStats(p)?.team : null].some((value) => String(value ?? "").toLowerCase().includes(query))
         && (!leaderLeague || (leaderLeague === wjcFilter ? p.wjc_roster === true : (statsLeague(p, currentSeason) || "Unknown") === leaderLeague))
         && (!leaderPosition || positionGroups(p).includes(leaderPosition))
         && (leaderYear === null || draftYear(p) === leaderYear))
-        .map((player) => ({player, metric: isGoalie(player)
-          ? gsaaPer60(statsLeague(player, currentSeason), currentSeason, currentStats(player, currentSeason))
-          : nhle(player)}))
+        .map((player) => {
+          const value = wjcView ? number(wjcStats(player)?.[isGoalie(player) ? "gp" : "pts"]) : null;
+          const metric = wjcView ? (value === null ? null : {value}) : isGoalie(player)
+            ? gsaaPer60(statsLeague(player, currentSeason), currentSeason, currentStats(player, currentSeason))
+            : nhle(player);
+          return {player, metric};
+        })
         .sort((a, b) => (b.metric?.value ?? -Infinity) - (a.metric?.value ?? -Infinity) || String(a.player.name).localeCompare(String(b.player.name)));
       const skaters = leaders.filter(({player}) => !isGoalie(player));
       const goalies = leaders.filter(({player}) => isGoalie(player));
       const leaderRow = ({player, metric}, index) => {
+        if (wjcView) {
+          const stats = wjcStats(player);
+          const goalie = isGoalie(player);
+          const points = number(stats?.pts), games = number(stats?.gp);
+          const ppg = points !== null && points >= 0 && games !== null && games > 0 ? (points / games).toFixed(2) : "—";
+          const value = goalie ? formatSave(savePercentage(stats)) : ppg;
+          const details = goalie
+            ? `${display(stats?.gp)} GP · ${display(stats?.w ?? stats?.wins)} W · ${display(stats?.gaa)} GAA · ${escapeHtml(stats?.team || "WJC-20")}`
+            : `${display(stats?.pts)} PTS · ${display(stats?.gp)} GP · ${escapeHtml(stats?.team || "WJC-20")}`;
+          return `<div class="leader"><span class="rank">${metric ? String(index + 1).padStart(2, "0") : "—"}</span><span class="badge">${escapeHtml(player.position || "—")}</span><div class="leader-main"><div class="player-name">${playerName(player, true)}</div><div class="player-meta">${details}</div></div><div class="leader-value">${value} <span class="leader-unit">${goalie ? "SV%" : "PPG"}</span></div></div>`;
+        }
         const stats = currentStats(player, currentSeason);
         const goalie = isGoalie(player);
         const details = goalie
@@ -471,7 +490,10 @@
           : `${display(stats.pts)} PTS · ${display(stats.gp)} GP`;
         return `<div class="leader"><span class="rank">${metric ? String(index + 1).padStart(2, "0") : "—"}</span><span class="badge">${escapeHtml(player.position || "—")}</span><div class="leader-main"><div class="player-name">${playerName(player)}</div><div class="player-meta">${details} · ${escapeHtml(statsLeague(player, currentSeason) || "Unknown")}</div></div><div class="leader-value">${metric ? metric.value.toFixed(goalie ? 2 : 1) : "—"} <span class="leader-unit">${goalie ? "GSAA/60" : "NHLe"}</span>${secondaryNhle(player)}</div></div>`;
       };
-      const results = `<p class="results-count" aria-live="polite">Showing ${leaders.length} of ${players.length} prospects</p><div class="leader-list">${leaders.length ? `${skaters.map(leaderRow).join("")}${goalies.length ? `<h3 class="goalie-heading${skaters.length ? " separated" : ""}">Goalies</h3>${goalies.map(leaderRow).join("")}` : ""}` : empty("No prospects match these filters.")}</div><p class="panel-intro">Estimated NHL points per 84 games${leaderLeague ? ` · ${escapeHtml(leaderLeague === wjcFilter ? "WJC roster" : leaderLeague)}` : ""}. Skaters without a supported factor or games played appear without an NHLe. Some statistics may be out of date${currentSeason ? ` · ${escapeHtml(seasonLabel(currentSeason))}` : ""}.</p><p class="panel-intro">NHLe uses historical league factors. Goalies are ranked separately by GSAA/60 against their season's league average; unavailable values are unranked. See the project README for methodology.</p>`;
+      const explanation = wjcView
+        ? `<p class="panel-intro">Current WJC-20 tournament statistics${currentSeason ? ` · ${escapeHtml(seasonLabel(currentSeason))}` : ""}. Skaters are ranked by points and goalies separately by games played. Missing statistics are shown as dashes and unavailable rankings are unranked.</p>`
+        : `<p class="panel-intro">Estimated NHL points per 84 games${leaderLeague ? ` · ${escapeHtml(leaderLeague)}` : ""}. Skaters without a supported factor or games played appear without an NHLe. Some statistics may be out of date${currentSeason ? ` · ${escapeHtml(seasonLabel(currentSeason))}` : ""}.</p><p class="panel-intro">NHLe uses historical league factors. Goalies are ranked separately by GSAA/60 against their season's league average; unavailable values are unranked. See the project README for methodology.</p>`;
+      const results = `<p class="results-count" aria-live="polite">Showing ${leaders.length} of ${players.length} prospects</p><div class="leader-list">${leaders.length ? `${skaters.map(leaderRow).join("")}${goalies.length ? `<h3 class="goalie-heading${skaters.length ? " separated" : ""}">Goalies</h3>${goalies.map(leaderRow).join("")}` : ""}` : empty("No prospects match these filters.")}</div>${explanation}`;
       if (preserveControls) {
         $("#overview-results").innerHTML = results;
         $("#overview-content").querySelectorAll(".overview-leagues .league-row").forEach((button) => {
@@ -557,14 +579,16 @@
       });
     }
 
-    function renderTrajectory(player, keys, primaryLeague = null, regularPlayer = null) {
+    function renderTrajectory(player, keys, primaryLeague = null, regularPlayer = null, alternatePlayer = null) {
       const goalie = isGoalie(player);
       const unit = goalie ? "GSAA/60" : "NHLe";
       const precision = goalie ? 2 : 1;
       const unavailable = `No calculable ${unit} is available for this prospect.`;
       let points = trajectoryPoints(player, keys, primaryLeague);
-      const plottedYears = [...points, ...(regularPlayer ? trajectoryPoints(regularPlayer, seasons(regularPlayer)) : [])]
+      const alternatePoints = alternatePlayer ? trajectoryPoints(alternatePlayer, seasons(alternatePlayer)) : [];
+      const plottedYears = [...points, ...(regularPlayer ? alternatePoints : [])]
         .filter((point) => point.metric || point.secondary.length).map((point) => point.year);
+      if (!plottedYears.length) plottedYears.push(...alternatePoints.filter((point) => point.metric || point.secondary.length).map((point) => point.year));
       if (!plottedYears.length) return `<article class="panel trajectory-panel"><h3>${unit} trajectory</h3>${empty(unavailable)}</article>`;
       const firstYear = Math.min(...plottedYears), lastYear = Math.max(...plottedYears);
       points = points.filter(({year}) => year >= firstYear && year <= lastYear);
@@ -587,8 +611,10 @@
       const yearSpan = lastYear - firstYear;
       const width = Math.max(480, yearSpan * 60 + 120);
       const left = 64, right = width - 48, top = 36, bottom = 166;
-      const minValue = Math.min(0, ...plotted.map(({metric}) => metric.value));
-      const maxValue = Math.max(goalie ? 0 : 1, ...plotted.map(({metric}) => metric.value));
+      const axisValues = [...points, ...alternatePoints].flatMap(({metric, secondary}) =>
+        [...(metric ? [metric.value] : []), ...secondary.map((item) => item.value)]);
+      const minValue = Math.min(0, ...axisValues);
+      const maxValue = Math.max(goalie ? 0 : 1, ...axisValues);
       const magnitude = goalie ? Math.max(Math.abs(minValue), Math.abs(maxValue), .01) : 1;
       const step = goalie ? 10 ** Math.floor(Math.log10(magnitude)) : 10;
       const minAxis = goalie ? Math.floor(minValue / step) * step : 0;
@@ -676,17 +702,20 @@
         </div>${plotted.length ? `<aside class="league-averages" aria-label="${goalie ? "Time-weighted" : "Games-weighted"} ${unit} by league"><div class="league-average-heading"><h3>${unit} by league</h3><span class="league-help"><button class="league-help-button" type="button" aria-label="How league ${unit} is calculated" aria-describedby="league-nhle-tooltip">?</button><span class="league-tooltip" id="league-nhle-tooltip" role="tooltip">${goalie ? "Total goals saved above each season's league average ÷ total seconds played × 3600." : "Total points ÷ total games × league factor × 84."} Only calculable stat lines are included.</span></span></div><h5 style="margin: 0.6rem 0 0 0;">Select a league to view</h5><table class="league-average-table"><thead><tr><th scope="col">League</th><th scope="col">GP</th><th scope="col">Avg ${unit}</th></tr></thead><tbody>${averageRows}</tbody></table></aside>` : ""}</div>${plotted.length ? '<p class="panel-intro" id="season-selection" aria-live="polite">Select a point or stat row to highlight the matching season and league.</p>' : ""}</article>`;
     }
 
-    function renderProfile(player, primaryLeague = null, playoffs = false) {
-      const regularPlayer = playoffs ? player : null;
+    function postseasonPlayer(player) {
+      const selected = Object.fromEntries(Object.entries(player).filter(([key]) => !/^stats_(?:by_league_)?\d{4}_\d{2,4}$/.test(key)));
+      Object.entries(player).filter(([key]) => /^playoff_stats_by_league_\d{4}_\d{2,4}$/.test(key))
+        .forEach(([key, stats]) => {
+          selected[key.replace("playoff_", "")] = Object.fromEntries(Object.entries(stats).map(([league, line]) => [league, {...line, league}]));
+        });
+      return selected;
+    }
+
+    function renderProfile(player, primaryLeague = null, playoffs = false, highlightWjc = false) {
+      const regularPlayer = player;
+      const postseason = postseasonPlayer(player);
       const playerMeta = meta(player);
-      if (playoffs) {
-        const selected = Object.fromEntries(Object.entries(player).filter(([key]) => !/^stats_(?:by_league_)?\d{4}_\d{2,4}$/.test(key)));
-        Object.entries(player).filter(([key]) => /^playoff_stats_by_league_\d{4}_\d{2,4}$/.test(key))
-          .forEach(([key, stats]) => {
-            selected[key.replace("playoff_", "")] = Object.fromEntries(Object.entries(stats).map(([league, line]) => [league, {...line, league}]));
-          });
-        player = selected;
-      }
+      if (playoffs) player = postseason;
       const goalie = isGoalie(player);
       const keys = [...new Set([...seasons(player), ...Object.keys(player).filter((key) => /^stats_by_league_\d{4}_\d{2,4}$/.test(key)).map((key) => key.replace("stats_by_league_", "stats_"))])].sort();
       const rows = keys.flatMap((season) => {
@@ -699,10 +728,11 @@
             ? [display(stats.gp), display(stats.w ?? stats.wins), display(stats.l ?? stats.losses), display(stats.ot), display(stats.gaa), formatSave(savePercentage(stats)), display(stats.so), metric ? metric.value.toFixed(2) : "—"]
             : [display(stats.gp), display(stats.g), display(stats.a), display(stats.pts), display(stats.pim), display(stats.plus_minus), metric ? metric.value.toFixed(1) : "—"];
           const leagueName = league || stats.league || "";
-          const desktop = `<tr data-season="${escapeHtml(season)}" data-league="${escapeHtml(leagueName)}"${metric ? ' data-selectable="true"' : ""}><td>${metric ? `<button type="button" class="season-select" aria-pressed="false" aria-label="${escapeHtml(`Highlight ${seasonLabel(season)} ${league} ${goalie ? "GSAA/60" : "NHLe"} point`)}">${escapeHtml(seasonLabel(season))}</button>` : escapeHtml(seasonLabel(season))}</td><td>${escapeHtml(stats.team || "—")}</td><td>${escapeHtml(league || stats.league || "—")}</td>${values.map((value) => `<td>${value}</td>`).join("")}</tr>`;
+          const selectedWjc = playoffs && highlightWjc && season === currentSeason && leagueName === "WJC-20";
+          const desktop = `<tr${selectedWjc ? ' class="selected-season" aria-label="Current WJC tournament statistics"' : ""} data-season="${escapeHtml(season)}" data-league="${escapeHtml(leagueName)}"${metric ? ' data-selectable="true"' : ""}><td>${metric ? `<button type="button" class="season-select" aria-pressed="false" aria-label="${escapeHtml(`Highlight ${seasonLabel(season)} ${league} ${goalie ? "GSAA/60" : "NHLe"} point`)}">${escapeHtml(seasonLabel(season))}</button>` : escapeHtml(seasonLabel(season))}</td><td>${escapeHtml(stats.team || "—")}</td><td>${escapeHtml(league || stats.league || "—")}</td>${values.map((value) => `<td>${value}</td>`).join("")}</tr>`;
           const labels = goalie ? ["GP", "W", "L", "OT", "GAA", "SV%", "SO"] : ["GP", "G", "A", "PTS", "PIM", "+/−"];
           const mobileOrder = goalie ? [0, 1, 2, 3, 4, 5, 6] : [0, 5, 3, 1, 2, 4];
-          const mobile = `<details class="mobile-season" data-season="${escapeHtml(season)}" data-league="${escapeHtml(leagueName)}" data-selectable="${Boolean(metric)}"><summary><span>${escapeHtml(seasonLabel(season))}</span><span>${escapeHtml(leagueName || "—")}</span><span>${values.at(-1)} ${goalie ? "GSAA/60" : "NHLe"}</span></summary><div class="mobile-season-stats"><span class="mobile-season-stat"><strong>Team</strong>${escapeHtml(stats.team || "—")}</span>${mobileOrder.map((index) => `<span class="mobile-season-stat"><strong>${labels[index]}</strong>${values[index]}</span>`).join("")}</div></details>`;
+          const mobile = `<details class="mobile-season" data-season="${escapeHtml(season)}" data-league="${escapeHtml(leagueName)}" data-selectable="${Boolean(metric)}"${selectedWjc ? " open" : ""}><summary><span>${escapeHtml(seasonLabel(season))}</span><span>${escapeHtml(leagueName || "—")}</span><span>${values.at(-1)} ${goalie ? "GSAA/60" : "NHLe"}</span></summary><div class="mobile-season-stats"><span class="mobile-season-stat"><strong>Team</strong>${escapeHtml(stats.team || "—")}</span>${mobileOrder.map((index) => `<span class="mobile-season-stat"><strong>${labels[index]}</strong>${values[index]}</span>`).join("")}</div></details>`;
           return {desktop, mobile};
         });
       });
@@ -719,7 +749,7 @@
       $("#profile").innerHTML = `<a class="back-link" href="#">← Back to dashboard</a>
         <div class="profile-header"><div class="eyebrow">Prospect profile</div><h2 tabindex="-1">${escapeHtml(player.name || "Unnamed prospect")}${player.wjc_roster === true ? ' <span class="wjc-tag">WJC</span>' : ""}${undrafted ? ` <span class="draft-info">${escapeHtml(undrafted)}</span>` : ""}</h2><p class="player-meta">${playerMeta}</p><div class="profile-details">${details.map((detail) => `<span>${escapeHtml(detail)}</span>`).join("")}</div></div>
         <div class="profile-stats-control"><span>Regular season</span><button id="profile-stats-toggle" class="stats-switch" type="button" role="switch" aria-checked="${playoffs}" aria-label="Playoff and tournament view"><span aria-hidden="true"></span></button><span>Playoffs / tournaments</span></div>
-        ${renderTrajectory(player, keys, primaryLeague, regularPlayer)}
+        ${renderTrajectory(player, keys, primaryLeague, playoffs ? regularPlayer : null, playoffs ? regularPlayer : postseason)}
         <article class="panel"><h3>${playoffs ? "Playoff / tournament" : "Season"} statistics</h3><p class="panel-intro">Available ${playoffs ? "playoff and tournament totals, including WJC-20" : "regular-season league totals"}. A dash means the statistic is unavailable.${goalie ? (playoffs ? " Playoff GSAA/60 uses that league's regular-season average SV% for the same season. It is unavailable without that average, shots and goals against, and ice time." : "") : " NHLe is estimated points per 84 NHL games. Leagues without a supported factor, including WJC-20, have no NHLe."}</p>
         ${rows.length ? `<div class="stats-table-wrap" role="region" aria-label="Season statistics; scroll horizontally for the full table" tabindex="0"><table class="stats-table"><thead><tr>${["Season", "Team", "League", ...headers].map((header) => `<th scope="col">${escapeHtml(header)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => row.desktop).join("")}</tbody></table></div><div class="mobile-season-list">${rows.map((row) => row.mobile).join("")}</div>` : empty(playoffs ? "No playoff or tournament statistics are available." : "No season statistics are available.")}</article>
         ${player.notes ? `<article class="panel profile-notes"><h3>Notes</h3><p>${escapeHtml(player.notes)}</p></article>` : ""}`;
@@ -732,7 +762,7 @@
       $("#profile").hidden = id === null;
       if (id === null) return;
       const player = players.find((item, index) => String(item.id ?? `index:${index}`) === id);
-      if (player) renderProfile(player, primaryLeague, params.get("view") === "playoffs");
+      if (player) renderProfile(player, primaryLeague, params.get("view") === "playoffs", params.get("highlight") === "wjc");
       else $("#profile").innerHTML = `<a class="back-link" href="#">← Back to dashboard</a><div class="panel"><h2 tabindex="-1">Player not found</h2><p>That prospect is not in the current data.</p></div>`;
       if (focus) $("#profile h2").focus();
     }
@@ -742,6 +772,7 @@
       const params = new URLSearchParams(location.hash.slice(1));
       if (params.get("view") === "playoffs") params.delete("view");
       else params.set("view", "playoffs");
+      params.delete("highlight");
       history.replaceState(null, "", `#${params}`);
       showRoute();
       $("#profile-stats-toggle").focus({preventScroll: true});
@@ -751,6 +782,7 @@
       const source = event.target.closest(".trajectory-season, .stats-table tr[data-selectable=\"true\"]");
       if (!source || (event.type === "keydown" && !["Enter", " "].includes(event.key))) return;
       if (event.type === "click" && event.target.closest(".trajectory-season") && !event.target.closest(".trajectory-point")) return;
+      clearWjcHighlight();
       event.preventDefault();
       const point = event.target.closest(".trajectory-season");
       const activeLeague = [...$("#profile").querySelectorAll(".trajectory-league-select")]
@@ -766,6 +798,17 @@
       }
       if (point?.getAttribute("aria-pressed") === "true") highlightTrajectorySeason(null, null);
       else highlightTrajectorySeason(source.dataset.season, source.dataset.league);
+    }
+
+    function clearWjcHighlight() {
+      const params = new URLSearchParams(location.hash.slice(1));
+      if (!params.has("highlight")) return;
+      params.delete("highlight");
+      history.replaceState(null, "", `#${params}`);
+      $("#profile").querySelectorAll('.stats-table tr[aria-label="Current WJC tournament statistics"]').forEach((row) => {
+        row.classList.remove("selected-season");
+        row.removeAttribute("aria-label");
+      });
     }
 
     function highlightTrajectorySeason(season, league, preserveMobile = false) {
@@ -823,6 +866,7 @@
     function selectTrajectoryLeague(event) {
       const button = event.target.closest(".trajectory-league-select");
       if (!button) return;
+      clearWjcHighlight();
       const league = button.dataset.league;
       const selecting = button.getAttribute("aria-pressed") !== "true";
       showRoute(false, selecting ? league : null);
@@ -833,6 +877,7 @@
     function selectMobileSeason(event) {
       const summary = event.target.closest(".mobile-season summary");
       if (!summary) return;
+      clearWjcHighlight();
       event.preventDefault();
       const row = summary.parentElement;
       const opening = !row.open;

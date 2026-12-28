@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-24T18:48:39.497813+00:00",
+  "updated_at_utc": "2026-12-28T20:09:19.742164+00:00",
   "league_save_percentages": {
     "2025_26": {
       "OHL": 0.8962,
@@ -10,7 +10,7 @@
     "2026_27": {
       "NCAA": 0.8993161692874925,
       "OHL": 0.8917172885931925,
-      "ECHL": 0.9062592828347125
+      "ECHL": 0.9068755439512619
     }
   },
   "weekly_baseline": {
@@ -56,6 +56,49 @@
           "joshua-ravensbergen": 0.9775699955548492,
           "christian-kirsch": 0.8223907865398268,
           "yaroslav-korostelyov": -0.33808599842454623
+        }
+      },
+      {
+        "week_start": "2026-12-28",
+        "captured_at_utc": "2026-12-28T20:09:19.742164+00:00",
+        "season": "2026_27",
+        "values": {
+          "ivar-stenberg": 69.3,
+          "keaton-verhoeff": 18.126315789473683,
+          "ryan-lin": 18.942,
+          "jake-gustafson": 10.215483870967741,
+          "alexander-karmanov": 4.3826086956521735,
+          "michael-misa": 37.800000000000004,
+          "haoxi-wang": 17.22,
+          "cole-mckinney": 30.388235294117646,
+          "teddy-mutryn": 10.129411764705882,
+          "ilyas-magomedsultanov": 13.02,
+          "max-heise": 5.739999999999999,
+          "richard-gallant": 8.61,
+          "igor-chernyshov": 30.545454545454547,
+          "leo-sahlin-wallenius": 18.88173913043478,
+          "carson-wetsch": 12.252413793103447,
+          "colton-roberts": 17.22,
+          "nate-misskey": 14.181176470588232,
+          "luca-cagnoni": 25.56521739130435,
+          "axel-landen": 15.75,
+          "eric-pohlkamp": 29.09052631578947,
+          "david-klee": 0.0,
+          "yegor-rimashevsky": 53.144000000000005,
+          "filip-bystedt": 31.16842105263158,
+          "cameron-lund": 24.295384615384616,
+          "mattias-havelid": 7.641290322580645,
+          "michael-fisher": 11.479999999999999,
+          "joey-muldowney": 36.35333333333333,
+          "reese-laubach": 10.129411764705882,
+          "nolan-allan": 19.764705882352942,
+          "ethan-cardwell": 38.20645161290322,
+          "andre-gasseau": 18.701052631578946,
+          "phillip-sinn": 10.966666666666667,
+          "brady-knowling": -0.02897866860351586,
+          "joshua-ravensbergen": 0.9775699955548492,
+          "christian-kirsch": 0.8223907865398268,
+          "yaroslav-korostelyov": -0.14824709111850998
         }
       }
     ]
@@ -192,10 +235,10 @@
       "stats_by_league_2026_27": {
         "NHL": {
           "team": "San Jose Sharks",
-          "gp": 39,
+          "gp": 40,
           "g": 15,
-          "a": 17,
-          "pts": 32,
+          "a": 18,
+          "pts": 33,
           "plus_minus": -10,
           "pim": 12,
           "league": "NHL"
@@ -350,6 +393,11 @@
           "WJC-20": {
             "type": "nhl"
           }
+        },
+        "2026_27": {
+          "WJC-20": {
+            "type": "nhl"
+          }
         }
       },
       "playoff_stats_by_league_2024_25": {
@@ -371,6 +419,18 @@
           "a": 4,
           "pts": 4,
           "plus_minus": 4,
+          "pim": 0,
+          "team": "Canada U20",
+          "league": "WJC-20"
+        }
+      },
+      "playoff_stats_by_league_2026_27": {
+        "WJC-20": {
+          "gp": 1,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "plus_minus": 0,
           "pim": 0,
           "team": "Canada U20",
           "league": "WJC-20"
@@ -476,6 +536,11 @@
           "WHL": {
             "type": "nhl"
           }
+        },
+        "2026_27": {
+          "WJC-20": {
+            "type": "nhl"
+          }
         }
       },
       "playoff_stats_by_league_2024_25": {
@@ -488,6 +553,18 @@
           "pim": 6,
           "team": "Vancouver Giants",
           "league": "WHL"
+        }
+      },
+      "playoff_stats_by_league_2026_27": {
+        "WJC-20": {
+          "gp": 1,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "plus_minus": 0,
+          "pim": 0,
+          "team": "Canada U20",
+          "league": "WJC-20"
         }
       },
       "feed_status": [
@@ -574,11 +651,11 @@
       "stats_by_league_2026_27": {
         "WHL": {
           "team": "Portland Winterhawks",
-          "gp": 30,
+          "gp": 31,
           "g": 7,
           "a": 6,
           "pts": 13,
-          "plus_minus": -10,
+          "plus_minus": -11,
           "pim": 14,
           "league": "WHL"
         }
@@ -3150,6 +3227,65 @@
           "pim": 0
         }
       },
+      "playoff_stats_by_league_2025_26": {
+        "AHL": {
+          "gp": 2,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": -1,
+          "pim": 0,
+          "team": "San Jose Barracuda",
+          "league": "AHL"
+        }
+      },
+      "playoff_stats_sources_by_league": {
+        "2025_26": {
+          "AHL": {
+            "type": "hockeytech"
+          }
+        },
+        "2024_25": {
+          "AHL": {
+            "type": "hockeytech"
+          },
+          "OHL": {
+            "type": "nhl"
+          }
+        },
+        "2022_23": {
+          "OHL": {
+            "type": "nhl"
+          }
+        },
+        "2023_24": {
+          "OHL": {
+            "type": "nhl"
+          }
+        }
+      },
+      "playoff_stats_by_league_2024_25": {
+        "AHL": {
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "plus_minus": 0,
+          "pim": 0,
+          "team": "San Jose Barracuda",
+          "league": "AHL"
+        },
+        "OHL": {
+          "gp": 3,
+          "g": 1,
+          "a": 3,
+          "pts": 4,
+          "plus_minus": 1,
+          "pim": 0,
+          "team": "Sudbury Wolves",
+          "league": "OHL"
+        }
+      },
       "playoff_stats_by_league_2022_23": {
         "OHL": {
           "gp": 4,
@@ -3162,31 +3298,6 @@
           "league": "OHL"
         }
       },
-      "playoff_stats_sources_by_league": {
-        "2022_23": {
-          "OHL": {
-            "type": "nhl"
-          }
-        },
-        "2023_24": {
-          "OHL": {
-            "type": "nhl"
-          }
-        },
-        "2024_25": {
-          "OHL": {
-            "type": "nhl"
-          },
-          "AHL": {
-            "type": "nhl"
-          }
-        },
-        "2025_26": {
-          "AHL": {
-            "type": "nhl"
-          }
-        }
-      },
       "playoff_stats_by_league_2023_24": {
         "OHL": {
           "gp": 8,
@@ -3197,40 +3308,6 @@
           "pim": 2,
           "team": "Sudbury Wolves",
           "league": "OHL"
-        }
-      },
-      "playoff_stats_by_league_2024_25": {
-        "OHL": {
-          "gp": 3,
-          "g": 1,
-          "a": 3,
-          "pts": 4,
-          "plus_minus": 1,
-          "pim": 0,
-          "team": "Sudbury Wolves",
-          "league": "OHL"
-        },
-        "AHL": {
-          "gp": 1,
-          "g": 0,
-          "a": 0,
-          "pts": 0,
-          "plus_minus": 0,
-          "pim": 0,
-          "team": "San Jose Barracuda",
-          "league": "AHL"
-        }
-      },
-      "playoff_stats_by_league_2025_26": {
-        "AHL": {
-          "gp": 2,
-          "g": 0,
-          "a": 0,
-          "pts": 0,
-          "plus_minus": -1,
-          "pim": 0,
-          "team": "San Jose Barracuda",
-          "league": "AHL"
         }
       },
       "feed_status": [
@@ -3396,11 +3473,11 @@
       "stats_by_league_2026_27": {
         "NHL": {
           "team": "San Jose Sharks",
-          "gp": 22,
+          "gp": 23,
           "g": 2,
-          "a": 4,
-          "pts": 6,
-          "plus_minus": -6,
+          "a": 5,
+          "pts": 7,
+          "plus_minus": -5,
           "pim": 10,
           "league": "NHL"
         },
@@ -3988,11 +4065,11 @@
       "stats_by_league_2026_27": {
         "AHL": {
           "team": "San Jose Barracuda",
-          "gp": 18,
+          "gp": 19,
           "g": 1,
           "a": 13,
           "pts": 14,
-          "plus_minus": -1,
+          "plus_minus": 2,
           "pim": 6,
           "league": "AHL"
         },
@@ -4845,11 +4922,11 @@
       "stats_by_league_2026_27": {
         "AHL": {
           "team": "San Jose Barracuda",
-          "gp": 18,
-          "g": 8,
+          "gp": 19,
+          "g": 9,
           "a": 6,
-          "pts": 14,
-          "plus_minus": -18,
+          "pts": 15,
+          "plus_minus": -16,
           "pim": 8,
           "league": "AHL"
         },
@@ -5456,7 +5533,7 @@
       "stats_by_league_2026_27": {
         "AHL": {
           "team": "San Jose Barracuda",
-          "gp": 30,
+          "gp": 31,
           "g": 1,
           "a": 5,
           "pts": 6,
@@ -6897,11 +6974,11 @@
       "stats_by_league_2026_27": {
         "AHL": {
           "team": "San Jose Barracuda",
-          "gp": 30,
+          "gp": 31,
           "g": 9,
-          "a": 19,
-          "pts": 28,
-          "plus_minus": -9,
+          "a": 21,
+          "pts": 30,
+          "plus_minus": -7,
           "pim": 14,
           "league": "AHL"
         }
@@ -7204,7 +7281,7 @@
       "stats_by_league_2026_27": {
         "AHL": {
           "team": "San Jose Barracuda",
-          "gp": 18,
+          "gp": 19,
           "g": 6,
           "a": 3,
           "pts": 9,
@@ -8496,21 +8573,21 @@
       "stats_by_league_2026_27": {
         "ECHL": {
           "team": "Wichita Thunder",
-          "gp": 6,
+          "gp": 7,
           "g": 0,
           "a": 0,
           "pts": 0,
           "pim": 0,
           "w": 4,
-          "gaa": 3.6,
-          "sv_pct": 0.897,
-          "ga": 18,
-          "sa": 174,
-          "saves": 156,
-          "l": 1,
+          "gaa": 3.52,
+          "sv_pct": 0.903,
+          "ga": 21,
+          "sa": 216,
+          "saves": 195,
+          "l": 2,
           "ot": 0,
           "so": 0,
-          "toi_minutes": 299.76666666666665,
+          "toi_minutes": 358.23333333333335,
           "league": "ECHL"
         }
       },
