@@ -25,6 +25,7 @@ vm.runInContext(`${script}
     positionGroups, playerName, renderOverview, renderProgress, renderMovers, renderWeekly, weeklyComparisons, renderProfile, showRoute, toggleProfileStats, selectTrajectorySeason, selectTrajectoryLeague, selectMobileSeason, highlightTrajectorySeason, previewTrajectorySeason, updateTrajectoryConnections, updateTrajectoryPointOrder, nhleForStats, gsaaPer60,
     setLeagueSavePercentages(value) { leagueSavePercentages = value; },
     setWeeklyBaseline(value) { weeklyBaseline = value; },
+    setUpdatedAt(value) { updatedAt = value ? new Date(value) : null; },
     setOverviewFilters(league, position, year) { leaderLeague = league; leaderPosition = position; leaderYear = year; },
     setPlayers(value, season = "stats_2026_27") { players = value; currentSeason = season; }
   };`, context);
@@ -380,6 +381,89 @@ test("empty trend history has no baseline or changes", () => {
   assert.match(weekly.innerHTML, /No baseline available/);
   assert.match(weekly.innerHTML, />Player<\/a>.*— <span class="leader-unit">NHLe/);
   site.setWeeklyBaseline(null);
+});
+
+test("profile week-by-week chart omits missing weeks and same-day latest values", () => {
+  const player = { id: "weekly-skater", name: "Weekly skater", position: "C",
+    stats_2026_27: { league: "NHL", gp: 10, pts: 5 },
+    playoff_stats_by_league_2026_27: { NHL: { gp: 1, pts: 3 } } };
+  site.setPlayers([player]);
+  site.setWeeklyBaseline({ snapshots: [
+    { week_start: "2026-12-28", season: "2026_27", values: { "weekly-skater": 1 } },
+    { week_start: "2026-11-30", season: "2026_27", values: { "weekly-skater": 99 } },
+    { week_start: "2026-12-21", season: "2026_27", values: { "weekly-skater": 0 } },
+    { week_start: "2026-12-07", season: "2026_27", values: { "weekly-skater": 8 } },
+  ] });
+  site.setUpdatedAt("2026-12-28T20:00:00Z");
+  site.renderProfile(player);
+  const chart = profile.innerHTML.match(/<section class="weekly-history">.*?<\/section>/)[0];
+  assert.ok(profile.innerHTML.indexOf("</table>") < profile.innerHTML.indexOf('<h3>Week by week</h3>'));
+  assert.match(chart, /Week of 2026-12-07: 8\.0 NHLe; Week of 2026-12-21: 0\.0 NHLe; Week of 2026-12-28: 1\.0 NHLe/);
+  assert.doesNotMatch(chart, /2026-11-30|2026-12-14|>12\/14<\/text>|Latest 2026-12-28|99\.0/);
+  assert.equal((chart.match(/class="weekly-history-point"/g) || []).length, 3);
+  assert.equal((chart.match(/class="weekly-history-line"/g) || []).length, 1);
+  assert.equal((chart.match(/>12\/28<\/text>/g) || []).length, 1);
+  site.renderProfile(player, "NHL", true);
+  assert.doesNotMatch(profile.innerHTML, /class="weekly-history"|Week by week/);
+  assert.match(profile.innerHTML, /<table class="league-average-table">/);
+  site.setUpdatedAt("2026-12-29T20:00:00Z");
+  player.stats_2026_27.pts = 10;
+  site.renderProfile(player);
+  assert.match(profile.innerHTML, /Latest 2026-12-29: 84\.0 NHLe/);
+  assert.equal((profile.innerHTML.match(/class="weekly-history-point"/g) || []).length, 4);
+  player.stats_2026_27.gp = 840;
+  site.renderProfile(player);
+  assert.match(profile.innerHTML, /Week of 2026-12-28: 1\.0 NHLe; Latest 2026-12-29: 1\.0 NHLe/);
+  site.setWeeklyBaseline(null);
+  site.setUpdatedAt(null);
+});
+
+test("weekly history handles goalie values and missing data without inventing dates or connecting gaps", () => {
+  const goalie = { id: "weekly-goalie", name: "Weekly goalie", position: "G",
+    stats_2026_27: { league: "NHL", gp: 2, sa: 100, ga: 8, toi_minutes: 60 } };
+  site.setPlayers([goalie]);
+  site.setLeagueSavePercentages({ "2026_27": { NHL: .9 } });
+  site.setWeeklyBaseline({ week_start: "2026-12-21", season: "2026_27", values: { "weekly-goalie": -0.5 } });
+  site.setUpdatedAt("2026-12-28T20:00:00Z");
+  site.renderProfile(goalie);
+  assert.match(profile.innerHTML, /Week of 2026-12-21: -0\.50 GSAA\/60; Latest 2026-12-28: 2\.00 GSAA\/60/);
+  assert.doesNotMatch(profile.innerHTML, /Week of 2026-12-28: unavailable/);
+  site.setWeeklyBaseline({ week_start: "2026-12-28", season: "2026_27", values: {} });
+  site.renderProfile(goalie);
+  assert.match(profile.innerHTML, /Latest 2026-12-28: 2\.00 GSAA\/60/);
+  assert.equal((profile.innerHTML.match(/class="weekly-history-point"/g) || []).length, 1);
+  site.setWeeklyBaseline({ week_start: "2026-12-21", season: "2026_27", values: { "weekly-goalie": -0.5 } });
+  site.setUpdatedAt(null);
+  site.renderProfile(goalie);
+  assert.match(profile.innerHTML, /Latest update date unavailable/);
+  assert.doesNotMatch(profile.innerHTML, /Latest 2026/);
+  site.setWeeklyBaseline(null);
+  site.renderProfile({ name: "No history", position: "C" });
+  assert.match(profile.innerHTML, /No weekly NHLe values are available/);
+  site.setPlayers([{ name: "No season", position: "C" }], null);
+  site.setUpdatedAt("2026-12-28T20:00:00Z");
+  site.renderProfile({ name: "No season", position: "C" });
+  assert.match(profile.innerHTML, /No weekly NHLe values are available/);
+  site.setUpdatedAt(null);
+  site.setLeagueSavePercentages({});
+});
+
+test("profile switch hides weekly history in playoff view and restores it in regular view", () => {
+  for (const [position, stats] of [
+    ["C", { league: "NHL", gp: 10, pts: 5 }],
+    ["G", { league: "NHL", gp: 2 }],
+  ]) {
+    const player = { id: "switch-weekly", name: "Switch weekly", position, stats_2026_27: stats };
+    site.setPlayers([player]);
+    location.hash = "#player=switch-weekly";
+    site.showRoute();
+    assert.match(profile.innerHTML, /class="weekly-history"/);
+    site.toggleProfileStats({ target: { closest: () => true } });
+    assert.doesNotMatch(profile.innerHTML, /class="weekly-history"|Week by week/);
+    site.toggleProfileStats({ target: { closest: () => true } });
+    assert.match(profile.innerHTML, /class="weekly-history"/);
+  }
+  location.hash = "";
 });
 
 test("position groups include both eligible positions without treating C/F as a wing", () => {

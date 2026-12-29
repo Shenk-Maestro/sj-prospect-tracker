@@ -163,6 +163,14 @@
     .league-average-table th, .league-average-table td { padding: 5px 4px; border-bottom: 1px solid var(--border); }
     .league-average-table th { color: var(--muted); font-size: 11px; }
     .league-average-table th:first-child, .league-average-table td:first-child { text-align: left; }
+    .weekly-history { min-width: 0; margin-top: 20px; }
+    .weekly-history:first-child { margin-top: 0; }
+    .weekly-history .panel-intro { margin: 4px 0; }
+    .weekly-history-chart { display: block; width: 100%; height: auto; margin-top: 8px; overflow: visible; font-size: 11px; }
+    .weekly-history-chart text { fill: var(--muted); }
+    .weekly-history-grid { stroke: var(--border); }
+    .weekly-history-line { stroke: var(--teal); stroke-width: 2; }
+    .weekly-history-point { fill: var(--teal); }
     .league-color-tag { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--league-color); }
     .trajectory-league-select { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
     .trajectory-league-select[aria-pressed="true"] { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
@@ -380,6 +388,7 @@
     let players = [];
     let currentSeason = null;
     let weeklyBaseline = null;
+    let updatedAt = null;
     let sourceStatus = null;
     const wjcFilter = "@wjc-roster";
     const wjcStats = (player) => currentSeason
@@ -412,15 +421,16 @@
     const oldestWeeklyBaseline = () => weeklyBaseline?.snapshots
       ? [...weeklyBaseline.snapshots].sort((a, b) => a.week_start.localeCompare(b.week_start))[0] ?? null
       : weeklyBaseline;
+    const currentWeeklyMetric = (player) => !currentSeason ? null : isGoalie(player)
+      ? gsaaPer60(statsLeague(player, currentSeason), currentSeason, currentStats(player, currentSeason))
+      : nhle(player);
     function weeklyComparisons() {
       const baseline = oldestWeeklyBaseline();
       const comparableSeason = baseline && currentSeason && baseline.season === currentSeason.replace("stats_", "");
       return players.map((player) => {
         const goalie = isGoalie(player);
         const before = comparableSeason ? number(baseline.values?.[player.id]) : null;
-        const current = !currentSeason ? null : goalie
-          ? gsaaPer60(statsLeague(player, currentSeason), currentSeason, currentStats(player, currentSeason))
-          : nhle(player);
+        const current = currentWeeklyMetric(player);
         return {player, goalie, delta: before !== null && current ? current.value - before : null};
       });
     }
@@ -579,17 +589,71 @@
       });
     }
 
+    function renderWeeklyHistory(player) {
+      const goalie = isGoalie(player), unit = goalie ? "GSAA/60" : "NHLe", precision = goalie ? 2 : 1;
+      const snapshots = Array.isArray(weeklyBaseline?.snapshots) ? weeklyBaseline.snapshots
+        : weeklyBaseline?.week_start ? [weeklyBaseline] : [];
+      const datedSnapshots = snapshots.filter((snapshot) => /^\d{4}-\d{2}-\d{2}$/.test(snapshot?.week_start)
+        && !Number.isNaN(Date.parse(`${snapshot.week_start}T00:00:00Z`)))
+        .sort((a, b) => a.week_start.localeCompare(b.week_start));
+      const reference = updatedAt || (datedSnapshots.length ? new Date(`${datedSnapshots.at(-1).week_start}T00:00:00Z`) : null);
+      const entries = [];
+      if (reference) {
+        const monday = new Date(Date.UTC(reference.getUTCFullYear(), reference.getUTCMonth(), reference.getUTCDate()));
+        monday.setUTCDate(monday.getUTCDate() - (monday.getUTCDay() + 6) % 7);
+        for (let weeksAgo = 3; weeksAgo >= 0; weeksAgo--) {
+          const date = new Date(monday);
+          date.setUTCDate(date.getUTCDate() - weeksAgo * 7);
+          const week = date.toISOString().slice(0, 10);
+          const snapshot = datedSnapshots.find((item) => item.week_start === week);
+          entries.push({date: week, label: "Week of", slot: 3 - weeksAgo,
+            value: currentSeason && snapshot?.season === currentSeason.replace("stats_", "") ? number(snapshot.values?.[player.id]) : null});
+        }
+      }
+      const available = entries.filter(({value}) => value !== null);
+      const latestDate = updatedAt?.toISOString().slice(0, 10);
+      const latestValue = currentWeeklyMetric(player)?.value ?? null;
+      if (latestDate && latestValue !== null && (!available.length || latestDate > available.at(-1).date)) {
+        available.push({date: latestDate, label: "Latest", value: latestValue, slot: 4});
+      }
+      const values = available.map(({value}) => value);
+      const intro = `<h3>Week by week</h3><p class="panel-intro">Regular season · weeks of Monday; latest update in UTC.${updatedAt ? "" : " Latest update date unavailable."}</p>`;
+      if (!values.length) return `<section class="weekly-history">${intro}${empty(`No weekly ${unit} values are available.`)}</section>`;
+      const min = Math.min(...values), max = Math.max(...values);
+      const padding = max === min ? Math.max(Math.abs(min) * .1, goalie ? .1 : 1) : (max - min) * .1;
+      const low = min - padding, high = max + padding;
+      const tickPrecision = Math.min(6, Math.max(precision, 1 - Math.floor(Math.log10((high - low) / 2))));
+      const left = 44, right = 280, top = 20, bottom = 115;
+      const x = (index) => available.length === 1 ? (left + right) / 2 : left + index / (available.length - 1) * (right - left);
+      const y = (value) => bottom - (value - low) / (high - low) * (bottom - top);
+      const description = available.map(({date, label, value}) => `${label} ${date}: ${value.toFixed(precision)} ${unit}`).join("; ");
+      const grid = Array.from({length: 3}, (_, index) => {
+        const value = low + (high - low) * index / 2, position = y(value);
+        return `<line class="weekly-history-grid" x1="${left}" y1="${position}" x2="${right}" y2="${position}"></line><text x="${left - 6}" y="${position + 4}" text-anchor="end">${Number(value.toFixed(tickPrecision))}</text>`;
+      }).join("");
+      const lines = available.slice(1).map((entry, index) => {
+        const previous = available[index];
+        return entry.slot !== previous.slot + 1 ? ""
+          : `<line class="weekly-history-line" x1="${x(index)}" y1="${y(previous.value)}" x2="${x(index + 1)}" y2="${y(entry.value)}"></line>`;
+      }).join("");
+      const points = available.map((entry, index) =>
+        `<circle class="weekly-history-point" cx="${x(index)}" cy="${y(entry.value)}" r="3.5"><title>${escapeHtml(`${entry.label} ${entry.date}: ${entry.value.toFixed(precision)} ${unit}`)}</title></circle>`).join("");
+      const dates = available.map(({date, label}, index) => `<text x="${x(index)}" y="136" text-anchor="middle">${Number(date.slice(5, 7))}/${escapeHtml(date.slice(8, 10))}</text>${label === "Latest" ? `<text x="${x(index)}" y="151" text-anchor="middle">Latest</text>` : ""}`).join("");
+      return `<section class="weekly-history">${intro}<svg class="weekly-history-chart" viewBox="0 0 300 160" role="img" aria-label="${escapeHtml(`Week by week ${unit}. ${description}`)}"><text x="0" y="10">${unit}</text>${grid}${lines}${points}${dates}</svg></section>`;
+    }
+
     function renderTrajectory(player, keys, primaryLeague = null, regularPlayer = null, alternatePlayer = null) {
       const goalie = isGoalie(player);
       const unit = goalie ? "GSAA/60" : "NHLe";
       const precision = goalie ? 2 : 1;
       const unavailable = `No calculable ${unit} is available for this prospect.`;
+      const weeklyHistory = regularPlayer ? "" : renderWeeklyHistory(player);
       let points = trajectoryPoints(player, keys, primaryLeague);
       const alternatePoints = alternatePlayer ? trajectoryPoints(alternatePlayer, seasons(alternatePlayer)) : [];
       const plottedYears = [...points, ...(regularPlayer ? alternatePoints : [])]
         .filter((point) => point.metric || point.secondary.length).map((point) => point.year);
       if (!plottedYears.length) plottedYears.push(...alternatePoints.filter((point) => point.metric || point.secondary.length).map((point) => point.year));
-      if (!plottedYears.length) return `<article class="panel trajectory-panel"><h3>${unit} trajectory</h3>${empty(unavailable)}</article>`;
+      if (!plottedYears.length) return `<article class="panel trajectory-panel"><h3>${unit} trajectory</h3>${empty(unavailable)}${weeklyHistory ? `<aside class="league-averages">${weeklyHistory}</aside>` : ""}</article>`;
       const firstYear = Math.min(...plottedYears), lastYear = Math.max(...plottedYears);
       points = points.filter(({year}) => year >= firstYear && year <= lastYear);
       const available = points.filter(({metric}) => metric);
@@ -682,7 +746,7 @@
       };
       return `<article class="panel trajectory-panel"><details class="trajectory-help"><summary class="trajectory-heading"><h3>${unit} trajectory</h3><span class="league-help-button" aria-label="About the ${unit} trajectory">?</span></summary><p class="panel-intro">${goalie ? "Goals saved above the season's league average per 60 minutes." : "Estimated NHL points per 84 games."} ${primaryLeague ? `The solid line connects all available ${escapeHtml(primaryLeague)} seasons, including across gaps; all other leagues are secondary.` : `The main line follows each season's primary league, or the calculable league with the most games when primary ${unit} is unavailable. Missing seasons leave gaps.`} Select a league to make it primary and highlight all its plotted dots and stat rows; select it again to restore defaults. Selecting a dot or stat row exits league mode and keeps only that point highlighted, except clicking a single-point league's selected dot clears both selections. Outside league mode, selecting a selected dot again deselects it. Hover a dot to preview its ring and secondary connections; select the dot or its stat row to keep them visible. Secondary connections prefer the same league in adjacent seasons, otherwise the main point. Unsupported leagues are not plotted. ${hasDraftYear ? "D0 is the draft season; D1 is the following season." : "Draft year unavailable; showing season labels."}</p></details>
         ${plotted.length ? "" : empty(unavailable)}
-        <div${plotted.length ? ' class="trajectory-layout"' : ""}>
+        <div${plotted.length || weeklyHistory ? ' class="trajectory-layout"' : ""}>
         <div class="trajectory-wrap" role="region" aria-label="${unit} trajectory chart" tabindex="0">
           <svg class="trajectory-chart" viewBox="0 0 ${width} 220" style="--chart-min-width:${width}px" role="group" aria-label="${escapeHtml(description)}">
             <defs>${gradients.join("")}</defs>
@@ -699,7 +763,7 @@
             ${available.map((point) => renderPoint(point)).join("")}
             ${bridgeLines.join("")}
           </svg>
-        </div>${plotted.length ? `<aside class="league-averages" aria-label="${goalie ? "Time-weighted" : "Games-weighted"} ${unit} by league"><div class="league-average-heading"><h3>${unit} by league</h3><span class="league-help"><button class="league-help-button" type="button" aria-label="How league ${unit} is calculated" aria-describedby="league-nhle-tooltip">?</button><span class="league-tooltip" id="league-nhle-tooltip" role="tooltip">${goalie ? "Total goals saved above each season's league average ÷ total seconds played × 3600." : "Total points ÷ total games × league factor × 84."} Only calculable stat lines are included.</span></span></div><h5 style="margin: 0.6rem 0 0 0;">Select a league to view</h5><table class="league-average-table"><thead><tr><th scope="col">League</th><th scope="col">GP</th><th scope="col">Avg ${unit}</th></tr></thead><tbody>${averageRows}</tbody></table></aside>` : ""}</div>${plotted.length ? '<p class="panel-intro" id="season-selection" aria-live="polite">Select a point or stat row to highlight the matching season and league.</p>' : ""}</article>`;
+        </div>${plotted.length || weeklyHistory ? `<aside class="league-averages"${plotted.length ? ` aria-label="${goalie ? "Time-weighted" : "Games-weighted"} ${unit} by league${weeklyHistory ? " and week" : ""}"` : ""}>${plotted.length ? `<div class="league-average-heading"><h3>${unit} by league</h3><span class="league-help"><button class="league-help-button" type="button" aria-label="How league ${unit} is calculated" aria-describedby="league-nhle-tooltip">?</button><span class="league-tooltip" id="league-nhle-tooltip" role="tooltip">${goalie ? "Total goals saved above each season's league average ÷ total seconds played × 3600." : "Total points ÷ total games × league factor × 84."} Only calculable stat lines are included.</span></span></div><h5 style="margin: 0.6rem 0 0 0;">Select a league to view</h5><table class="league-average-table"><thead><tr><th scope="col">League</th><th scope="col">GP</th><th scope="col">Avg ${unit}</th></tr></thead><tbody>${averageRows}</tbody></table>` : ""}${weeklyHistory}</aside>` : ""}</div>${plotted.length ? '<p class="panel-intro" id="season-selection" aria-live="polite">Select a point or stat row to highlight the matching season and league.</p>' : ""}</article>`;
     }
 
     function postseasonPlayer(player) {
@@ -962,7 +1026,8 @@
         nhleFactors = {...nhleFactors, ...(data.nhle_factors ?? {})};
         currentSeason = [...new Set(players.flatMap(seasons))].sort().reverse()[0] ?? null;
         const updated = new Date(data.updated_at_utc);
-        const updateText = data.updated_at_utc && !Number.isNaN(updated.getTime()) ? `Updated ${updated.toLocaleString()}` : "Update time unavailable";
+        updatedAt = data.updated_at_utc && !Number.isNaN(updated.getTime()) ? updated : null;
+        const updateText = updatedAt ? `Updated ${updatedAt.toLocaleString()}` : "Update time unavailable";
         $("#updated").textContent = `${updateText}`;
         const weekly = weeklyComparisons();
         renderMovers(weekly); renderWeekly(weekly); renderOverview(); renderProgress();

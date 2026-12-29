@@ -33,9 +33,10 @@ function dashboard() {
     weeklyComparisons: () => [],
     seasons: (player) => Object.keys(player).filter((key) => key.startsWith("stats_")),
   });
-  vm.runInContext(`let players = [], leagueSavePercentages = {}, currentSeason = null, weeklyBaseline = null, sourceStatus = null, nhleFactors = {};
+  vm.runInContext(`let players = [], leagueSavePercentages = {}, currentSeason = null, weeklyBaseline = null, updatedAt = null, sourceStatus = null, nhleFactors = {};
     ${loadScript}
-    globalThis.currentPlayers = () => players;`, context);
+    globalThis.currentPlayers = () => players;
+    globalThis.currentUpdateTime = () => updatedAt?.toISOString() ?? null;`, context);
   return { requests, listeners, document, status, updated, classes, context };
 }
 
@@ -90,6 +91,19 @@ test("older requests cannot overwrite newer refreshes or report stale errors", a
   await settle();
   assert.equal(app.context.currentPlayers()[0].name, "Latest");
   assert.equal(app.status.hidden, true);
+});
+
+test("refresh uses the published update timestamp for the latest weekly chart value", async () => {
+  const app = dashboard();
+  app.requests[0].resolve({ ok: true, json: async () => ({
+    prospects: [{ name: "Player" }], updated_at_utc: "2026-12-28T20:09:19Z",
+  }) });
+  await settle();
+  assert.equal(app.context.currentUpdateTime(), "2026-12-28T20:09:19.000Z");
+  app.listeners.refresh();
+  app.requests[1].resolve({ ok: true, json: async () => ({ prospects: [], updated_at_utc: "invalid" }) });
+  await settle();
+  assert.equal(app.context.currentUpdateTime(), null);
 });
 
 test("home-screen icons resolve within the project path and match their declared size", () => {

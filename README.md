@@ -106,6 +106,12 @@ seasons, falling back to the main point when no calculable same-league point exi
 Primary dots preview only their ring. Keyboard focus shows a focus ring;
 press Enter or Space to select the dot and reveal secondary connections.
 Secondary labels are lighter, not italicized, and placed above or below points to reduce overlap.
+Below the league averages, the Week by week chart shows available baselines from
+the current and three preceding weeks, plus the latest published regular-season
+NHLe (GSAA/60 for goalies) when its date is later than the last available baseline.
+Baseline dates are their Monday week starts; the latest date is the data update
+date in UTC. Missing or different-season values are omitted, and lines do not
+bridge missing weeks. The chart is hidden in playoff view.
 The compact chart appears above the season stats,
 with draft-relative labels: D0 is the season ending in the draft year, D1 is the
 following season, and D-1 is the preceding season. Click a chart point (or focus
