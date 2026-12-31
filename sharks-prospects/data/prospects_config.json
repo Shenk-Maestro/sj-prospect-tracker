@@ -319,13 +319,17 @@
       "playoff_stats_by_league_2025_26": {
         "WJC-20": { "gp": 5, "g": 0, "a": 1, "pts": 1, "plus_minus": -1, "pim": 2, "team": "USA U20", "league": "WJC-20" }
       },
+      "playoff_stats_by_league_2026_27": {
+        "WJC-20": { "gp": 3, "g": 1, "a": 0, "pts": 1, "plus_minus": -1, "pim": 4, "team": "USA U20", "league": "WJC-20" }
+      },
       "playoff_stats_sources_by_league": {
-        "2025_26": { "WJC-20": { "type": "snapshot", "as_of": "2026-12-23" } }
+        "2025_26": { "WJC-20": { "type": "snapshot", "as_of": "2026-12-23" } },
+        "2026_27": { "WJC-20": { "type": "snapshot", "as_of": "2026-12-29" } }
       },
       "comparable": "Shane Pinto / Josh Norris",
       "expectation_status": "Far Exceeding",
       "wjc_roster": true,
-      "notes": "Already at 75% of last year's point total; at Team USA 2027 WJC camp (Dec 15–17) as returning forward."
+      "notes": "Already at 75% of last year's NCAA point total; 1 goal in 2 games for Team USA at the 2027 WJC."
     },
     {
       "id": "teddy-mutryn",
@@ -387,12 +391,13 @@
         { "league": "KHL", "team": "Lokomotiv Yaroslavl", "gp": 5, "g": 0, "a": 0, "pts": 0, "p_gp": 0.00, "plus_minus": 2, "pim": 2 }
       ],
       "fallback_2026_27": [
-        { "league": "MHL", "team": "Loko Yaroslavl", "gp": 22, "g": 2, "a": 9, "pts": 11, "plus_minus": 10, "pim": 12 },
-        { "league": "KHL", "team": "Lokomotiv Yaroslavl", "gp": 9, "g": 0, "a": 2, "pts": 2, "plus_minus": 3, "pim": 4 }
+        { "league": "MHL", "team": "Loko Yaroslavl", "gp": 22, "g": 2, "a": 9, "pts": 11, "plus_minus": 9, "pim": 12 },
+        { "league": "KHL", "team": "Lokomotiv Yaroslavl", "gp": 12, "g": 0, "a": 3, "pts": 3, "plus_minus": 4, "pim": 4 }
       ],
+      "fallback_as_of_2026_27": "2026-12-29",
       "comparable": null,
       "expectation_status": "Exceeding",
-      "notes": "9 KHL games (2A, +3) plus 11 pts (+10) across 22 MHL outings (31 total GP, 13 PTS, +13)."
+      "notes": "12 KHL games (3A, +4) plus 11 pts (+9) across 22 MHL outings (34 total GP, 14 PTS, +13)."
     },
     {
       "id": "max-heise",
@@ -680,11 +685,12 @@
         { "league": "Liiga", "team": "TPS", "gp": 57, "g": 2, "a": 6, "pts": 8, "p_gp": 0.14, "plus_minus": 6, "pim": 34 }
       ],
       "fallback_2026_27": [
-        { "league": "Liiga", "team": "TPS", "gp": 32, "g": 2, "a": 8, "pts": 10, "plus_minus": 10, "pim": 39 }
+        { "league": "Liiga", "team": "TPS", "gp": 34, "g": 2, "a": 9, "pts": 11 }
       ],
+      "fallback_as_of_2026_27": "2026-12-29",
       "comparable": null,
       "expectation_status": "Meeting",
-      "notes": "Reached 10 points with physical +10 two-way play in Finland's top league."
+      "notes": "11 points in 34 games in Finland's top league."
     },
     {
       "id": "eric-pohlkamp",

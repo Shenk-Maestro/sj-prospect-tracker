@@ -28,6 +28,8 @@ REQUEST_DELAY = 0.35
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 CONFIG_PATH = PROJECT_DIR / "data" / "prospects_config.json"
 OUTPUT_PATH = PROJECT_DIR / "site" / "latest.json"
+# College Hockey sites reset connections from GitHub runners, so CI relies on this.
+NCAA_CACHE_PATH = PROJECT_DIR / "data" / "ncaa_cache.json"
 HISTORICAL_SAVE_PERCENTAGES = {
     "2025_26": {"OHL": 0.8962, "QMJHL": 0.8946, "WHL": 0.8935, "NHL": 0.897},
 }
@@ -183,9 +185,9 @@ def parse_count(value):
 
 def parse_minutes(value):
     text = str(value).strip()
-    match = re.fullmatch(r"(\d+):([0-5]\d)", text)
+    match = re.fullmatch(r"(\d+|\d{1,3}(?:,\d{3})+):([0-5]\d)", text)
     if match:
-        minutes = int(match.group(1)) + int(match.group(2)) / 60
+        minutes = int(match.group(1).replace(",", "")) + int(match.group(2)) / 60
     elif re.fullmatch(r"(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?", text):
         minutes = float(text.replace(",", ""))
     else:
@@ -430,9 +432,22 @@ def hockey_roster(league: str, team_id: int, end_year: int) -> list:
     ).to_dicts()
 
 
+def sanitize_goalie_shots(stats: dict) -> dict:
+    result = dict(stats)
+    ga, sa = result.get("ga"), result.get("sa")
+    if (result.get("sv_pct") is None
+            and isinstance(ga, (int, float)) and not isinstance(ga, bool)
+            and isinstance(sa, (int, float)) and not isinstance(sa, bool)
+            and ga > 0 and sa <= ga):
+        result.pop("sa", None)
+        result.pop("saves", None)
+    return result
+
+
 def combine_live_stats(lines: list[dict]) -> dict:
+    lines = [sanitize_goalie_shots(line) for line in lines]
     if len(lines) == 1:
-        return dict(lines[0])
+        return lines[0]
     stats = {}
     for field in ("gp", "g", "a", "pts", "plus_minus", "pim", "w", "l", "ot",
                   "so", "ga", "sa", "saves", "toi_minutes"):
@@ -607,7 +622,7 @@ def fetch_nhl_player_stats(nhl_id: int) -> tuple[str | None, dict, dict]:
     }
     postseason = {}
     regular = {}
-    seen = set()
+    seen = {}
     for row in payload.get("seasonTotals", []):
         league = row.get("leagueAbbrev")
         game_type = row.get("gameTypeId")
@@ -625,15 +640,19 @@ def fetch_nhl_player_stats(nhl_id: int) -> tuple[str | None, dict, dict]:
             stats["team"] = team
         if row.get("timeOnIce") not in (None, ""):
             stats["toi"] = row["timeOnIce"]
-        stats = normalize_stat_time(stats, str(nhl_id))
-        # NHL history can repeat a junior team under both its J20 and U20 names.
+        stats = sanitize_goalie_shots(normalize_stat_time(stats, str(nhl_id)))
+        # NHL history can repeat a team with alternate names, including J20/U20.
         team_key = normalized(re.sub(r"\b[JU](\d{2})\b", r"U\1", team or "", flags=re.IGNORECASE))
-        signature = (key, league, game_type, team_key,
+        signature = (key, league, game_type,
                      json.dumps({key: value for key, value in stats.items() if key != "team"}, sort_keys=True))
-        if signature in seen:
+        previous_teams = seen.setdefault(signature, [])
+        if any(team_key == previous or (
+            len(team_key) >= 6 and len(previous) >= 6
+            and (team_key in previous or previous in team_key)
+        ) for previous in previous_teams):
             logging.info("%s: ignoring duplicate %s %s NHL season line", nhl_id, key, league)
             continue
-        seen.add(signature)
+        previous_teams.append(team_key)
         target = postseason if game_type == 3 or league == "WJC-20" else regular
         target.setdefault(key, {}).setdefault(league, []).append(stats)
     playoffs = {
@@ -646,9 +665,9 @@ def fetch_nhl_player_stats(nhl_id: int) -> tuple[str | None, dict, dict]:
         if not re.fullmatch(r"\d{8}", season):
             raise ValueError(f"Invalid NHL season: {season}")
         stats = featured["regularSeason"]["subSeason"]
-        return f"{season[:4]}_{season[6:]}", {
+        return f"{season[:4]}_{season[6:]}", sanitize_goalie_shots({
             target: stats[source] for target, source in fields.items() if source in stats
-        }, playoffs
+        }), playoffs
     season = max(regular, default=None)
     return season, combine_live_stats(regular[season]["NHL"]) if season else {}, playoffs
 
@@ -695,10 +714,11 @@ def build_player(
     as_of: str | None,
     ncaa_cache: NcaaStatsCache | None = None,
     nhl_ids: dict[str, set[int]] | None = None,
+    saved_ncaa: dict | None = None,
 ) -> dict:
     entry = {
         key: value for key, value in player.items()
-        if not re.fullmatch(r"(baseline|fallback)_\d{4}_\d{2}", key)
+        if not re.fullmatch(r"(baseline|fallback)(?:_as_of)?_\d{4}_\d{2}", key)
     }
     feed_status = []
 
@@ -720,7 +740,8 @@ def build_player(
         if leagues:
             entry[f"stats_by_league_{season}"] = leagues
             entry.setdefault("stats_sources_by_league", {})[season] = {
-                league: {"type": "snapshot", "as_of": as_of} for league in leagues
+                league: {"type": "snapshot", "as_of": player.get(f"{match.group(1)}_as_of_{season}", as_of)}
+                for league in leagues
             }
 
     today = datetime.now(timezone.utc)
@@ -785,10 +806,21 @@ def build_player(
                 bool(player.get("is_goalie")) or player.get("position") == "G",
             )
             if not stats:
-                logging.warning("%s: NCAA stats unavailable; using configured snapshot if available", player["name"])
-                snapshot_available = bool(entry.get(f"stats_by_league_{current_season}", {}).get("NCAA"))
+                logging.warning("%s: NCAA stats unavailable; using saved or configured snapshot if available", player["name"])
+                saved = (saved_ncaa or {}).get(player.get("id"))
+                configured = entry.get("stats_sources_by_league", {}).get(season, {}).get("NCAA")
+                if saved and (not configured or saved["as_of"] >= (configured.get("as_of") or "")):
+                    entry.setdefault(f"stats_by_league_{season}", {})["NCAA"] = dict(saved["stats"])
+                    entry.setdefault("stats_sources_by_league", {}).setdefault(season, {})["NCAA"] = {
+                        "type": "snapshot", "as_of": saved["as_of"],
+                    }
+                snapshot_available = bool(entry.get(f"stats_by_league_{season}", {}).get("NCAA"))
                 record_feed_status("ncaa", "NCAA", "snapshot" if snapshot_available else "unavailable")
                 continue
+            if saved_ncaa is not None:
+                saved_ncaa[player["id"]] = {
+                    "as_of": today.date().isoformat(), "stats": dict(stats),
+                }
             record_feed_status("ncaa", "NCAA", "live")
         elif provider == "hockeytech" and league in ("AHL", "OHL", "WHL", "ECHL"):
             season = current_season
@@ -815,7 +847,9 @@ def build_player(
                 continue
             record_feed_status("hockeytech", league, "live")
         else:
-            record_feed_status(str(provider or "unknown"), str(league or "Unknown"), "unavailable")
+            snapshot_available = bool(entry.get(f"stats_by_league_{current_season}", {}).get(league))
+            record_feed_status(str(provider or "unknown"), str(league or "Unknown"),
+                               "snapshot" if snapshot_available else "unavailable")
             continue
         by_league = entry.setdefault(f"stats_by_league_{season}", {})
         existing = by_league.get(league, {})
@@ -826,7 +860,7 @@ def build_player(
     if feed_status:
         entry["feed_status"] = feed_status
 
-    draft_year = player.get("draft", {}).get("year")
+    draft_year = player.get("draft", {}).get("year") or player.get("draft", {}).get("draft_eligible_year")
     for key, stats in list(entry.items()):
         playoff_season = re.fullmatch(r"playoff_stats_by_league_(\d{4})_\d{2}", key)
         if playoff_season and draft_year is not None and int(playoff_season.group(1)) < int(draft_year) - 2:
@@ -938,13 +972,17 @@ def main():
     )
     nhl_ids = build_nhl_id_lookup(prospects) if missing_nhl_ids else {}
     ncaa_cache = NcaaStatsCache()
-    results = [
-        build_player(player, config.get("as_of"), ncaa_cache, nhl_ids)
-        for player in prospects
-    ]
     now = datetime.now(timezone.utc)
     start_year = now.year if now.month >= 7 else now.year - 1
     season = f"{start_year}_{str(start_year + 1)[-2:]}"
+    saved_text = NCAA_CACHE_PATH.read_text(encoding="utf-8") if NCAA_CACHE_PATH.exists() else ""
+    saved_seasons = json.loads(saved_text) if saved_text else {}
+    saved_season = saved_seasons.setdefault(season, {})
+    saved_players = saved_season.setdefault("players", {})
+    results = [
+        build_player(player, config.get("as_of"), ncaa_cache, nhl_ids, saved_players)
+        for player in prospects
+    ]
     league_save_percentages = {
         key: dict(values) for key, values in HISTORICAL_SAVE_PERCENTAGES.items()
     }
@@ -953,8 +991,15 @@ def main():
             average = (fetch_ncaa_league_save_percentage(start_year + 1) if league == "NCAA"
                        else fetch_hockey_league_save_percentage(league, start_year + 1))
             league_save_percentages.setdefault(season, {})[league] = average
+            if league == "NCAA":
+                saved_season["league_save_percentage"] = average
         except (requests.RequestException, SportsDataverseError, ValueError, KeyError, TypeError, IndexError) as exc:
             logging.warning("%s league save percentage unavailable for %s: %s", league, season, exc)
+            if league == "NCAA" and "league_save_percentage" in saved_season:
+                league_save_percentages.setdefault(season, {})[league] = saved_season["league_save_percentage"]
+    cache_text = json.dumps(saved_seasons, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
+    if cache_text != saved_text:
+        atomic_write_text(NCAA_CACHE_PATH, cache_text)
     if update_weekly_baseline(config, results, season, league_save_percentages, now):
         write_weekly_baseline(config_text, config["weekly_baseline"])
     source_status = {"live": 0, "snapshot": 0, "unavailable": 0}

@@ -1,0 +1,225 @@
+{
+  "2026_27": {
+    "league_save_percentage": 0.8997724897005472,
+    "players": {
+      "christian-kirsch": {
+        "as_of": "2026-12-31",
+        "stats": {
+          "ga": 24,
+          "gaa": 1.76,
+          "gp": 14,
+          "l": 3,
+          "league": "NCAA",
+          "ot": 1,
+          "sa": 350,
+          "saves": 326,
+          "so": 2,
+          "sv_pct": 0.931,
+          "team": "Quinnipiac Univ.",
+          "toi_minutes": 820.0,
+          "w": 10
+        }
+      },
+      "cole-mckinney": {
+        "as_of": "2026-12-31",
+        "stats": {
+          "a": 8,
+          "g": 7,
+          "gp": 17,
+          "league": "NCAA",
+          "p_gp": 0.88,
+          "pim": 20,
+          "plus_minus": 8,
+          "pts": 15,
+          "team": "Univ. of Michigan"
+        }
+      },
+      "colton-roberts": {
+        "as_of": "2026-12-31",
+        "stats": {
+          "a": 5,
+          "g": 5,
+          "gp": 20,
+          "league": "NCAA",
+          "p_gp": 0.5,
+          "pim": 12,
+          "plus_minus": 10,
+          "pts": 10,
+          "team": "Colorado College"
+        }
+      },
+      "david-klee": {
+        "as_of": "2026-12-31",
+        "stats": {
+          "a": 0,
+          "g": 0,
+          "gp": 16,
+          "league": "NCAA",
+          "p_gp": 0.0,
+          "pim": 33,
+          "plus_minus": -6,
+          "pts": 0,
+          "team": "Univ. of Notre Dame"
+        }
+      },
+      "haoxi-wang": {
+        "as_of": "2026-12-31",
+        "stats": {
+          "a": 7,
+          "g": 3,
+          "gp": 20,
+          "league": "NCAA",
+          "p_gp": 0.5,
+          "pim": 12,
+          "plus_minus": 0,
+          "pts": 10,
+          "team": "Boston Univ."
+        }
+      },
+      "joey-muldowney": {
+        "as_of": "2026-12-31",
+        "stats": {
+          "a": 9,
+          "g": 10,
+          "gp": 18,
+          "league": "NCAA",
+          "p_gp": 1.06,
+          "pim": 4,
+          "plus_minus": -6,
+          "pts": 19,
+          "team": "Univ. of Connecticut"
+        }
+      },
+      "joshua-ravensbergen": {
+        "as_of": "2026-12-31",
+        "stats": {
+          "ga": 36,
+          "gaa": 2.16,
+          "gp": 17,
+          "l": 5,
+          "league": "NCAA",
+          "ot": 1,
+          "sa": 548,
+          "saves": 512,
+          "so": 2,
+          "sv_pct": 0.934,
+          "team": "Michigan State Univ.",
+          "toi_minutes": 1002.0,
+          "w": 11
+        }
+      },
+      "keaton-verhoeff": {
+        "as_of": "2026-12-31",
+        "stats": {
+          "a": 8,
+          "g": 2,
+          "gp": 19,
+          "league": "NCAA",
+          "p_gp": 0.53,
+          "pim": 4,
+          "plus_minus": 1,
+          "pts": 10,
+          "team": "North Dakota"
+        }
+      },
+      "max-heise": {
+        "as_of": "2026-12-31",
+        "stats": {
+          "a": 1,
+          "g": 1,
+          "gp": 12,
+          "league": "NCAA",
+          "p_gp": 0.17,
+          "pim": 6,
+          "plus_minus": 2,
+          "pts": 2,
+          "team": "Univ. of Denver"
+        }
+      },
+      "michael-fisher": {
+        "as_of": "2026-12-31",
+        "stats": {
+          "a": 3,
+          "g": 1,
+          "gp": 12,
+          "league": "NCAA",
+          "p_gp": 0.33,
+          "pim": 4,
+          "plus_minus": 1,
+          "pts": 4,
+          "team": "Cornell Univ."
+        }
+      },
+      "nate-misskey": {
+        "as_of": "2026-12-31",
+        "stats": {
+          "a": 6,
+          "g": 1,
+          "gp": 17,
+          "league": "NCAA",
+          "p_gp": 0.41,
+          "pim": 12,
+          "plus_minus": -3,
+          "pts": 7,
+          "team": "UMass-Lowell"
+        }
+      },
+      "reese-laubach": {
+        "as_of": "2026-12-31",
+        "stats": {
+          "a": 4,
+          "g": 1,
+          "gp": 17,
+          "league": "NCAA",
+          "p_gp": 0.29,
+          "pim": 14,
+          "plus_minus": -8,
+          "pts": 5,
+          "team": "Penn State Univ."
+        }
+      },
+      "richard-gallant": {
+        "as_of": "2026-12-31",
+        "stats": {
+          "a": 2,
+          "g": 1,
+          "gp": 12,
+          "league": "NCAA",
+          "p_gp": 0.25,
+          "pim": 6,
+          "plus_minus": -3,
+          "pts": 3,
+          "team": "Harvard Univ."
+        }
+      },
+      "ryan-lin": {
+        "as_of": "2026-12-31",
+        "stats": {
+          "a": 9,
+          "g": 2,
+          "gp": 20,
+          "league": "NCAA",
+          "p_gp": 0.55,
+          "pim": 2,
+          "plus_minus": 1,
+          "pts": 11,
+          "team": "Univ. of Denver"
+        }
+      },
+      "teddy-mutryn": {
+        "as_of": "2026-12-31",
+        "stats": {
+          "a": 3,
+          "g": 2,
+          "gp": 17,
+          "league": "NCAA",
+          "p_gp": 0.29,
+          "pim": 8,
+          "plus_minus": -3,
+          "pts": 5,
+          "team": "Boston College"
+        }
+      }
+    }
+  }
+}

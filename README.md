@@ -45,10 +45,11 @@ current WJC row when available (expanded on mobile).
 Select a player's name to open a shareable profile with available player details
 and season-by-season league statistics, oldest first. The profile's slider switches
 between regular-season and playoff/tournament statistics, including historical
-seasons. For drafted players, playoff history starts at D-1, the season ending
-one year before their draft: a 2026 draftee keeps 2024–25 onward. Earlier youth
+seasons. Playoff history starts at D-1, the season ending
+one year before the draft or, for undrafted players, their draft-eligible year:
+a 2026 draftee keeps 2024–25 onward. Earlier youth
 playoff seasons are excluded from every source, without trimming regular-season
-history. Players without a known draft year retain all available playoff seasons.
+history. Players without a known draft or draft-eligible year retain all available playoff seasons.
 Playoff view replaces the stat rows, NHLe trajectory and games-weighted
 league averages together, using the same NHLe factors and 84-game calculation.
 WJC-20 appears as a separate tournament row in playoff view; it has no supported
@@ -134,7 +135,9 @@ seasons and statistics present in the JSON; missing values are marked with a das
 Add historical seasons to a prospect's configuration as `baseline_YYYY_YY`
 objects or lists of league records (for example, `baseline_2024_25`). The updater
 includes all configured regular seasons in the site JSON; historical regular
-seasons continue to use configuration. Historical playoffs and WJC-20 are fetched
+seasons continue to use configuration. Optionally add `baseline_as_of_YYYY_YY`
+or `fallback_as_of_YYYY_YY` beside a season's snapshots to override the global
+snapshot date for that player's season. Historical playoffs and WJC-20 are fetched
 automatically where the player feeds provide them. To supply a missing postseason
 line, add a league map such as `playoff_stats_by_league_2025_26` to the player's
 configuration, and label it in `playoff_stats_sources_by_league` with the season,
@@ -251,6 +254,12 @@ NCAA
 statistics are fetched from College Hockey News team tables using each feed's
 `team_slug`; unmatched players and unavailable pages keep their configured
 snapshots. KHL, Liiga, MHL, and USports continue to use configured snapshots.
+
+Both NCAA stats sites reset connections from GitHub Actions, so the updater saves
+each successful NCAA player line and league SV% to
+`sharks-prospects/data/ncaa_cache.json` and reuses them when a fetch fails. The
+deployed NCAA numbers are therefore only as recent as the last cache you pushed.
+To refresh them, run the updater locally, then commit and push that file.
 The roster is manually maintained. The config's existing eligibility criteria
 and exclusions do not automatically enforce the age-or-games-played rule.
 Injury status is also maintained in the config: set a player's `status` to

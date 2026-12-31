@@ -97,7 +97,8 @@ class UpdaterTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             config_path, output_path = Path(directory) / "config.json", Path(directory) / "latest.json"
             config_path.write_text(update_stats.json.dumps(config, indent=2), encoding="utf-8")
-            with patch.object(update_stats, "CONFIG_PATH", config_path), patch.object(update_stats, "OUTPUT_PATH", output_path):
+            with patch.object(update_stats, "CONFIG_PATH", config_path), patch.object(update_stats, "OUTPUT_PATH", output_path), \
+                    patch.object(update_stats, "NCAA_CACHE_PATH", Path(directory) / "ncaa_cache.json"):
                 update_stats.main()
                 saved = config_path.read_text(encoding="utf-8")
                 update_stats.main()
@@ -107,6 +108,37 @@ class UpdaterTests(unittest.TestCase):
         self.assertEqual([item["week_start"] for item in baseline["snapshots"]], ["2026-12-07", "2026-12-14"])
         self.assertEqual(baseline["snapshots"][-1]["values"], {"skater": 42.0})
         self.assertEqual(payload["weekly_baseline"], baseline)
+
+    @patch("scripts.update_stats.fetch_hockey_league_save_percentage", return_value=0.9)
+    def test_main_reuses_saved_ncaa_data_when_fetches_fail(self, hockey):
+        config = {
+            "weekly_baseline": {"snapshots": []},
+            "prospects": [{
+                "id": "goalie", "name": "Goalie", "position": "G", "league": "NCAA",
+                "feeds": [{"provider": "ncaa", "league": "NCAA", "team_slug": "example"}],
+            }],
+        }
+        stats = {"league": "NCAA", "gp": 10, "sa": 300, "ga": 20, "toi_minutes": 600.0}
+        with TemporaryDirectory() as directory:
+            config_path, output_path = Path(directory) / "config.json", Path(directory) / "latest.json"
+            config_path.write_text(update_stats.json.dumps(config, indent=2), encoding="utf-8")
+            with patch.object(update_stats, "CONFIG_PATH", config_path), \
+                    patch.object(update_stats, "OUTPUT_PATH", output_path), \
+                    patch.object(update_stats, "NCAA_CACHE_PATH", Path(directory) / "ncaa_cache.json"), \
+                    patch.object(update_stats, "resolve_nhl_id", return_value=None):
+                with patch.object(update_stats.NcaaStatsCache, "get_player", return_value=stats), \
+                        patch.object(update_stats, "fetch_ncaa_league_save_percentage", return_value=0.9):
+                    update_stats.main()
+                with patch.object(update_stats.NcaaStatsCache, "get_player", return_value=None), \
+                        patch.object(update_stats, "fetch_ncaa_league_save_percentage",
+                                     side_effect=requests.ConnectionError("reset")):
+                    update_stats.main()
+            payload = update_stats.json.loads(output_path.read_text(encoding="utf-8"))
+        player = payload["prospects"][0]
+        season = next(key for key in player if key.startswith("stats_by_league_"))[-7:]
+        self.assertEqual(player[f"stats_by_league_{season}"]["NCAA"]["gp"], 10)
+        self.assertEqual(player["feed_status"][0]["status"], "snapshot")
+        self.assertEqual(payload["league_save_percentages"][season]["NCAA"], 0.9)
 
     @patch("scripts.update_stats.import_module")
     @patch("scripts.update_stats.hockey_roster")
@@ -165,6 +197,46 @@ class UpdaterTests(unittest.TestCase):
         self.assertNotIn("stats_by_league_2024_25", result)
         self.assertEqual(result["playoff_stats_sources_by_league"]["2026_27"]["NHL"], {"type": "nhl"})
         get.assert_called_once()
+
+    @patch("scripts.update_stats.requests.get")
+    def test_nhl_deduplicates_team_aliases_and_discards_unreliable_goalie_shots(self, get):
+        def row(team, ga, sa, **extra):
+            return {"season": 20222023, "leagueAbbrev": "U17-Elit", "gameTypeId": 3,
+                    "gamesPlayed": 6, "goalsAgainst": ga, "shotsAgainst": sa,
+                    "teamName": {"default": team}, **extra}
+
+        get.return_value.json.return_value = {"seasonTotals": [
+            row("Zug U17", 15, 15),
+            row("EV Zug U17", 15, 15),
+            row("Other U17", 15, 15),
+        ]}
+        _, _, playoffs = update_stats.fetch_nhl_player_stats(123)
+        line = playoffs["2022_23"]["U17-Elit"]
+        self.assertEqual((line["gp"], line["ga"]), (12, 30))
+        self.assertEqual(line["team"], "Zug U17 / Other U17")
+        self.assertNotIn("sa", line)
+        self.assertNotIn("sv_pct", line)
+        get.return_value.json.return_value = {"seasonTotals": [
+            row("Zug U17", 15, 15), row("EV Zug U17", 14, 14),
+        ]}
+        _, _, playoffs = update_stats.fetch_nhl_player_stats(123)
+        self.assertEqual(playoffs["2022_23"]["U17-Elit"]["ga"], 29)
+
+    def test_combining_goalie_stats_handles_missing_shots_and_explicit_zero_save_percentage(self):
+        incomplete = {"gp": 2, "ga": 5, "sa": 5, "saves": 0}
+        complete = {"gp": 3, "ga": 4, "sa": 100, "saves": 96}
+        single = update_stats.combine_live_stats([incomplete])
+        self.assertNotIn("sa", single)
+        self.assertNotIn("saves", single)
+        self.assertEqual(incomplete["sa"], 5)
+        combined = update_stats.combine_live_stats([incomplete, complete])
+        self.assertNotIn("sa", combined)
+        self.assertNotIn("sv_pct", combined)
+        zero = update_stats.combine_live_stats([{**incomplete, "sv_pct": 0.0}, complete])
+        self.assertEqual(zero["sa"], 105)
+        self.assertAlmostEqual(zero["sv_pct"], 96 / 105)
+        self.assertEqual(update_stats.combine_live_stats([{**incomplete, "sv_pct": 0.0}])["sv_pct"], 0.0)
+        self.assertEqual(update_stats.combine_live_stats([complete]), complete)
 
     @patch("scripts.update_stats.requests.get")
     def test_wjc_is_fetched_for_resolved_non_nhl_prospect_without_current_nhl_stats(self, get):
@@ -243,6 +315,21 @@ class UpdaterTests(unittest.TestCase):
         self.assertNotIn("baseline_2025_26", result)
         self.assertNotIn("stats_2026_27", result)
         self.assertNotIn("stats_sources", result)
+
+    def test_manual_feed_status_and_individual_snapshot_date(self):
+        player = {
+            "name": "Player", "league": "Liiga",
+            "feeds": [{"provider": "liiga", "league": "Liiga"},
+                      {"provider": "manual", "league": "MHL"}],
+            "baseline_2025_26": {"league": "MHL", "gp": 3},
+            "fallback_2026_27": {"league": "Liiga", "gp": 34},
+            "fallback_as_of_2026_27": "2026-12-29",
+        }
+        result = update_stats.build_player(player, "2026-12-21")
+        self.assertEqual([status["status"] for status in result["feed_status"]], ["snapshot", "unavailable"])
+        self.assertEqual(result["stats_sources_by_league"]["2026_27"]["Liiga"]["as_of"], "2026-12-29")
+        self.assertEqual(result["stats_sources_by_league"]["2025_26"]["MHL"]["as_of"], "2026-12-21")
+        self.assertNotIn("fallback_as_of_2026_27", result)
 
     @patch("scripts.update_stats.requests.get")
     def test_live_nhl_response_replaces_matching_snapshot(self, get):
@@ -499,6 +586,9 @@ class UpdaterTests(unittest.TestCase):
         self.assertIn("playoff_stats_by_league_2023_24", player)
         player["draft"]["year"] = None
         self.assertIn("playoff_stats_by_league_2023_24", update_stats.build_player(player, None))
+        player["draft"]["draft_eligible_year"] = 2026
+        self.assertNotIn("playoff_stats_by_league_2023_24", update_stats.build_player(player, None))
+        self.assertIn("playoff_stats_by_league_2024_25", update_stats.build_player(player, None))
 
     @patch("scripts.update_stats.requests.get")
     def test_resolved_player_without_qualifying_postseason_does_not_get_invented_stats(self, get):
@@ -516,6 +606,24 @@ class UpdaterTests(unittest.TestCase):
         self.assertFalse(any(key.startswith("playoff_stats_by_league_") for key in result))
         self.assertEqual(update_stats.primary_stats(result, "2026_27")["pts"], 15)
         get.assert_called_once()
+
+    @patch("scripts.update_stats.fetch_nhl_player_stats")
+    def test_current_wjc_snapshot_survives_omission_and_is_replaced_by_live_stats(self, fetch):
+        player = {
+            "name": "Player",
+            "playoff_stats_by_league_2026_27": {"WJC-20": {"gp": 2, "pts": 1}},
+            "playoff_stats_sources_by_league": {
+                "2026_27": {"WJC-20": {"type": "snapshot", "as_of": "2026-12-29"}}
+            },
+        }
+        fetch.return_value = (None, {}, {})
+        result = update_stats.build_player(player, None, nhl_ids={"player": {123}})
+        self.assertEqual(result["playoff_stats_by_league_2026_27"]["WJC-20"]["gp"], 2)
+        self.assertEqual(result["playoff_stats_sources_by_league"]["2026_27"]["WJC-20"]["type"], "snapshot")
+        fetch.return_value = (None, {}, {"2026_27": {"WJC-20": {"gp": 3, "pts": 2}}})
+        result = update_stats.build_player(player, None, nhl_ids={"player": {123}})
+        self.assertEqual(result["playoff_stats_by_league_2026_27"]["WJC-20"]["gp"], 3)
+        self.assertEqual(result["playoff_stats_sources_by_league"]["2026_27"]["WJC-20"]["type"], "nhl")
 
     @patch("scripts.update_stats.time.sleep")
     @patch("scripts.update_stats.requests.get")
@@ -670,6 +778,12 @@ class UpdaterTests(unittest.TestCase):
             self.assertNotIn("toi", stats)
             self.assertNotIn("toi_seconds", stats)
         self.assertEqual(player["baseline_2024_25"]["toi"], "819:36")
+
+    def test_parse_comma_formatted_clock_minutes(self):
+        self.assertEqual(update_stats.parse_minutes("1,024:15"), 1024.25)
+        for value in ("10,24:15", "1,024:60"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                update_stats.parse_minutes(value)
 
 
 if __name__ == "__main__":
