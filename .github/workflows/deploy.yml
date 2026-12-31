@@ -48,13 +48,13 @@ jobs:
       - name: Fetch latest prospect stats
         run: python scripts/update_stats.py
 
-      - name: Persist weekly baseline
+      - name: Persist weekly baseline and NCAA cache
         run: |
-          if ! git diff --quiet -- data/prospects_config.json; then
+          if ! git diff --quiet -- data/prospects_config.json data/ncaa_cache.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/prospects_config.json
-            git commit -m "Update weekly prospect baseline" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+            git add data/prospects_config.json data/ncaa_cache.json
+            git commit -m "Update prospect baseline and NCAA cache" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
             pushed=false
             for attempt in 1 2 3; do
               git fetch origin main

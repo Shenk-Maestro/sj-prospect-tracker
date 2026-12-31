@@ -28,7 +28,7 @@ REQUEST_DELAY = 0.35
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 CONFIG_PATH = PROJECT_DIR / "data" / "prospects_config.json"
 OUTPUT_PATH = PROJECT_DIR / "site" / "latest.json"
-# College Hockey sites reset connections from GitHub runners, so CI relies on this.
+# The college hockey sites sometimes reset connections from GitHub runners.
 NCAA_CACHE_PATH = PROJECT_DIR / "data" / "ncaa_cache.json"
 HISTORICAL_SAVE_PERCENTAGES = {
     "2025_26": {"OHL": 0.8962, "QMJHL": 0.8946, "WHL": 0.8935, "NHL": 0.897},

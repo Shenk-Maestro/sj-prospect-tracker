@@ -218,9 +218,10 @@ statistics from December 23, 2026, for the week of December 21.
 The workflow in `.github/workflows/deploy.yml` runs daily at 14:00 UTC, on pushes
 to `main`, or manually from the Actions tab. It runs the updater from
 `sharks-prospects` and deploys `sharks-prospects/site` as a GitHub Pages artifact.
-The workflow commits changes to the weekly baseline back to `main`, so Actions
-needs permission to write repository contents and branch protection must allow
-that push. A rejected push fails the deployment rather than losing the baseline.
+The workflow commits changes to the weekly baseline and NCAA cache back to
+`main`, so Actions needs permission to write repository contents and branch
+protection must allow that push. A rejected push fails the deployment rather than
+losing those updates.
 In repository Settings > Pages, select **GitHub Actions** as the source, then
 commit and push the workflow, updater, site, and populated prospect configuration.
 The updater fetches NHL statistics for players with an NHL `player_id` in their
@@ -255,11 +256,12 @@ statistics are fetched from College Hockey News team tables using each feed's
 `team_slug`; unmatched players and unavailable pages keep their configured
 snapshots. KHL, Liiga, MHL, and USports continue to use configured snapshots.
 
-Both NCAA stats sites reset connections from GitHub Actions, so the updater saves
-each successful NCAA player line and league SV% to
+Both NCAA stats sites sometimes reset connections from GitHub Actions, so the
+updater saves each successful NCAA player line and league SV% to
 `sharks-prospects/data/ncaa_cache.json` and reuses them when a fetch fails. The
-deployed NCAA numbers are therefore only as recent as the last cache you pushed.
-To refresh them, run the updater locally, then commit and push that file.
+workflow commits that file along with the weekly baseline, so a blocked run uses
+the last successful fetch. If runs stay blocked, run the updater locally, then
+commit and push that file.
 The roster is manually maintained. The config's existing eligibility criteria
 and exclusions do not automatically enforce the age-or-games-played rule.
 Injury status is also maintained in the config: set a player's `status` to

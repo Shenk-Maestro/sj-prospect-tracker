@@ -462,7 +462,8 @@
       "team": "San Jose Sharks",
       "league": "NHL",
       "feeds": [
-        { "provider": "nhl", "league": "NHL", "player_id": 8484994 }
+        { "provider": "nhl", "league": "NHL", "player_id": 8484994 },
+        { "provider": "hockeytech", "league": "AHL", "player_id": 10494 }
       ],
       "baseline_2022_23": [
         { "league": "MHL", "team": "MHK Dynamo Moskva", "gp": 38, "g": 18, "a": 20, "pts": 38, "p_gp": 1.00, "plus_minus": 17, "pim": 20 },
